@@ -1,1 +1,47 @@
-# countries-games
+# Countries Games
+
+20 mini games for 211 countries. Every match plays by itself and it is all pure luck.
+
+**Play it here:** https://jaywhy1108.github.io/countries-games/
+
+![Countries Games home page](share.png)
+
+## What is inside
+
+- **20 games:** football, marble race, sumo, 400m, territory war, penalties, badminton, ping pong, swimming, car race, basketball, tag, archery, paintball, weightlifting, red light green light, falling floor, ski jump, beach volleyball, and snakes and ladders
+- **Cups:** qualifying, a draw with pots, group rounds and a final eight in most games
+- **Rankings:** each game has its own points table, and it decides the pots of the next draw
+- **Countries Olympics:** all 20 games in one tournament, with a medal table and a Super Final
+- **Country pages and records:** follow a country, jump to its next match, and see who holds each record
+- **Save backup:** copy your save as text and load it on another device
+
+## How it works
+
+Plain HTML, CSS and JavaScript with a canvas. There is no build step and no server.
+
+| File | What it does |
+|---|---|
+| `index.html` | Pages, drawing, tournament flow and Olympics |
+| `engine.js` | Football rules, cup format and points |
+| `race.js`, `sumo.js`, `ski.js` and the others | Rules of each game, with no drawing inside |
+| `duel.js` | One against one games: penalties, badminton, ping pong, volleyball |
+| `records.js` | Records and save backup |
+| `teams.js`, `ranking.js` | The countries and the first ranking |
+
+Progress is saved only in the visitor's own browser (`localStorage`).
+
+## Run it on your computer
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000
+
+## Note
+
+Country strength is not used in the matches. This is a fan project made for fun. It is not connected to FIFA or the Olympic Games.
+
+## Credits
+
+Flag pictures are made from [flag-icons](https://github.com/lipis/flag-icons) (MIT license, see `FLAG-ICONS-LICENSE.txt`). Fonts: Passion One and Archivo from Google Fonts.
