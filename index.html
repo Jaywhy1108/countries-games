@@ -48,10 +48,28 @@ main[hidden]{display:none}#stage{height:min(calc(100vh - 100px),900px);min-heigh
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .lab{flex-basis:100%;font-weight:700}
 @media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}#stage{position:static;width:100%;height:auto;min-height:0;max-width:420px;margin:auto}}
+@media(min-width:681px) and (max-width:999px) and (orientation:portrait){main{grid-template-columns:minmax(0,1fr)}#stage{position:static;width:100%;height:auto;min-height:0;max-width:520px;margin:auto}}
+#mysel{min-width:0;width:100%}
 body.clean{overflow:hidden;background:var(--bg)}
 body.clean main{display:block;padding:0;max-width:none}
 body.clean .side{display:none}
 body.clean #stage{position:fixed;inset:0;margin:auto;height:min(100vh,177.78vw);width:auto;max-width:none;min-height:0;border:0;border-radius:0}
+</style>
+<style>
+body.wide{--sw:min(calc(100vw - 48px),calc((100vh - 150px)*2.3333),1800px)}
+body.wide:has(#game:not([hidden])) header .in{max-width:calc(var(--sw) + 32px)}
+body.wide main:not([hidden]){display:block;max-width:none;padding:12px 0 48px}
+body.wide #stage{position:static;display:block;margin:auto;width:var(--sw);height:auto;min-height:0;max-width:none;aspect-ratio:7/3;border-width:3px}
+body.wide .side{width:var(--sw);margin:12px auto 0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:22px 28px;align-items:start;grid-auto-rows:min-content}
+body.wide .side:has(#xs[hidden]){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+body.wide #mine{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:10px 16px}body.wide #mine .who{flex:0 0 330px}body.wide #mytxt{flex:1 1 240px}
+body.wide .side>section:nth-last-child(2){grid-row:span 2}body.wide .side>:last-child{grid-column:1/-2}
+body.wide:has(#game:not([hidden])) footer .in2{max-width:calc(var(--sw) + 32px)}
+body.wide .side>:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+body.wide .side>:first-child>*{margin:0!important}
+body.wide #hop{order:4;margin-left:auto!important}body.wide #live{order:5;flex-basis:100%}body.wide #about{order:6;max-width:none!important;flex-basis:100%}
+body.wide #ttl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.wide .lab{flex-basis:auto}body.wide #hop a.btn{min-height:44px;padding:2px 14px}
 </style>
 <main id="game">
 <canvas id="stage" width="1080" height="1920" role="img" aria-label="Round pitch with countries guarding goals. Click to start or pause."></canvas>
@@ -182,7 +200,7 @@ footer{background:var(--ink);color:var(--paper)}footer .in2{padding-block:22px;d
 <script>
 {
 const $ = id => document.getElementById(id), E = Engine, cv = $('stage'), ctx = cv.getContext('2d');
-let g = ctx;
+let g = ctx, WIDE = false, ROT = 0, RUNW = 492, INFO = null, FOOT = '', BX0 = 0, BW = 540; // WIDE: the desktop picture, 1400 x 600. ROT: a field that is turned on its side
 const byCode = Object.fromEntries(TEAMS.map((t, i) => [t[0], i]));
 const fifa = {}; FIFA.forEach((c, i) => fifa[byCode[c]] = i + 1);
 const code = i => TEAMS[i][0], name = i => TEAMS[i][1];
@@ -466,11 +484,15 @@ function tick(dt) {
 const flags = new Image(); flags.src = 'flags.webp';
 const CX = 270, CY = 452, S = 2.02, INK = '#1c1712', PAPER = '#fff6dc', RED = '#d5321f', YEL = '#ffc72e';
 const P = (a, r) => [CX + Math.cos(a) * r * S, CY + Math.sin(a) * r * S];
-const text = (s, x, y, px, col, al = 'center', font = '700', fam = '"Passion One",Impact') => { g.font = `${font} ${px}px ${fam},sans-serif`; g.fillStyle = col; g.textAlign = al; g.fillText(s, x, y); };
+const text = (s, x, y, px, col, al = 'center', font = '700', fam = '"Passion One",Impact') => { g.font = `${font} ${px}px ${fam},sans-serif`; g.fillStyle = col; g.textAlign = al; if (!ROT) { g.fillText(s, x, y); return; } g.save(); g.translate(x, y - px * .33); g.rotate(-ROT); g.fillText(s, 0, px * .33); g.restore(); };
+const up = (x, y, f) => { g.save(); g.translate(x, y); const q = ROT; g.rotate(-q); ROT = 0; f(); ROT = q; g.restore(); }; // draw upright, also on a turned field
+const chip = (s, x, y, w, h, px, col = INK, ink = PAPER) => up(x, y, () => { g.fillStyle = col; g.fillRect(-w / 2, -h / 2, w, h); text(s, 0, px * .36, px, ink, 'center', '400'); });
+const shade = () => { if (WIDE) return; g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); };
+const foots = t => { if (WIDE) FOOT = t; else text(t, 270, 908, 40, INK); };
 function fit(s, x, y, px, max, col) { g.font = `700 ${px}px "Passion One",Impact,sans-serif`; const w = g.measureText(s).width; text(s, x, y, w > max ? px * max / w : px, col); }
 let ringId = -1;
 function disc(i, x, y, r, dim) {
-  g.save();
+  g.save(); if (ROT) { g.translate(x, y); g.rotate(-ROT); x = y = 0; }
   g.fillStyle = 'rgba(28,23,18,.35)'; g.beginPath(); g.arc(x + r * .1, y + r * .2, r, 0, 7); g.fill();
   if (i === ringId) { const w = Math.max(2.6, r * .17); g.globalAlpha *= dim ? .45 : 1; g.fillStyle = INK; g.beginPath(); g.arc(x, y, r + w + 1.6, 0, 7); g.fill(); g.fillStyle = '#ffd21f'; g.beginPath(); g.arc(x, y, r + w, 0, 7); g.fill(); g.globalAlpha /= dim ? .45 : 1; } // my country
   if (dim) { g.globalAlpha = 1; }
@@ -496,17 +518,17 @@ function goal(t, col) {
   for (const a of [a0, a1]) { const [x, y] = P(a, 101); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.lineWidth = 2; g.stroke(); }
 }
 function band(s1, s2, col) { // result banner across the pitch
-  g.fillStyle = INK; g.fillRect(0, CY - 50, 540, 108); g.fillStyle = col; g.fillRect(0, CY - 56, 540, 108);
+  g.fillStyle = INK; g.fillRect(BX0, CY - 50, BW, 108); g.fillStyle = col; g.fillRect(BX0, CY - 56, BW, 108);
   fit(s1, CX, CY + 6, 60, 480, PAPER); text(s2, CX, CY + 36, 24, PAPER, 'center', '400');
 }
 function paint(now) {
-  ringId = fan();
+  ringId = fan(); mode(); if (WIDE) { paintWide(); return; }
   g.setTransform(2, 0, 0, 2, 0, 0);
   g.fillStyle = GAME.bg; g.fillRect(0, 0, 540, 960);
   g.fillStyle = GAME.ray; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 + .1; g.beginPath(); g.moveTo(CX, CY); g.lineTo(CX + Math.cos(a) * 900, CY + Math.sin(a) * 900); g.lineTo(CX + Math.cos(a + .196) * 900, CY + Math.sin(a + .196) * 900); g.fill(); }
   if (olyScreen()) { paintOly(); return; }
   const curSize = draw ? E.round(cup).size : match.round;
-  const steps = [...(cup.q ? [QUALI] : []), ...path(), ...(oly?.stage === 'qual' ? [] : [1])];
+  const steps = stepList();
   g.font = '700 34px "Passion One",Impact,sans-serif'; const tw = g.measureText(GAME.title).width; text(GAME.title, 28, 82, tw > 310 ? 34 * 310 / tw : 34, INK, 'left');
   text(!oly ? 'Cup ' + cup.no : oly.stage === 'event' ? `Event ${oly.i + 1} of ${oly.order.length}` : 'Olympics ' + oly.no, 512, 82, 25, INK, 'right');
   text(roundName(curSize) + (draw ? ' draw' : ''), 28, 112, 25, GAME.acc, 'left');
@@ -521,7 +543,10 @@ function paint(now) {
   if (GAME.duel) { paintDuels(); overlay(E.live(match)); return; }
   if (kind === 'land') { paintLand(); overlay(E.live(match)); return; }
   if (kind === 'run') { paintRun(); overlay(E.live(match)); return; }
-  if (kind === 'sumo') { paintSumo(); overlay(E.live(match)); return; }
+  if (kind === 'sumo') paintSumo(); else paintGoal();
+  overlay(E.live(match));
+}
+function paintGoal() {
   const l = E.live(match), left = l.length, last = match.keep > 1 && left === match.keep + 1 && match.phase !== 'end', duel = match.keep === 1 && left === 2;
 
   g.save();
@@ -558,20 +583,20 @@ function paint(now) {
   g.restore();
 
   strip(l, match.phase === 'end' ? endText() : duel ? 'Last two' : last ? 'Next goal decides' : match.keep === 1 ? 'Only one survives' : `Which ${FOUR()} survive?`, last || duel);
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 
   if (match.phase === 'goal') { // who scored against whom
     const t = match.last, scored = t.by != null && t.by !== t.id, s = `${name(t.id)} out, ${t.place === 2 ? 'beaten finalist' : ord(t.place) + ' place'}`;
     if (!scored) band(t.by === t.id ? 'Own goal!' : name(t.id) + ' out', t.by === t.id ? s : ord(t.place) + ' place, nobody touched the ball', RED);
-    else { g.fillStyle = INK; g.fillRect(0, CY - 50, 540, 108); g.fillStyle = RED; g.fillRect(0, CY - 56, 540, 108); disc(t.by, 58, CY - 4, 42); disc(t.id, 482, CY - 4, 42, true);
+    else { g.fillStyle = INK; g.fillRect(BX0, CY - 50, BW, 108); g.fillStyle = RED; g.fillRect(BX0, CY - 56, BW, 108); disc(t.by, 58, CY - 4, 42); disc(t.id, 482, CY - 4, 42, true);
       fit(name(t.by) + ' scored!', CX, CY + 2, 50, 316, PAPER); g.font = '400 24px "Passion One",Impact,sans-serif'; const w = g.measureText(s).width; text(s, CX, CY + 34, w > 316 ? 24 * 316 / w : 24, PAPER, 'center', '400'); }
   }
-  overlay(l);
 }
 const FOUR = () => ({ 5: 'five', 8: 'eight' })[match.keep] || (match.keep > 8 ? String(match.keep) : 'four');
 const endText = () => match.keep === 1 ? 'Champion' : 'Through to ' + nextName(match.round);
 function strip(l, msg, hot) { // all eight teams, the ones still in first
   const row = [...l, ...match.teams.filter(t => t.place).sort((a, b) => a.place - b.place)];
+  if (WIDE) { INFO = { msg, hot, right: l.length > 1 && match.phase !== 'end' ? l.length + ' left' : '', rows: row.map(t => { const n = kind === 'goal' && !t.place ? match.teams.filter(q => q.place && q.by === t.id).length : 0; return { t, out: t.place > 0, val: t.place ? ord(t.place) : n ? n + (n === 1 ? ' goal' : ' goals') : '', by: kind === 'goal' && t.place ? t.by : null }; }) }; return; }
   g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128);
   text(msg, 28, 752, 25, PAPER, 'left', '400'); if (l.length > 1) text(l.length + ' left', 512, 752, 25, hot ? PAPER : YEL, 'right', '400');
   row.forEach((t, i) => { const x = 270 + (i - (row.length - 1) / 2) * 62; disc(t.id, x, 787, 24, t.place > 0);
@@ -581,11 +606,12 @@ function strip(l, msg, hot) { // all eight teams, the ones still in first
     else { const n = match.teams.filter(q => q.place && q.by === t.id).length; if (n) text(n + (n === 1 ? ' goal' : ' goals'), x, 846, 16, YEL, 'center', '400'); } });
 }
 function overlay(l) { // result, confetti and play button, the same in every game
-  if (match.phase === 'end' && match.rec) { const q = match.rec[Math.floor(match.clock / 1.8) % match.rec.length], y = 166; g.fillStyle = INK; g.fillRect(0, y - 4, 540, 76); g.fillStyle = '#ffd21f'; g.fillRect(0, y, 540, 68); disc(q.id, 44, y + 34, 25); text('New record!', 84, y + 32, 34, INK, 'left'); g.font = '400 24px "Passion One",Impact,sans-serif'; const s = `${q.label}: ${q.text}`, w = g.measureText(s).width; text(s, 84, y + 57, w > 440 ? 24 * 440 / w : 24, INK, 'left', '400'); }
+  if (match.phase === 'end' && match.rec) { const q = match.rec[Math.floor(match.clock / 1.8) % match.rec.length], y = WIDE ? CY - 228 : 166; g.fillStyle = INK; g.fillRect(BX0, y - 4, BW, 76); g.fillStyle = '#ffd21f'; g.fillRect(BX0, y, BW, 68); disc(q.id, 44, y + 34, 25); text('New record!', 84, y + 32, 34, INK, 'left'); g.font = '400 24px "Passion One",Impact,sans-serif'; const s = `${q.label}: ${q.text}`, w = g.measureText(s).width; text(s, 84, y + 57, w > 440 ? 24 * 440 / w : 24, INK, 'left', '400'); }
   if (match.phase === 'end') {
-    if (match.keep === 1) { const w = l[0]; disc(w.id, CX, CY - 40, 92); g.fillStyle = INK; g.fillRect(0, CY + 66, 540, 86); fit(name(w.id), CX, CY + 122, 56, 490, YEL); text(!oly ? 'Champion, +100 points' : oly.stage === 'super' ? 'Olympic champion' : 'Olympic gold medal', CX, CY + 144, 21, PAPER, 'center', '400'); }
+    if (match.keep === 1) { const w = l[0]; disc(w.id, CX, CY - 40, 92); g.fillStyle = INK; g.fillRect(BX0, CY + 66, BW, 86); fit(name(w.id), CX, CY + 122, 56, 490, YEL); text(!oly ? 'Champion, +100 points' : oly.stage === 'super' ? 'Olympic champion' : 'Olympic gold medal', CX, CY + 144, 21, PAPER, 'center', '400'); }
     else band(match.photo ? 'Photo finish!' : FOUR()[0].toUpperCase() + FOUR().slice(1) + ' go through', (match.photo ? match.photo.toFixed(2) + ' s   ' : '') + (l.length > 8 ? (cup.big ? 'Next race: ' + (after(match.round) === 8 ? 'the final' : l.length + ' countries') : 'Back in the cup!') : l.map(t => code(t.id)).join('   ')), '#0b7346');
   }
+  if (WIDE) return;
   if (flash > 0) { g.fillStyle = `rgba(255,246,220,${flash * .5})`; g.fillRect(0, 0, 540, 960); }
   for (const c of confetti) { g.save(); g.translate(c.x, c.y); g.rotate(c.r); g.fillStyle = c.c; g.fillRect(-c.s / 2, -c.s / 3, c.s, c.s / 1.5); g.restore(); }
   if (!running && match.phase !== 'end' && match.phase !== 'goal' && !document.body.classList.contains('clean')) {
@@ -596,10 +622,12 @@ function overlay(l) { // result, confetti and play button, the same in every gam
 function fitSmall(s, x, y, max) { g.font = '400 21px "Passion One",Impact,sans-serif'; const w = g.measureText(s).width; text(s, x, y, w > max ? 21 * max / w : 21, PAPER, 'center', '400'); }
 
 // ---------- the draw ----------
-const BX = 150, BY = 300, RX = 392, RY = 238;
+let BX = 150, BY = 300, RX = 392, RY = 238;
 const boardCv = document.createElement('canvas'); boardCv.width = 1080; boardCv.height = 1920;
 const boardG = boardCv.getContext('2d');
 function slot(gi, p, n) {
+  if (WIDE) { const cols = n > 18 ? 3 : n > 3 ? 2 : 1, rows = Math.ceil(n / cols), w = (936 - (cols - 1) * 14) / cols, h = Math.min(74, 524 / rows), x0 = 440 + Math.floor(gi / rows) * (w + 14), y = 62 + (524 - rows * h) / 2 + (gi % rows) * h, s = (w - 30) / (draw?.per || 8);
+    return { x0, y, w, h, x: x0 + 27 + s * (p + .5), cy: y + h / 2 - 1.5, r: Math.min(s * .46, h * .4) }; }
   const cols = n > 13 ? 2 : 1, rows = Math.ceil(n / cols), w = (484 - (cols - 1) * 16) / cols, h = Math.min(62, 494 / rows);
   const x0 = 28 + Math.floor(gi / rows) * (w + 16), y = 408 + (gi % rows) * h, s = (w - 28) / (draw?.per || 8);
   return { x0, y, w, h, x: x0 + 26 + s * (p + .5), cy: y + h / 2 - 1.5, r: Math.min(s * .46, h * .4) };
@@ -610,7 +638,7 @@ function place(i) { // put one drawn team on the board
 }
 function board() {
   if (!draw) return;
-  boardG.setTransform(2, 0, 0, 2, 0, 0); boardG.clearRect(0, 0, 540, 960);
+  boardG.setTransform(2, 0, 0, 2, 0, 0); boardG.clearRect(0, 0, 1400, 960);
   const n = E.round(cup).groups.length, keep = g; g = boardG;
   for (let i = 0; i < n; i++) {
     const c = slot(i, 0, n); g.fillStyle = INK; g.fillRect(c.x0, c.y, c.w, c.h - 3);
@@ -647,7 +675,7 @@ function paintDraw() {
   const d = draw, done = d.i >= d.total, left = done ? 0 : d.n - d.i % d.n - (d.t > 0 ? 1 : 0);
   const D = drawLen(), u = done ? 0 : Math.max(0, d.t / D);
   // balls heaped in the bowl
-  g.fillStyle = 'rgba(28,23,18,.2)'; g.beginPath(); g.ellipse(BX + 6, 388, 80, 9, 0, 0, 7); g.fill();
+  g.fillStyle = 'rgba(28,23,18,.2)'; g.beginPath(); g.ellipse(BX + 6, BY + 88, 80, 9, 0, 0, 7); g.fill();
   g.fillStyle = INK; g.beginPath(); g.ellipse(BX, BY, 108, 20, 0, 0, 7); g.fill();
   const jig = running && u > 0 && u < .3 ? 2.5 : 0;
   for (let k = 0; k < left; k++) { const row = k < 9 ? 0 : k < 17 ? 1 : k < 23 ? 2 : 3, first = [0, 9, 17, 23][row], many = [9, 8, 6, 3][row];
@@ -655,8 +683,8 @@ function paintDraw() {
   g.fillStyle = '#0b7346'; g.beginPath(); g.moveTo(BX - 108, BY); g.bezierCurveTo(BX - 96, BY + 62, BX - 58, BY + 84, BX - 40, BY + 86); g.lineTo(BX + 40, BY + 86); g.bezierCurveTo(BX + 58, BY + 84, BX + 96, BY + 62, BX + 108, BY); g.ellipse(BX, BY, 108, 20, 0, 0, Math.PI); g.fill();
   g.strokeStyle = INK; g.lineWidth = 4; g.stroke();
   text(done ? 'All drawn' : 'Pot ' + (d.pot + 1), BX, BY + 58, done ? 28 : 34, PAPER);
-  g.drawImage(boardCv, 0, 0, 540, 960);
-  if (done) { text('Draw complete', RX, 270, 34, INK); return; }
+  g.drawImage(boardCv, 0, 0, WIDE ? 1400 : 540, WIDE ? 600 : 960);
+  if (done) { text('Draw complete', RX, RY + 32, 34, INK); return; }
   const gi = d.i % d.n, id = E.round(cup).groups[gi].ids[d.pot], c = slot(gi, d.pot, d.n);
   if (u > 0) {
     g.strokeStyle = YEL; g.lineWidth = 3; g.strokeRect(c.x0, c.y, c.w, c.h - 3);
@@ -666,7 +694,7 @@ function paintDraw() {
     else if (u < .7) { const v = Math.min(1, (u - .22) / .1); disc(id, RX, RY, 50 + 8 * Math.sin(v * Math.PI)); }
     else { const v = ((u - .7) / .3) ** 2; disc(id, RX + (c.x - RX) * v, RY + (c.cy - RY) * v, 50 + (c.r - 50) * v); }
   } else if (running) {
-    const lo = d.pot * d.n + 1; text('Pot ' + (d.pot + 1), RX, 250, 52, INK); text(`Seeds ${lo} to ${lo + d.n - 1}`, RX, 282, 26, GAME.acc, 'center', '400');
+    const lo = d.pot * d.n + 1; text('Pot ' + (d.pot + 1), RX, RY + 12, 52, INK); text(`Seeds ${lo} to ${lo + d.n - 1}`, RX, RY + 44, 26, GAME.acc, 'center', '400');
   }
   if (!running && !document.body.classList.contains('clean')) {
     g.fillStyle = RED; g.beginPath(); g.arc(RX, RY, 46, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke();
@@ -676,11 +704,10 @@ function paintDraw() {
 
 // ---------- the marble race ----------
 function raceStrip(m, ord8, over, finalText) { // teams in their order right now
-  g.fillStyle = INK; g.fillRect(0, 722, 540, 128);
-  const last = !over && m.fins === m.keep - 1 && m.keep > 1;
-  if (last) { g.fillStyle = RED; g.fillRect(0, 722, 540, 128); }
-  text(over ? (m.keep === 1 ? 'Champion' : 'Through to ' + nextName(m.round)) : m.fins >= m.keep ? (m.keep === 1 ? name(ord8[0].id) + ' win it!' : `Top ${FOUR()} are through` + (m.times && m.fins < m.teams.length ? ', racing for places' : '')) : last ? 'One place left' : m.keep === 1 ? finalText : `First ${FOUR()} go through`, 28, 752, 25, PAPER, 'left', '400');
-  text(m.phase === 'intro' ? '' : m.time.toFixed(1) + ' s', 512, 752, 25, last ? PAPER : YEL, 'right', '400');
+  const last = !over && m.fins === m.keep - 1 && m.keep > 1, msg = over ? (m.keep === 1 ? 'Champion' : 'Through to ' + nextName(m.round)) : m.fins >= m.keep ? (m.keep === 1 ? name(ord8[0].id) + ' win it!' : `Top ${FOUR()} are through` + (m.times && m.fins < m.teams.length ? ', racing for places' : '')) : last ? 'One place left' : m.keep === 1 ? finalText : `First ${FOUR()} go through`, right = m.phase === 'intro' ? '' : m.time.toFixed(1) + ' s';
+  if (WIDE) { INFO = { msg, right, hot: last, cut: m.keep, rows: (m.phase === 'intro' ? m.teams : ord8).map((t, i) => ({ t, out: over ? t.place > 0 : m.fins >= m.keep && !(t.fin && t.fin <= m.keep), val: t.fin ? (m.times || t.at ? t.at.toFixed(2) : ord(i + 1)) : over ? ord(i + 1) : '' })) }; return; }
+  g.fillStyle = last ? RED : INK; g.fillRect(0, 722, 540, 128); text(msg, 28, 752, 25, PAPER, 'left', '400');
+  text(right, 512, 752, 25, last ? PAPER : YEL, 'right', '400');
   ord8.forEach((t, i) => { const want = 270 + (i - 3.5) * 62; t.sx = t.sx == null || !running ? want : t.sx + (want - t.sx) * .18;
     const out = over ? t.place > 0 : m.fins >= m.keep && !(t.fin && t.fin <= m.keep);
     disc(t.id, t.sx, 787, 24, out); text(code(t.id), t.sx, 830, 19, out ? 'rgba(255,246,220,.6)' : PAPER, 'center', '400');
@@ -691,7 +718,7 @@ const OX = 24, OY = 166;
 function bar(x1, y1, x2, y2, h, col) { g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.strokeStyle = INK; g.lineWidth = h * 2 + 1; g.stroke(); g.strokeStyle = col; g.lineWidth = h * 2 - 4; g.stroke(); }
 function paintRace() {
   const m = match, T = m.time, tr = m.track, top = m.cam, bot = top + Race.VIEW, ord8 = Race.order(m), over = m.phase === 'end';
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX, OY + 6, 474, Race.VIEW);
+  if (!WIDE) { g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX, OY + 6, 474, Race.VIEW); }
   g.save(); g.beginPath(); g.rect(OX, OY, Race.W, Race.VIEW); g.clip();
   g.fillStyle = PAPER; g.fillRect(OX, OY, Race.W, Race.VIEW);
   g.translate(OX, OY - top);
@@ -721,7 +748,7 @@ function paintRace() {
   g.restore();
   g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, Race.W, Race.VIEW);
   // whole track with every marble on it
-  const mx = 508, my = v => OY + 10 + Math.min(1, v / tr.end) * (Race.VIEW - 20);
+  const mx = WIDE ? 503.7 : 508, my = v => OY + 10 + Math.min(1, v / tr.end) * (Race.VIEW - 20);
   g.fillStyle = INK; g.fillRect(mx - 4, OY, 8, Race.VIEW); g.fillStyle = YEL; g.fillRect(mx - 4, my(top), 8, my(Math.min(tr.end, bot)) - my(top));
   for (const t of ord8.slice().reverse()) disc(t.id, mx, my(t.y), 11);
   if (m.phase === 'intro' && running && !m.seed) { g.fillStyle = INK; g.beginPath(); g.arc(CX - 16, CY, 60, 0, 7); g.fill(); text(Math.max(1, Math.ceil(3 - m.clock / 2.2 * 3)), CX - 16, CY + 30, 88, YEL); }
@@ -732,7 +759,7 @@ function paintRace() {
   }
 
   raceStrip(m, ord8, over, 'First one down wins');
-  text(foot('Race'), 270, 908, 40, INK);
+  foots(foot('Race'));
 }
 
 // ---------- sumo ----------
@@ -769,11 +796,11 @@ function paintSumo() {
   g.restore();
   const hot = m.phase === 'play' && l.length === m.keep + 1, fresh1 = m.last && T - m.last.outAt < 1.4 && m.phase === 'play';
   strip(l, m.phase === 'end' ? endText() : fresh1 ? `${name(m.last.id)} out` : hot ? (m.keep === 1 ? 'Last two' : 'Next one out decides') : w && m.phase === 'play' ? 'The ring is breaking!' : m.keep === 1 ? 'Last one standing wins' : `Which ${FOUR()} stay in?`, hot);
-  text(foot('Bout'), 270, 908, 40, INK);
+  foots(foot('Bout'));
 }
 
 // ---------- 400m ----------
-const M = 9, LW = 32, R0 = 232, HALF = 50 * M, RUNW = 492, RMID = R0 + LW * 4;
+const M = 9, LW = 32, R0 = 232, HALF = 50 * M, RMID = R0 + LW * 4;
 // Where a runner is on the stadium: d metres round, r pixels from the middle of the bend
 function at(d, r) {
   d = (d % 400 + 400) % 400; const q = Math.floor(d / 100), f = d / 100 - q;
@@ -789,13 +816,13 @@ function on(d, r, f) { const [x, y, a] = at(d, r); g.save(); g.translate(x, y); 
 function paintRun() {
   const m = match, T = m.time, ord8 = Run.order(m), over = m.phase === 'end', out = R0 + LW * 8, intro = m.phase === 'intro';
   const [cx, cy] = at(Math.max(0, m.cam), RMID), W2 = RUNW / 2, H2 = Race.VIEW / 2;
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW);
+  shade();
   g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
   g.fillStyle = '#4c9a52'; g.fillRect(OX, OY, RUNW, Race.VIEW);
   g.translate(OX + W2 - cx, OY + H2 - cy);
-  g.fillStyle = '#57a65c'; for (let y = -11; y < 11; y += 2) g.fillRect(-600, y * 80, 1200, 80);
+  g.fillStyle = '#57a65c'; for (let y = -23; y < 23; y += 2) g.fillRect(-600, y * 80, 1200, 80);
   oval(out + 8); g.fillStyle = PAPER; g.fill(); oval(out); g.fillStyle = '#c9553a'; g.fill();
-  g.save(); oval(R0 - 6); g.fillStyle = PAPER; g.fill(); oval(R0 - 12); g.clip(); g.fillStyle = '#4c9a52'; g.fillRect(-600, -900, 1200, 1800); g.fillStyle = '#57a65c'; for (let y = -11; y < 11; y += 2) g.fillRect(-600, y * 80, 1200, 80);
+  g.save(); oval(R0 - 6); g.fillStyle = PAPER; g.fill(); oval(R0 - 12); g.clip(); g.fillStyle = '#4c9a52'; g.fillRect(-600, -900, 1200, 1800); g.fillStyle = '#57a65c'; for (let y = -23; y < 23; y += 2) g.fillRect(-600, y * 80, 1200, 80);
   g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 4; g.strokeRect(-190, -HALF - 30, 380, 2 * HALF + 60); g.beginPath(); g.moveTo(-190, 0); g.lineTo(190, 0); g.stroke(); g.beginPath(); g.arc(0, 0, 80, 0, 7); g.stroke(); g.restore();
   g.strokeStyle = 'rgba(255,246,220,.75)'; g.lineWidth = 2; for (let k = 1; k < 8; k++) { oval(R0 + k * LW); g.stroke(); }
   // start and finish line
@@ -822,7 +849,7 @@ function paintRun() {
     g.restore();
     if (t.down > 0) { g.save(); g.translate(x, y); g.rotate(t.spin ? T * 14 : 1.4); disc(t.id, 0, 0, r); g.restore(); for (let i = 0; i < 3; i++) { const q = T * 5 + i * 2.1; g.fillStyle = YEL; g.strokeStyle = INK; g.lineWidth = 1.2; g.beginPath(); g.arc(x + Math.cos(q) * 17, y - 9 + Math.sin(q) * 6, 3.4, 0, 7); g.fill(); g.stroke(); } }
     else disc(t.id, x, y, r);
-    const bx = x - Math.cos(a) * 33, by = y - Math.sin(a) * 25; g.fillStyle = INK; g.fillRect(bx - 15, by - 7, 30, 14); text(code(t.id), bx, by + 5, 14, PAPER, 'center', '400');
+    chip(code(t.id), x - Math.cos(a) * (ROT ? 25 : 33), y - Math.sin(a) * (ROT ? 33 : 25), 30, 14, 14);
   }
   g.restore();
   g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW);
@@ -833,9 +860,9 @@ function paintRun() {
   for (const o of m.course) { const [x, y] = at(o.d, RMID); g.fillStyle = { hurdle: '#fff', water: '#7fb4e6', mud: '#5f3a1d', gate: '#0b7346', banana: YEL }[o.kind]; g.beginPath(); g.arc(x, y, 52, 0, 7); g.fill(); }
   g.restore();
   for (const t of ord8.slice().reverse()) { const [x, y] = at(t.d, RMID); disc(t.id, x0 + bw / 2 + x * k, y0 + bh / 2 + y * k, 8); }
-  if (intro && running) { g.fillStyle = INK; g.beginPath(); g.arc(CX, CY + 110, 56, 0, 7); g.fill(); text(Math.max(1, Math.ceil(3 - m.clock / 2.2 * 3)), CX, CY + 138, 82, YEL); }
+  if (intro && running && !WIDE) { g.fillStyle = INK; g.beginPath(); g.arc(CX, CY + 110, 56, 0, 7); g.fill(); text(Math.max(1, Math.ceil(3 - m.clock / 2.2 * 3)), CX, CY + 138, 82, YEL); }
   raceStrip(m, ord8, over, 'First one home wins');
-  text(foot('Race'), 270, 908, 40, INK);
+  foots(foot('Race'));
 }
 
 // ---------- territory war ----------
@@ -863,6 +890,7 @@ function paintLand() {
   if (m.phase === 'intro') for (const b of m.balls) { const nm = name(b.t.id); g.font = '400 21px "Passion One",Impact,sans-serif'; const w = Math.min(130, g.measureText(nm).width + 14); g.fillStyle = INK; g.fillRect(X(b.x) - w / 2, Y(b.y) + 18, w, 25); fitSmall(nm, X(b.x), Y(b.y) + 37, w - 10); }
   g.restore();
   const left = Math.max(0, m.limit - T), hot = m.phase === 'play' && left < 10;
+  if (WIDE) { INFO = { msg: over ? endText() : hot ? 'Last seconds!' : m.keep === 1 ? 'The biggest country wins' : `The biggest ${FOUR()} go through`, right: over ? '' : Math.ceil(left) + ' s', hot, cut: m.keep, rows: Land.order(m).map(t => ({ t, out: t.place > 0, val: Math.round(t.tiles / m.total * 100) + '%', col: tint(t) })) }; foots(foot('Match')); return; }
   g.fillStyle = INK; g.fillRect(28, 692, 484, 16); g.fillStyle = hot ? RED : YEL; g.fillRect(31, 695, 478 * left / m.limit, 10);
   g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128);
   text(over ? endText() : hot ? 'Last seconds!' : m.keep === 1 ? 'The biggest country wins' : `The biggest ${FOUR()} go through`, 28, 752, 25, PAPER, 'left', '400'); text(over ? '' : Math.ceil(left) + ' s', 512, 752, 25, hot ? PAPER : YEL, 'right', '400');
@@ -870,14 +898,14 @@ function paintLand() {
     g.fillStyle = tint(t); g.beginPath(); g.arc(t.sx, 787, 28, 0, 7); g.fill(); disc(t.id, t.sx, 787, 23, t.place > 0);
     text(code(t.id), t.sx, 832, 18, PAPER, 'center', '400'); text(Math.round(t.tiles / m.total * 100) + '%', t.sx, 847, 16, hot ? PAPER : YEL, 'center', '400'); });
   if (m.keep > 1) { g.fillStyle = YEL; g.fillRect(269 + (m.keep - 4) * 62, 764, 2, 80); }
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 }
 
 // ---------- one against one ----------
 function paintDuels() {
   const m = match, n = m.duels.length, draw1 = { pen: paintPen, bad: paintBad, pong: paintPong, vol: paintVol }[kind];
-  m.duels.forEach((d, i) => { const w = n > 1 ? 240 : 492, h = n > 1 ? 268 : 547, x = OX + (i % 2) * 252, y = OY + (i >> 1) * 279, k = w / 492;
-    g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(x + 5, y + 6, w, h);
+  m.duels.forEach((d, i) => { const row4 = WIDE && n > 1, w = row4 ? 335 : n > 1 ? 240 : 492, h = row4 ? 450 : n > 1 ? 268 : 547, x = OX + (row4 ? 10 + i * 348 : (i % 2) * 252), y = OY + (row4 ? 10 : (i >> 1) * 279), k = w / 492;
+    if (!WIDE) { g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(x + 5, y + 6, w, h); }
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); draw1(d, x, y, w, h, k); g.restore();
     g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(x, y, w, h);
     const wait = m.phase === 'intro' || m.ready > 0;
@@ -885,13 +913,14 @@ function paintDuels() {
     if (d.done && m.phase !== 'end') { const q = h * .5, t = d.team[d.win]; g.fillStyle = '#0b7346'; g.fillRect(x, y + q - 40 * k - 14, w, 80 * k + 28); disc(t.id, x + 44 * k + 14, y + q, 34 * k + 8); fit(name(t.id), x + w / 2 + 34 * k + 10, y + q + 4, Math.max(28, 52 * k), w - 120 * k - 36, PAPER); text(m.k === 7 ? 'win the final!' : m.k === 6 ? 'take 3rd place' : 'win ' + d.s[d.win] + '-' + d.s[1 - d.win], x + w / 2 + 34 * k + 10, y + q + 24 * k + 12, Math.max(18, 24 * k), YEL, 'center', '400'); }
   });
   const over = m.phase === 'end', row = over ? [...E.live(m), ...m.teams.filter(t => t.place).sort((a, b) => a.place - b.place)] : m.knock ? m.seat : m.teams, on = m.knock && !over ? m.duels[0].team : [];
+  if (WIDE) { const live = m.duels.filter(d => !d.done).length; INFO = { msg: over ? endText() : m.knock ? m.stage : m.keep === 5 ? 'Winners and 1 closest loser' : 'The four winners go through', right: over ? '' : m.knock ? `${m.k + 1} of 8` : live + (live === 1 ? ' duel left' : ' duels left'), hot: m.k === 7 && !over, rows: row.map((t, i) => ({ t, on: on.includes(t), out: over ? t.place > 0 : m.knock ? t.lost && !on.includes(t) && !(m.k < 6 && m.k > 3 && m.past.slice(4).some(d => d.team.includes(t))) : t.lost, val: over || t.place ? ord(t.place || i + 1) : on.includes(t) ? 'Playing' : '' })) }; foots(foot('Match')); return; }
   g.fillStyle = m.k === 7 && !over ? RED : INK; g.fillRect(0, 722, 540, 128);
   text(over ? endText() : m.knock ? m.stage : m.keep === 5 ? 'Winners and 1 closest loser' : 'The four winners go through', 28, 752, 25, PAPER, 'left', '400');
   const live = m.duels.filter(d => !d.done).length; text(over ? '' : m.knock ? `${m.k + 1} of 8` : live + (live === 1 ? ' duel left' : ' duels left'), 512, 752, 25, YEL, 'right', '400');
   row.forEach((t, i) => { const x = 270 + (i - 3.5) * 62 + (over ? 0 : i % 2 ? -3 : 3), out = over ? t.place > 0 : m.knock ? t.lost && !on.includes(t) && !(m.k < 6 && m.k > 3 && m.past.slice(4).some(d => d.team.includes(t))) : t.lost;
     if (on.includes(t)) { g.fillStyle = YEL; g.beginPath(); g.arc(x, 787, 28, 0, 7); g.fill(); }
     disc(t.id, x, 787, 24, out); text(code(t.id), x, 830, 19, out ? 'rgba(255,246,220,.6)' : PAPER, 'center', '400'); if (over || t.place) text(ord(t.place || i + 1), x, 846, 16, YEL, 'center', '400'); });
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 }
 function sign(s, x, y, w, k, good) { g.fillStyle = good ? '#0b7346' : RED; g.fillRect(x, y - 26 * k - 6, w, 52 * k + 12); text(s, x + w / 2, y + 14 * k + 3, Math.max(28, 50 * k), PAPER); }
 function corner(d, x, y, w, h, k) { // names and scores in the corners
@@ -956,15 +985,15 @@ function paintPen(d, x, y, w, h, k) {
 }
 
 // ---------- swimming ----------
-const count = (m, y = CY) => { if (m.phase === 'intro' && running) { g.fillStyle = INK; g.beginPath(); g.arc(CX, y, 56, 0, 7); g.fill(); text(Math.max(1, Math.ceil(3 - m.clock / 2.2 * 3)), CX, y + 28, 82, YEL); } };
+const count = (m, y = CY) => { if (!WIDE && m.phase === 'intro' && running) { g.fillStyle = INK; g.beginPath(); g.arc(CX, y, 56, 0, 7); g.fill(); text(Math.max(1, Math.ceil(3 - m.clock / 2.2 * 3)), CX, y + 28, 82, YEL); } };
 function paintSwim() {
   const m = match, T = m.time, ord8 = Swim.order(m), over = m.phase === 'end', LW8 = 57, x0 = OX + 18, top = OY + 26, H = Race.VIEW - 74, bot = top + H;
   const lead = ord8.find(t => !t.fin) || ord8[0]; m.stage = m.phase === 'play' && !m.fins ? Swim.STROKES[lead.leg] : '';
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW);
+  shade();
   g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
-  g.fillStyle = '#e9e2d0'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.strokeStyle = 'rgba(28,23,18,.12)'; g.lineWidth = 1; for (let i = 0; i < 28; i++) { g.beginPath(); g.moveTo(OX + i * 20, OY); g.lineTo(OX + i * 20, OY + 547); g.stroke(); }
+  g.fillStyle = '#e9e2d0'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.strokeStyle = 'rgba(28,23,18,.12)'; g.lineWidth = 1; for (let i = 0; i < 28; i++) { g.beginPath(); g.moveTo(OX + i * 20, OY); g.lineTo(OX + i * 20, OY + Race.VIEW); g.stroke(); }
   g.fillStyle = '#1b8fc4'; g.fillRect(x0, top, LW8 * 8, H); g.fillStyle = '#2ba0d4'; for (let l = 0; l < 8; l += 2) g.fillRect(x0 + l * LW8, top, LW8, H);
-  g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; for (let y = 0; y < 11; y++) for (let l = 0; l < 16; l++) { const px = x0 + l * 29 + 6 + Math.sin(T * 1.4 + y * 2 + l) * 5, py = top + 16 + y * 44 + (l % 2) * 18; g.beginPath(); g.arc(px, py, 8, .3, 2.2); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; for (let y = 0; y * 44 < H - 10; y++) for (let l = 0; l < 16; l++) { const px = x0 + l * 29 + 6 + Math.sin(T * 1.4 + y * 2 + l) * 5, py = top + 16 + y * 44 + (l % 2) * 18; g.beginPath(); g.arc(px, py, 8, .3, 2.2); g.stroke(); }
   g.fillStyle = 'rgba(12,60,100,.5)'; for (let l = 0; l < 8; l++) { const c = x0 + (l + .5) * LW8; g.fillRect(c - 2.5, top + 30, 5, H - 60); g.fillRect(c - 11, top + 28, 22, 5); g.fillRect(c - 11, bot - 33, 22, 5); }
   for (let l = 1; l < 8; l++) for (let i = 0; i * 9 < H; i++) { g.fillStyle = i < 6 || i > H / 9 - 7 ? RED : i % 2 ? '#fff' : YEL; g.fillRect(x0 + l * LW8 - 2, top + i * 9, 4, 7); }
   g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(x0, top, LW8 * 8, H);
@@ -978,11 +1007,11 @@ function paintSwim() {
     if (t.under > .3) { arm(.45, 1.5); arm(-.45, 1.5); } else if (leg === 0 || leg === 2) { arm(1, s); arm(-1, s); } else { arm(1, s); arm(-1, s + Math.PI); }
     g.restore();
     g.globalAlpha = t.under > .3 ? .7 : 1; disc(t.id, c, y, r); g.globalAlpha = 1;
-    if (t.oops && T - t.oops < 1.3) { g.fillStyle = RED; g.fillRect(c - 27, y + dir * 32 - 9, 54, 18); text('Bad turn', c, y + dir * 32 + 5, 15, PAPER, 'center', '400'); }
+    if (t.oops && T - t.oops < 1.3) chip('Bad turn', c, y + dir * (ROT ? 46 : 32), 54, 18, 15, RED);
     if (t.fin) { g.fillStyle = t.fin <= m.keep ? '#0b7346' : INK; g.beginPath(); g.arc(c, y - 34, 13, 0, 7); g.fill(); text(t.fin, c, y - 27, 20, PAPER); }
   }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m, CY - 10);
-  raceStrip(m, ord8, over, 'First one to the wall wins'); text(foot('Race'), 270, 908, 40, INK);
+  raceStrip(m, ord8, over, 'First one to the wall wins'); foots(foot('Race'));
 }
 
 // ---------- car race ----------
@@ -993,7 +1022,7 @@ function paintCar() {
   const m = match, T = m.time, K = m.track, ord8 = Car.order(m), over = m.phase === 'end', wet = Car.raining(m), W2 = RUNW / 2, H2 = Race.VIEW / 2;
   const lead = ord8[0]; m.stage = m.phase !== 'play' ? '' : m.safety > 0 ? 'Safety car' : m.fins ? 'Finish' : (wet ? 'Rain, ' : '') + 'Lap ' + Math.max(1, Math.min(3, Math.floor(lead.d / K.len) + 1)) + ' of 3';
   const [cx, cy] = carAt(K, m.phase === 'intro' ? -45 : m.cam, 0);
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW);
+  shade();
   g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); g.fillStyle = '#5f9e4f'; g.fillRect(OX, OY, RUNW, Race.VIEW);
   if (shake > 0) g.translate((Math.random() - .5) * 10 * shake, (Math.random() - .5) * 10 * shake);
   g.translate(OX + W2 - cx, OY + H2 - cy);
@@ -1020,14 +1049,14 @@ function paintCar() {
   for (const t of ord8.slice().reverse()) { const [x, y] = carAt(K, t.d, 0); disc(t.id, mx + x * k, my + y * k, 8); }
   if (m.safety > 0) { g.fillStyle = YEL; g.fillRect(OX, OY + Race.VIEW - 46, RUNW, 46); text('Safety car', OX + W2, OY + Race.VIEW - 13, 34, INK); }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m, CY + 120);
-  raceStrip(m, ord8, over, 'First one home wins'); text(foot('Race'), 270, 908, 40, INK);
+  raceStrip(m, ord8, over, 'First one home wins'); foots(foot('Race'));
 }
 
 // ---------- basketball ----------
 function paintHoop() {
   const m = match, T = m.time, over = m.phase === 'end', U = 246, cx = OX + U, hy = 34, H2 = Race.VIEW / 2, Yc = (c, v) => c ? OY + Race.VIEW - v : OY + v;
   const last2 = m.ball >= 8 && !m.sudden; m.stage = m.phase !== 'play' ? '' : m.sudden ? 'Sudden death' : m.ball < 4 ? 'Mid-range, 2 points' : m.ball < 8 ? 'Threes, 3 points' : 'Logo shots, 4 points';
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
   g.fillStyle = '#d99a56'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.strokeStyle = 'rgba(120,70,25,.28)'; g.lineWidth = 1.2; for (let i = 0; i < 21; i++) { g.beginPath(); g.moveTo(OX + i * 25, OY); g.lineTo(OX + i * 25, OY + Race.VIEW); g.stroke(); }
   g.lineWidth = 3; g.strokeStyle = '#fff';
   for (const c of [0, 1]) { const s = c ? -1 : 1, by = Yc(c, hy);
@@ -1038,7 +1067,7 @@ function paintHoop() {
   const ord8 = Hoop.order(m);
   for (const c of [0, 1]) {
     const n = m.phase === 'end' ? null : m.now[c], team = m.teams.filter(t => t.court === c), by = Yc(c, hy);
-    team.filter(t => !n || t !== n.t).forEach((t, i) => { const y = Yc(c, 128 + i * 40 - (c ? 0 : 0)); g.globalAlpha = m.sudden && !m.tied.includes(t) ? .4 : 1; disc(t.id, OX + 22, y, 15); text(t.pts, OX + 42, y + 7, 21, INK, 'left'); g.globalAlpha = 1; });
+    if (!WIDE) team.filter(t => !n || t !== n.t).forEach((t, i) => { const y = Yc(c, 128 + i * 40 - (c ? 0 : 0)); g.globalAlpha = m.sudden && !m.tied.includes(t) ? .4 : 1; disc(t.id, OX + 22, y, 15); text(t.pts, OX + 42, y + 7, 21, INK, 'left'); g.globalAlpha = 1; });
     const net = n && n.said && n.ok && m.t < Hoop.T.aim + Hoop.T.fly + .25; g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.arc(cx, by, 13, 0, 7); g.stroke(); g.strokeStyle = net ? YEL : '#e4572e'; g.lineWidth = 4; g.stroke();
     if (!n) continue;
     const sx = cx + n.s.x * U, sy = Yc(c, hy + n.s.y * U * (n.s.pts === 4 ? .92 : 1)), a = Hoop.T.aim, f = Hoop.T.fly, u = Math.max(0, Math.min(1, (m.t - a) / f)), hop = Math.max(0, Math.sin(Math.min(1, Math.max(0, m.t - a + .12) / .3) * Math.PI));
@@ -1048,31 +1077,34 @@ function paintHoop() {
     const br = 8.5 * (1 + z * .85); if (u > 0 && u < 1) { g.fillStyle = 'rgba(28,23,18,.3)'; g.beginPath(); g.arc(bx + z * 10, bb + z * 16, 8, 0, 7); g.fill(); }
     g.fillStyle = '#e8762c'; g.strokeStyle = INK; g.lineWidth = 1.8; g.beginPath(); g.arc(bx, bb - z * 10, br, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(bx - br, bb - z * 10); g.lineTo(bx + br, bb - z * 10); g.moveTo(bx, bb - z * 10 - br); g.lineTo(bx, bb - z * 10 + br); g.stroke();
     // who is shooting, their score and their ten balls
+    if (n.said) { const good = n.ok, w = good ? 62 : 74; chip(good ? '+' + (m.sudden ? 1 : n.s.pts) : 'Miss', cx, by + (c ? -1 : 1) * (WIDE ? 62 : 52), w, 34, 29, good ? '#0b7346' : RED); }
+    if (WIDE) continue;
     const py = c ? OY + Race.VIEW - 100 : OY + 8, px = OX + RUNW - 112; g.fillStyle = INK; g.fillRect(px, py, 104, 92); fit(code(n.t.id), px + 30, py + 30, 27, 54, PAPER); text(n.t.pts, px + 97, py + 32, 34, YEL, 'right');
     for (let i = 0; i < 10; i++) { const v = n.t.marks[i], qx = px + 14 + (i % 5) * 19, qy = py + 52 + (i > 4 ? 22 : 0); g.beginPath(); g.arc(qx, qy, 7, 0, 7); g.fillStyle = v == null ? 'rgba(255,246,220,.2)' : v ? '#35b36b' : RED; g.fill(); if (!m.sudden && i === m.ball && v == null) { g.strokeStyle = YEL; g.lineWidth = 2; g.stroke(); } }
-    if (n.said) { const good = n.ok; g.fillStyle = good ? '#0b7346' : RED; const w = good ? 62 : 74, qy = by + (c ? -52 : 52); g.fillRect(cx - w / 2, qy - 17, w, 34); text(good ? '+' + (m.sudden ? 1 : n.s.pts) : 'Miss', cx, qy + 10, 29, PAPER); }
   }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
-  const hot = !over && (last2 || m.sudden); g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128);
+  const hot = !over && (last2 || m.sudden);
+  if (WIDE) { INFO = { msg: over ? endText() : m.sudden ? 'Equal! Sudden death' : last2 ? 'Lowest score shoots first' : m.keep === 1 ? 'The best score wins' : `Best ${FOUR()} scores go through`, right: over || m.sudden ? '' : 'Ball ' + Math.min(10, m.ball + 1) + ' of 10', hot, cut: m.keep, rows: ord8.map(t => ({ t, out: t.place > 0, val: t.pts })) }; foots(foot('Match')); return; }
+  g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128);
   text(over ? endText() : m.sudden ? 'Equal! Sudden death' : last2 ? 'Lowest score shoots first' : m.keep === 1 ? 'The best score wins' : `Best ${FOUR()} scores go through`, 28, 752, 25, PAPER, 'left', '400');
   text(over ? '' : m.sudden ? '' : 'Ball ' + Math.min(10, m.ball + 1) + ' of 10', 512, 752, 25, hot ? PAPER : YEL, 'right', '400');
   ord8.forEach((t, i) => { const want = 270 + (i - 3.5) * 62; t.sx = t.sx == null || !running ? want : t.sx + (want - t.sx) * .18; const out = t.place > 0;
     disc(t.id, t.sx, 785, 23, out); text(code(t.id), t.sx, 825, 17, out ? 'rgba(255,246,220,.6)' : PAPER, 'center', '400'); text(t.pts, t.sx, 846, 22, hot && !over ? PAPER : YEL); });
   if (m.keep > 1) { g.fillStyle = YEL; g.fillRect(269 + (m.keep - 4) * 62, 764, 2, 80); }
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 }
 
 // ---------- basketball final: one court, one shooter ----------
 function paintFinalHoop() {
   const m = match, T = m.time, over = m.phase === 'end', U = 288, cx = OX + 246, hy = 66, by = OY + hy, ord8 = Hoop.order(m), last2 = m.ball >= 8 && !m.sudden, n = over ? null : m.now[0];
   m.stage = m.phase !== 'play' ? '' : m.sudden ? 'Sudden death' : m.ball < 4 ? 'Mid-range, 2 points' : m.ball < 8 ? 'Threes, 3 points' : 'Logo shots, 4 points';
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
   g.fillStyle = '#d99a56'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.strokeStyle = 'rgba(120,70,25,.28)'; g.lineWidth = 1.2; for (let i = 0; i < 17; i++) { g.beginPath(); g.moveTo(OX + i * 31, OY); g.lineTo(OX + i * 31, OY + 547); g.stroke(); }
   g.fillStyle = '#7b3fa8'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.fillRect(cx - 66, OY, 132, 206); g.strokeRect(cx - 66, OY, 132, 206); g.beginPath(); g.arc(cx, OY + 206, 50, 0, 7); g.stroke();
   g.beginPath(); g.arc(cx, by, .72 * U, 0, Math.PI); g.lineTo(cx - .72 * U, OY); g.moveTo(cx + .72 * U, by); g.lineTo(cx + .72 * U, OY); g.stroke();
   g.fillStyle = '#7b3fa8'; g.beginPath(); g.arc(cx, OY + 547, 104, 0, 7); g.fill(); g.stroke(); g.fillStyle = YEL; g.beginPath(); g.arc(cx, OY + 547, 44, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
   g.fillStyle = INK; g.fillRect(cx - 44, by - 31, 88, 8); g.fillRect(cx - 3, by - 27, 6, 14);
-  m.teams.filter(t => !n || t !== n.t).forEach((t, i) => { const y = OY + 246 + i * 41; g.globalAlpha = m.sudden && !m.tied.includes(t) ? .4 : 1; disc(t.id, OX + 23, y, 16); text(t.pts, OX + 45, y + 8, 23, INK, 'left'); g.globalAlpha = 1; });
+  if (!WIDE) m.teams.filter(t => !n || t !== n.t).forEach((t, i) => { const y = OY + 246 + i * 41; g.globalAlpha = m.sudden && !m.tied.includes(t) ? .4 : 1; disc(t.id, OX + 23, y, 16); text(t.pts, OX + 45, y + 8, 23, INK, 'left'); g.globalAlpha = 1; });
   const good = n && n.said && n.ok; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.arc(cx, by, 19, 0, 7); g.stroke(); g.strokeStyle = good ? YEL : '#e4572e'; g.lineWidth = 5; g.stroke();
   if (n) {
     const sx = cx + n.s.x * U, sy = by + (n.s.pts === 4 ? 372 : n.s.y * U), a = Hoop.T.aim, f = Hoop.T.fly, u = Math.max(0, Math.min(1, (m.t - a) / f)), hop = Math.max(0, Math.sin(Math.min(1, Math.max(0, m.t - a + .12) / .3) * Math.PI));
@@ -1087,9 +1119,10 @@ function paintFinalHoop() {
   }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
   scoreStrip(m, ord8, over ? endText() : m.sudden ? 'Equal! Sudden death' : last2 ? 'Lowest score shoots first' : 'The best score wins', over || m.sudden ? '' : 'Ball ' + Math.min(10, m.ball + 1) + ' of 10', !over && (last2 || m.sudden));
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 }
 function scoreStrip(m, l, msg, right, hot, tint) { // eight teams in order of points
+  if (WIDE) { INFO = { msg, right, hot, cut: m.keep, rows: l.map(t => ({ t, out: t.place > 0, val: t.show ?? t.pts, col: tint && TINT[t.i] })) }; return; }
   g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128); text(msg, 28, 752, 25, PAPER, 'left', '400'); text(right, 512, 752, 25, hot ? PAPER : YEL, 'right', '400');
   l.forEach((t, i) => { const want = 270 + (i - 3.5) * 62; t.sx = t.sx == null || !running ? want : t.sx + (want - t.sx) * .18; const out = t.place > 0;
     if (tint) { g.fillStyle = TINT[t.i]; g.beginPath(); g.arc(t.sx, 785, 28, 0, 7); g.fill(); }
@@ -1114,7 +1147,7 @@ function blocks(g0, q, X, Y, top, side) { const c = Park.C * q; // walls with a 
 function paintTag() {
   const m = match, T = m.time, k = m.park, q = Math.min(RUNW / k.w, Race.VIEW / k.h), ox = OX + (RUNW - k.w * q) / 2, oy = OY + (Race.VIEW - k.h * q) / 2, X = v => ox + v * q, Y = v => oy + v * q, over = m.phase === 'end', run = E.live(m), r = Tag.R * q * (m.rev ? 1.28 : 1), many = m.teams.length;
   m.stage = m.phase === 'play' ? m.hunters.length + ' hunters' : '';
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); if (shake > 0) g.translate((Math.random() - .5) * 8 * shake, (Math.random() - .5) * 8 * shake);
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); if (shake > 0) g.translate((Math.random() - .5) * 8 * shake, (Math.random() - .5) * 8 * shake);
   ground(k, q, X, Y, m.rev ? '#7a8f4a' : '#74b04f', m.rev ? '#82974f' : '#7cb856');
   for (const p of m.pads) { const lit = p.lit != null && T - p.lit < .3; g.fillStyle = lit ? '#fff' : YEL; g.strokeStyle = INK; g.lineWidth = 2 * q; g.beginPath(); g.roundRect(X(p.x - 12), Y(p.y - 12), 24 * q, 24 * q, 5 * q); g.fill(); g.stroke(); g.strokeStyle = RED; g.lineWidth = 3.4 * q; for (const d of [-4, 3]) { g.beginPath(); g.moveTo(X(p.x - 6), Y(p.y + d + 3)); g.lineTo(X(p.x), Y(p.y + d - 3)); g.lineTo(X(p.x + 6), Y(p.y + d + 3)); g.stroke(); } }
   m.tunnels.forEach((w, i) => { for (const p of w) { g.fillStyle = INK; g.beginPath(); g.arc(X(p.x), Y(p.y), 14 * q, 0, 7); g.fill(); g.strokeStyle = ['#4fb3ff', '#ff8ad0', '#ffb14f'][i]; g.lineWidth = 4 * q; g.stroke(); g.lineWidth = 2 * q; g.beginPath(); g.arc(X(p.x), Y(p.y), 7 * q, T * 3, T * 3 + 4); g.stroke(); } });
@@ -1137,11 +1170,12 @@ function paintTag() {
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m, CY - 90);
   const left = run.length - m.keep, hot = !over && m.phase === 'play' && left === 1, said = m.last && T - m.last.outAt < 1.4 && !over;
   crowdStrip(m, run, over ? endText() : said ? `${name(m.last.id)} caught${m.rev ? ', now a hunter!' : ''}` : hot ? 'Next one caught decides' : m.keep === 1 ? 'Last one free wins' : `Last ${FOUR()} free go through`, over ? '' : `${left} to catch`, hot);
-  text(m.rev ? `Revival, match ${m.no} of ${m.of}` : foot('Match'), 270, 908, 40, INK);
+  foots(m.rev ? `Revival, match ${m.no} of ${m.of}` : foot('Match'));
 }
 function crowdStrip(m, l, msg, right, hot) { // any number of teams, the ones still in first
   if (m.teams.length <= 8) { strip(l, msg, hot); return; }
   const row = [...l, ...m.teams.filter(t => t.place).sort((a, b) => a.place - b.place)], big = row.length <= 16, per = big ? 16 : 13, w = big ? 31 : 38;
+  if (WIDE) { INFO = { msg, right, hot, crowd: row, stats: [['Free', l.length], ['Caught', row.length - l.length]] }; return; }
   g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128); text(msg, 28, 750, 25, PAPER, 'left', '400'); text(right, 512, 750, 25, hot ? PAPER : YEL, 'right', '400');
   row.forEach((t, i) => { const x = 270 + (i % per - (per - 1) / 2) * w, y = big ? 784 : 773 + Math.floor(i / per) * 28; disc(t.id, x, y, big ? 13.5 : 12, t.place > 0); if (big) { text(code(t.id), x, 814, 14, t.place ? 'rgba(255,246,220,.6)' : PAPER, 'center', '400'); if (t.place) text(ord(t.place), x, 832, 14, t.place < 12 ? YEL : 'rgba(255,246,220,.6)', 'center', '400'); } });
   if (big) { g.fillStyle = YEL; g.fillRect(269 + (m.keep - 8) * w, 762, 2, 76); }
@@ -1150,30 +1184,30 @@ function crowdStrip(m, l, msg, right, hot) { // any number of teams, the ones st
 // ---------- archery ----------
 const RINGS = ['#fffdf5', '#fffdf5', '#2a2622', '#2a2622', '#3b8fd6', '#3b8fd6', '#d8362a', '#d8362a', '#ffc72e', '#ffc72e'];
 function paintBow() {
-  const m = match, T = m.time, over = m.phase === 'end', ord8 = Bow.order(m), n = over ? null : m.now, W = 123, H = 206, FR = 49, pos = t => [OX + (t.seat % 4 + .5) * W, OY + (t.seat > 3 ? 341 : 0) + 58], last = m.end === Bow.ENDS - 1 && !m.shoot;
+  const m = match, T = m.time, over = m.phase === 'end', ord8 = Bow.order(m), n = over ? null : m.now, kf = WIDE ? 1.36 : 1, W = WIDE ? 175 : 123, H = WIDE ? 335 : 206, FR = 49 * kf, pos = t => WIDE ? [OX + (t.seat + .5) * W, OY + 122] : [OX + (t.seat % 4 + .5) * W, OY + (t.seat > 3 ? 341 : 0) + 58], last = m.end === Bow.ENDS - 1 && !m.shoot;
   m.stage = m.phase !== 'play' ? '' : m.shoot ? 'Shoot-off' : 'Arrow ' + Math.min(6, m.end + 1) + ' of 6';
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
-  g.fillStyle = '#69ad5b'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.fillStyle = '#74b866'; for (let i = 0; i < 4; i += 2) { g.fillRect(OX + i * W, OY, W, H); g.fillRect(OX + (i + 1) * W, OY + 341, W, H); }
-  for (const t of m.teams) { const [x, y] = pos(t), me = n && n.t === t, dim = m.shoot && !m.tied.includes(t);
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
+  g.fillStyle = '#69ad5b'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.fillStyle = '#74b866'; for (let i = 0; i < (WIDE ? 8 : 4); i += 2) { g.fillRect(OX + i * W, OY, W, H); if (!WIDE) g.fillRect(OX + (i + 1) * W, OY + 341, W, H); }
+  for (const t of m.teams) { g.save(); g.translate(...pos(t)); g.scale(kf, kf); const x = 0, y = 0, W = 123, H = 206, FR = 49, me = n && n.t === t, dim = m.shoot && !m.tied.includes(t);
     if (me) { g.fillStyle = 'rgba(255,246,220,.5)'; g.fillRect(x - W / 2 + 3, y - 55, W - 6, H - 6); }
     g.globalAlpha = dim || t.place ? .45 : 1; g.fillStyle = 'rgba(28,23,18,.3)'; g.beginPath(); g.arc(x + 3, y + 6, FR + 3, 0, 7); g.fill(); g.fillStyle = '#c98a45'; g.beginPath(); g.arc(x, y, FR + 4, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke();
     RINGS.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, FR * (1 - i / 10), 0, 7); g.fill(); g.strokeStyle = i === 3 ? 'rgba(255,255,255,.6)' : 'rgba(28,23,18,.55)'; g.lineWidth = .7; g.stroke(); });
     for (const a of [...t.arrows, ...t.off]) { const q = Math.min(1.1, a.d) / (a.d || 1), ax = x + a.x * q * FR, ay = y + a.y * q * FR; g.strokeStyle = INK; g.lineWidth = 3.4; g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + 5, ay + 11); g.stroke(); g.strokeStyle = t.off.includes(a) ? '#fff' : '#36d07a'; g.lineWidth = 1.8; g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(ax, ay, 2.4, 0, 7); g.fill(); }
     disc(t.id, x - 38, y + 75, 17); text(code(t.id), x - 18, y + 81, 18, INK, 'left'); text(t.pts, x + 56, y + 84, 29, '#8a1c1c', 'right');
     for (let i = 0; i < 6; i++) { const a = t.arrows[i], qx = x - 54 + i * 18.2; g.fillStyle = a ? a.pts === 10 ? YEL : PAPER : 'rgba(28,23,18,.2)'; g.fillRect(qx, y + 100, 16.4, 20); if (a) text(a.pts, qx + 8.2, y + 116, 17, INK, 'center', '400'); }
-    g.globalAlpha = 1; if (m.shoot && t.off.length) { g.fillStyle = INK; g.fillRect(x - 54, y + 99, 108, 22); text((t.off[0].d * 61).toFixed(1) + ' cm off', x, y + 116, 18, YEL, 'center', '400'); } }
+    g.globalAlpha = 1; if (m.shoot && t.off.length) { g.fillStyle = INK; g.fillRect(x - 54, y + 99, 108, 22); text((t.off[0].d * 61).toFixed(1) + ' cm off', x, y + 116, 18, YEL, 'center', '400'); } g.restore(); }
   // the shooting line in the middle
   const my = OY + H, mh = 135; g.fillStyle = INK; g.fillRect(OX, my, RUNW, mh); g.fillStyle = '#d9c08a'; g.fillRect(OX, my + 4, RUNW, mh - 8);
   const w = m.wind, wx = OX + 66, wy = my + 58; g.fillStyle = INK; g.beginPath(); g.arc(wx, wy, 40, 0, 7); g.fill(); g.save(); g.translate(wx, wy); g.rotate(w.a); g.fillStyle = w.v > .66 ? RED : w.v > .33 ? YEL : '#7fd6a0'; const L = 12 + w.v * 19; g.beginPath(); g.moveTo(L, 0); g.lineTo(L - 14, -12); g.lineTo(L - 14, -4.5); g.lineTo(-L, -4.5); g.lineTo(-L, 4.5); g.lineTo(L - 14, 4.5); g.lineTo(L - 14, 12); g.closePath(); g.fill(); g.restore(); text('Wind ' + (w.v * 9).toFixed(1) + ' m/s', wx, my + 121, 20, INK, 'center', '400');
-  if (n) { const [tx, ty] = pos(n.t), hx = tx + n.x * FR * Math.min(1, 1.1 / Math.max(1.1, n.d)), hy = ty + n.y * FR * Math.min(1, 1.1 / Math.max(1.1, n.d)), sx = CX - 10, sy = my + 62, a = Math.atan2(hy - sy, hx - sx), pull = Math.min(1, m.t / Bow.T.aim), u = Math.max(0, Math.min(1, (m.t - Bow.T.aim) / Bow.T.fly));
+  if (n) { const [tx, ty] = pos(n.t), hx = tx + n.x * FR * Math.min(1, 1.1 / Math.max(1.1, n.d)), hy = ty + n.y * FR * Math.min(1, 1.1 / Math.max(1.1, n.d)), sx = OX + RUNW / 2 - 10, sy = my + 62, a = Math.atan2(hy - sy, hx - sx), pull = Math.min(1, m.t / Bow.T.aim), u = Math.max(0, Math.min(1, (m.t - Bow.T.aim) / Bow.T.fly));
     const shaft = (x, y, len) => { g.save(); g.translate(x, y); g.rotate(a); g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(-len, 0); g.lineTo(0, 0); g.stroke(); g.fillStyle = INK; g.beginPath(); g.moveTo(9, 0); g.lineTo(-3, -5); g.lineTo(-3, 5); g.fill(); g.fillStyle = '#36d07a'; g.fillRect(-len, -5, 11, 10); g.restore(); };
     g.save(); g.translate(sx, sy); g.rotate(a); g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.arc(4, 0, 44, -1.05, 1.05); g.stroke(); g.strokeStyle = '#8f5a2a'; g.lineWidth = 4.5; g.stroke(); const back = u > 0 ? 26 : 26 - pull * 44, bx = 4 + 44 * Math.cos(1.05), byy = 44 * Math.sin(1.05); g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.moveTo(bx, -byy); g.lineTo(back, 0); g.lineTo(bx, byy); g.stroke(); g.restore();
     disc(n.t.id, sx, sy, 27); if (u <= 0) shaft(sx + Math.cos(a) * (62 - pull * 16), sy + Math.sin(a) * (62 - pull * 16), 44); else if (u < 1) shaft(sx + (hx - sx) * u, sy + (hy - sy) * u, 34);
-    fit(name(n.t.id), CX - 10, my + 121, 23, 200, INK);
+    fit(name(n.t.id), OX + RUNW / 2 - 10, my + 121, 23, 200, INK);
     const px = OX + RUNW - 70; if (n.said) { g.fillStyle = n.pts === 10 ? '#0b7346' : INK; g.beginPath(); g.arc(px, my + 64, 44, 0, 7); g.fill(); text(m.shoot ? (n.d * 61).toFixed(0) : n.pts || 'M', px, my + 85, 62, YEL); } }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
   scoreStrip(m, ord8, over ? endText() : m.shoot ? 'Equal! Closest to the middle' : last ? 'Lowest score shoots first' : m.keep === 1 ? 'The best score wins' : `Best ${FOUR()} scores go through`, '', !over && (last || m.shoot));
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 }
 
 // ---------- paintball ----------
@@ -1183,7 +1217,7 @@ function paintArena() {
   m.stage = m.extra && !over ? 'Extra time' : '';
   if (splatOf !== m) { splatOf = m; splatN = 0; splatG.setTransform(2, 0, 0, 2, 0, 0); splatG.clearRect(0, 0, 492, 547); }
   for (; splatN < m.splats.length; splatN++) { const p = m.splats[splatN], c = splatG; c.globalAlpha = .8; c.fillStyle = TINT[p.c]; c.beginPath(); c.arc(p.x, p.y, p.r * .72, 0, 7); c.fill(); for (let i = 0; i < 7; i++) { const a = i * .9 + p.x, d = p.r * (.7 + (i * 37 % 10) / 14); c.beginPath(); c.arc(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d, p.r * (.12 + (i % 3) * .08), 0, 7); c.fill(); } }
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
   ground(k, 1, X, Y, '#e4ded0', '#dbd4c4'); blocks(k, 1, X, Y, '#8d97a3', '#5e6873'); g.drawImage(splatCv, ox, oy, 492, 547);
   for (const s of m.shots) { const c = TINT[s.t.i]; g.strokeStyle = c; g.lineWidth = 4; g.beginPath(); g.moveTo(X(s.x), Y(s.y)); g.lineTo(X(s.x - s.vx * .035), Y(s.y - s.vy * .035)); g.stroke(); g.fillStyle = c; g.strokeStyle = INK; g.lineWidth = 1.3; g.beginPath(); g.arc(X(s.x), Y(s.y), 4.2, 0, 7); g.fill(); g.stroke(); }
   for (const p of m.men) { const x = X(p.x), y = Y(p.y), r = Paintball.R;
@@ -1196,15 +1230,15 @@ function paintArena() {
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
   const hot = m.phase === 'play' && left < 10;
   scoreStrip(m, ord8, over ? endText() : m.extra ? 'Equal! Next hits decide' : hot ? 'Last seconds!' : m.keep === 1 ? 'Most hits wins' : `Best ${FOUR()} scores go through`, over ? '' : m.extra ? '+' + (T - Paintball.LIMIT).toFixed(0) + ' s' : Math.ceil(left) + ' s', hot, true);
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 }
 
 // ---------- weightlifting ----------
 function paintLift() {
-  const m = match, T = m.time, over = m.phase === 'end', l = E.live(m), W = 123, H = 273.5, f0 = Math.min(1, m.t / Lift.LEN); m.stage = m.phase === 'intro' ? '' : m.kg + ' kg';
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); if (shake > 0) g.translate(0, (Math.random() - .5) * 10 * shake);
-  for (const t of m.teams) { const x = OX + (t.seat % 4 + .5) * W, y0 = OY + (t.seat > 3 ? H : 0), floor = y0 + 218, body = y0 + 150, dead = t.place > 0;
-    g.fillStyle = (t.seat + (t.seat > 3 ? 1 : 0)) % 2 ? '#3a3f58' : '#434966'; g.fillRect(x - W / 2, y0, W, H); g.fillStyle = 'rgba(255,246,200,.1)'; g.beginPath(); g.moveTo(x - 12, y0); g.lineTo(x + 12, y0); g.lineTo(x + 58, floor); g.lineTo(x - 58, floor); g.fill();
+  const m = match, T = m.time, over = m.phase === 'end', l = E.live(m), W = 123, KL = WIDE ? 1400 / 984 : 1, H = WIDE ? 470 / KL : 273.5, f0 = Math.min(1, m.t / Lift.LEN); m.stage = m.phase === 'intro' ? '' : m.kg + ' kg';
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); if (shake > 0) g.translate(0, (Math.random() - .5) * 10 * shake); if (WIDE) { g.translate(OX, OY); g.scale(KL, KL); g.translate(-OX, -OY); }
+  for (const t of m.teams) { const x = OX + (t.seat % (WIDE ? 8 : 4) + .5) * W, y0 = OY + (t.seat > 3 && !WIDE ? H : 0), floor = y0 + H - 55.5, body = y0 + H - 123.5, dead = t.place > 0;
+    g.fillStyle = (t.seat + (t.seat > 3 && !WIDE ? 1 : 0)) % 2 ? '#3a3f58' : '#434966'; g.fillRect(x - W / 2, y0, W, H); g.fillStyle = 'rgba(255,246,200,.1)'; g.beginPath(); g.moveTo(x - 12, y0); g.lineTo(x + 12, y0); g.lineTo(x + 58, floor); g.lineTo(x - 58, floor); g.fill();
     g.fillStyle = INK; g.fillRect(x - W / 2, floor, W, H); g.fillStyle = '#c98a45'; g.fillRect(x - W / 2, floor + 3, W, 12); fit(name(t.id), x, y0 + H - 14, 22, W - 12, dead ? 'rgba(255,246,220,.55)' : PAPER);
     // how high the bar is: floor, chest, overhead
     const stop = !t.ok && t.fail != null ? t.fail : 9, lift = Math.min(f0, stop), chest = body + 6, high = body - 66, lo = floor - 19; let by = lo, shakeX = 0, sweat = false;
@@ -1220,41 +1254,41 @@ function paintLift() {
     if (dead) { g.fillStyle = INK; g.fillRect(x - 48, y0 + 14, 96, 48); text(ord(t.place), x, y0 + 38, 27, YEL); text(t.best ? 'Best ' + t.best + ' kg' : 'No lift', x, y0 + 56, 17, PAPER, 'center', '400'); }
     else if (t.done) { const good = t.ok, col = good ? '#0b7346' : t.saved ? '#b07a00' : RED; g.fillStyle = col; g.fillRect(x - W / 2 + 6, y0 + 14, W - 12, 34); text(good ? 'Good lift' : t.saved ? 'Held longest' : 'Dropped', x, y0 + 39, 25, PAPER); }
     else { g.fillStyle = 'rgba(28,23,18,.5)'; g.fillRect(x - 40, y0 + 18, 80, 12); const v = m.phase === 'intro' ? 0 : lift; g.fillStyle = v > .64 ? YEL : PAPER; g.fillRect(x - 38, y0 + 20, 76 * v, 8); } }
-  g.strokeStyle = INK; g.lineWidth = 3; for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(OX + i * W, OY); g.lineTo(OX + i * W, OY + 547); g.stroke(); } g.beginPath(); g.moveTo(OX, OY + H); g.lineTo(OX + RUNW, OY + H); g.stroke();
+  g.strokeStyle = INK; g.lineWidth = 3; for (let i = 1; i < (WIDE ? 8 : 4); i++) { g.beginPath(); g.moveTo(OX + i * W, OY); g.lineTo(OX + i * W, OY + 547); g.stroke(); } if (!WIDE) { g.beginPath(); g.moveTo(OX, OY + H); g.lineTo(OX + RUNW, OY + H); g.stroke(); }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW);
   count(m, OY + H);
   const hot = !over && l.length === m.keep + 1; strip(l, over ? endText() : m.phase === 'play' ? `${m.kg} kg, ` + (m.keep === 1 ? 'last one lifting wins' : `last ${FOUR()} go through`) : m.keep === 1 ? 'Last one lifting wins' : `Last ${FOUR()} lifting go through`, hot);
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 }
 
 // ---------- red light, green light ----------
 const now2 = () => performance.now() / 1000;
 const LAMP = { green: '#2fbf5b', yellow: '#ffc72e', red: '#e0301e' };
 function paintLight() {
-  const m = match, T = m.time, n = m.teams.length, over = m.phase === 'end', l = E.live(m), S0 = m.phase === 'intro' ? 'red' : m.light, red = S0 === 'red' && m.phase === 'play', r = n > 100 ? 9 : n > 40 ? 11.5 : n > 16 ? 15 : 22, line = OY + 124, deep = Math.max(...m.teams.map(t => t.off)), y0 = OY + 547 - 16 - deep - (n > 8 ? 0 : 26), fin = m.fins;
+  const m = match, T = m.time, n = m.teams.length, over = m.phase === 'end', l = E.live(m), S0 = m.phase === 'intro' ? 'red' : m.light, red = S0 === 'red' && m.phase === 'play', r = n > 100 ? 9 : n > 40 ? 11.5 : n > 16 ? 15 : 22, hb = WIDE ? 112 : 58, line = OY + hb + 66, deep = Math.max(...m.teams.map(t => t.off)), y0 = OY + Race.VIEW - 16 - deep - (n > 8 ? 0 : WIDE ? 44 : 26), fin = m.fins;
   m.stage = m.phase === 'play' ? `Red light ${m.turns}` : m.title; if (!m.turns) m.stage = '';
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
-  g.fillStyle = '#5fae57'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.fillStyle = '#6ab961'; for (let i = 0; i < 7; i += 2) g.fillRect(OX, line + i * 62, RUNW, 62);
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
+  g.fillStyle = '#5fae57'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.fillStyle = '#6ab961'; for (let i = 0; i * 62 < Race.VIEW; i += 2) g.fillRect(OX, line + i * 62, RUNW, 62);
   g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(OX, y0 - r - 5); g.lineTo(OX + RUNW, y0 - r - 5); g.stroke();
   for (let i = 0; i < 41; i++) for (const j of [0, 1]) { g.fillStyle = (i + j) % 2 ? '#fff' : INK; g.fillRect(OX + i * 12, line - 12 + j * 6, 12, 6); }
-  g.fillStyle = '#efe1b4'; g.fillRect(OX, OY + 58, RUNW, 54); if (!fin) text('Safe zone', CX, OY + 95, 30, 'rgba(28,23,18,.4)');
-  if (red) { g.fillStyle = 'rgba(224,48,30,.16)'; g.fillRect(OX, line, RUNW, 430); }
+  g.fillStyle = '#efe1b4'; g.fillRect(OX, OY + hb, RUNW, 54); if (!fin) { const z = ROT; ROT = 0; text('Safe zone', CX, OY + hb + 37, 30, 'rgba(28,23,18,.4)'); ROT = z; }
+  if (red) { g.fillStyle = 'rgba(224,48,30,.16)'; g.fillRect(OX, line, RUNW, Race.VIEW); }
   // the traffic light
-  g.fillStyle = INK; g.fillRect(OX, OY, RUNW, 58); ['red', 'yellow', 'green'].forEach((c, i) => { const x = CX - 58 + i * 58, on = c === S0 || c === 'yellow' && S0 === 'yellow'; if (on) { g.fillStyle = LAMP[c]; g.globalAlpha = .35; g.beginPath(); g.arc(x, OY + 29, 29, 0, 7); g.fill(); g.globalAlpha = 1; } g.fillStyle = on ? LAMP[c] : '#453d33'; g.beginPath(); g.arc(x, OY + 29, 21, 0, 7); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 2; g.stroke(); });
-  const word = m.phase !== 'play' ? '' : S0 === 'green' ? (m.fake && m.t < .8 ? 'Fake!' : 'Run!') : S0 === 'yellow' ? 'Careful' : 'Stop!'; text(word, OX + 66, OY + 40, 32, LAMP[S0]); text(word && S0 === 'red' ? (m.n ? m.n + ' out' : 'Nobody') : '', OX + RUNW - 62, OY + 40, 30, PAPER);
+  g.fillStyle = INK; g.fillRect(OX, OY, RUNW, hb); ['red', 'yellow', 'green'].forEach((c, i) => { const x = CX - 58 + i * 58, on = c === S0 || c === 'yellow' && S0 === 'yellow'; if (on) { g.fillStyle = LAMP[c]; g.globalAlpha = .35; g.beginPath(); g.arc(x, OY + hb / 2, 29, 0, 7); g.fill(); g.globalAlpha = 1; } g.fillStyle = on ? LAMP[c] : '#453d33'; g.beginPath(); g.arc(x, OY + hb / 2, 21, 0, 7); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 2; g.stroke(); });
+  const word = m.phase !== 'play' ? '' : S0 === 'green' ? (m.fake && m.t < .8 ? 'Fake!' : 'Run!') : S0 === 'yellow' ? 'Careful' : 'Stop!'; text(word, OX + 66, OY + hb / 2 + 11, 32, LAMP[S0]); text(word && S0 === 'red' ? (m.n ? m.n + ' out' : 'Nobody') : '', OX + RUNW - 62, OY + hb / 2 + 11, 30, PAPER);
   const at2 = t => { const u = t.d / Light.LEN; return [OX + t.x * RUNW, y0 + t.off * (1 - u) - u * (y0 - line + 8)]; };
-  for (const t of m.teams) if (t.fin) { const small = m.keep > 40, per = small ? 43 : m.keep > 10 ? 16 : 8, q = t.fin - 1, x = OX + (q % per + .5) * RUNW / per, y = small ? OY + 66 + Math.floor(q / per) * 15 : m.keep > 10 ? OY + 72 + Math.floor(q / per) * 27 : OY + 85, u = Math.min(1, (T - t.finAt) / .35), [a, b] = at2(t); disc(t.id, a + (x - a) * u, b + (y - b) * u, r + ((small ? 7 : m.keep > 10 ? 12.5 : 22) - r) * u); }
+  for (const t of m.teams) if (t.fin) { const small = m.keep > 40, per = small ? 43 : m.keep > 10 ? 16 : 8, q = t.fin - 1, x = OX + (q % per + .5) * RUNW / per, y = small ? OY + hb + 8 + Math.floor(q / per) * 15 : m.keep > 10 ? OY + hb + 14 + Math.floor(q / per) * 27 : OY + hb + 27, u = Math.min(1, (T - t.finAt) / .35), [a, b] = at2(t); disc(t.id, a + (x - a) * u, b + (y - b) * u, r + ((small ? 7 : m.keep > 10 ? 12.5 : 22) - r) * u); }
   const field = m.teams.filter(t => !t.fin && (!t.place || t.hit != null && T - t.hit < 1.35)).sort((a, b) => (a.id === ringId) - (b.id === ringId) || a.d - b.d);
   for (const t of field) { let [x, y] = at2(t); const run = t.v > 0 && m.phase === 'play'; if (run) y -= Math.abs(Math.sin(T * 13 + t.id)) * r * .3;
     if (t.hit != null) { const e = T - t.hit; g.globalAlpha = e > 1 ? Math.max(0, 1 - (e - 1) / .35) : 1; x += Math.sin(T * 60) * 1.6; if (e > 1) y += (e - 1) * 60; g.fillStyle = RED; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.fill(); disc(t.id, x, y, r); g.strokeStyle = '#fff'; g.lineWidth = r * .22; g.beginPath(); for (const s of [-1, 1]) { g.moveTo(x - r * .5, y - s * r * .5); g.lineTo(x + r * .5, y + s * r * .5); } g.stroke(); g.globalAlpha = 1; continue; }
     if (t.back != null && T - t.back < 1.3) { g.fillStyle = '#2fbf5b'; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.fill(); }
-    disc(t.id, x, y, r); if (n > 8 && t.id === ringId) { const v = y - r - 14 - Math.abs(Math.sin(now2() * 5)) * 4; g.fillStyle = INK; g.fillRect(x - 21, v - 19, 42, 20); g.beginPath(); g.moveTo(x - 7, v); g.lineTo(x + 7, v); g.lineTo(x, v + 8); g.fill(); text(code(t.id), x, v - 3, 20, '#ffd21f', 'center', '400'); } if (n <= 8) { g.fillStyle = INK; g.fillRect(x - 27, y + r + 3, 54, 19); text(code(t.id), x, y + r + 19, 19, PAPER, 'center', '400'); } }
+    disc(t.id, x, y, r); if (n > 8 && t.id === ringId) up(x, y, () => { const v = -r - 14 - Math.abs(Math.sin(now2() * 5)) * 4; g.fillStyle = INK; g.fillRect(-21, v - 19, 42, 20); g.beginPath(); g.moveTo(-7, v); g.lineTo(7, v); g.lineTo(0, v + 8); g.fill(); text(code(t.id), 0, v - 3, 20, '#ffd21f', 'center', '400'); }); if (n <= 8) chip(code(t.id), x, y + r + (ROT ? 32 : 12.5), 54, 19, 19); }
   g.restore(); g.strokeStyle = red ? RED : INK; g.lineWidth = red ? 8 : 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
   const left = l.length - m.keep, msg = over ? endText() : m.phase === 'intro' ? (m.keep === 1 ? 'First over the line wins' : `First ${FOUR()} are safe`) : red && m.saved ? `${m.saved} come back, too many out` : red ? (m.n ? `${m.n} caught moving` : 'Everybody stopped') : S0 === 'yellow' ? 'Red is coming...' : m.keep === 1 ? 'First over the line wins' : `First ${FOUR()} are safe`;
-  if (n <= 8) strip(l, msg, red); else {
+  if (n <= 8) strip(l, msg, red); else if (WIDE) INFO = { msg, right: left > 0 && !over ? left + ' must go' : '', hot: red, stats: [['Safe', over ? m.keep : fin + ' / ' + m.keep], ['Running', over ? 0 : l.length - fin], ['Out', n - l.length]] }; else {
     g.fillStyle = red ? RED : INK; g.fillRect(0, 722, 540, 128); text(msg, 28, 752, 25, PAPER, 'left', '400'); text(left > 0 && !over ? left + ' must go' : '', 512, 752, 25, red ? PAPER : YEL, 'right', '400');
     [['Safe', over ? m.keep : fin + ' / ' + m.keep], ['Running', over ? 0 : l.length - fin], ['Out', n - l.length]].forEach(([a, b], i) => { const x = 98 + i * 172; g.fillStyle = 'rgba(255,246,220,.13)'; g.fillRect(x - 78, 766, 156, 70); text(b, x, 805, 40, PAPER); text(a, x, 827, 20, red ? PAPER : YEL, 'center', '400'); }); }
-  text(foot('Race'), 270, 908, 40, INK);
+  foots(foot('Race'));
 }
 
 // ---------- falling floor ----------
@@ -1262,7 +1296,7 @@ function paintFloor() {
   const m = match, T = m.time, F = Floor, over = m.phase === 'end', l = E.live(m), top = m.teams.some(t => !t.place && t.f === 0), cx = CX, cy = OY + 273.5; if (!running && m.z == null || m.phase === 'intro') m.z = 0; else if (!top) m.z = Math.min(1, (m.z || 0) + .035);
   const Z = .8 + .2 * m.z, at2 = (x, y, z) => [cx + (x - F.W / 2) * z, cy + (y - F.H / 2) * z];
   m.stage = m.phase !== 'play' ? '' : top ? 'Two floors' : 'Last floor';
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); g.fillStyle = '#17112e'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(OX + (i * 97 % 492), OY + (i * 151 % 547), 1 + i % 3, 0, 7); g.fill(); }
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); g.fillStyle = '#17112e'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(OX + (i * 97 % 492), OY + (i * 151 % 547), 1 + i % 3, 0, 7); g.fill(); }
   const COL = [[['#ffd873', '#ffcb4f'], '#f0935a', '#e0301e'], [['#79cfe8', '#62bfdc'], '#4d7fd0', '#8a3fd0']];
   const tiles = (f, z) => m.floors[f].forEach((q, i) => { const X = i % F.NX, Y = Math.floor(i / F.NX); let k = 1, dx = 0, dy = 0; if (q.h <= 0) { const u = (T - q.gone) / .35; if (u >= 1) return; k = 1 - u; g.globalAlpha *= 1 - u; } else if (q.s != null) { dx = Math.sin(T * 55 + i) * 2.2; dy = Math.cos(T * 49 + i) * 2; }
     const [x, y] = at2((X + .5) * F.CW, (Y + .5) * F.CH, z), w = F.CW * z * k, h = F.CH * z * k, C = COL[f]; g.fillStyle = 'rgba(10,6,30,.55)'; g.fillRect(x - w / 2 + 1 + dx, y - h / 2 + 5 + dy, w - 2, h - 1); g.fillStyle = q.h <= 0 || q.s != null ? C[2] : q.h === 1 ? C[1] : C[0][(X + Y) % 2]; g.fillRect(x - w / 2 + 1 + dx, y - h / 2 + 1 + dy, w - 2, h - 3);
@@ -1274,20 +1308,20 @@ function paintFloor() {
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
   const hot = !over && m.phase === 'play' && l.length === m.keep + 1, said = !over && m.last && m.last.place && T - m.last.outAt < 1.3, down = !over && m.down && T - m.down.at < 1.1;
   strip(l, over ? endText() : said ? name(m.last.id) + ' is out' : down ? name(m.down.t.id) + ' fell to floor 2' : hot ? 'Next fall decides' : m.keep === 1 ? 'Last one standing wins' : `Last ${FOUR()} go through`, hot);
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 }
 
 // ---------- ski jump ----------
-const SK = 2.95, hillY = d => { const u = Math.min(1, Math.max(0, d / 150)); return 5 + 71 * Math.sin(u * Math.PI / 2) ** 1.5; }, hillX = d => d * .86, skiAt = (x, y) => [OX + 116 + x * SK, OY + 192 + y * SK], ramp = u => [-38 * (1 - u), -50 * (1 - u) ** 1.9];
+const SK = 2.95, hillY = d => { const u = Math.min(1, Math.max(0, d / 150)); return 5 + 71 * Math.sin(u * Math.PI / 2) ** 1.5; }, hillX = d => d * .86, skiAt = (x, y) => [OX + (WIDE ? 300 + x * 7.1 : 116 + x * SK), OY + 192 + y * SK], ramp = u => [-38 * (1 - u), -50 * (1 - u) ** 1.9];
 function paintSki() {
   const m = match, T = m.time, over = m.phase === 'end', n = m.now, J = Ski.T, a = J.ramp, b = a + n.fly, t = m.phase === 'play' || over ? m.t : 0, ord8 = Ski.order(m); for (const q of m.teams) q.show = q.pts ? q.pts.toFixed(1) : '-';
   m.stage = m.phase !== 'play' ? '' : m.runs > 1 ? `Jump ${m.run + 1} of 2` : `Jumper ${m.turn + 1} of 8`;
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
-  g.fillStyle = '#8cc6ec'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.fillStyle = '#b5d9ef'; g.beginPath(); g.moveTo(OX, OY + 330); [[60, 200], [130, 260], [215, 120], [300, 215], [375, 95], [492, 230], [492, 547], [0, 547]].forEach(([x, y]) => g.lineTo(OX + x, OY + y)); g.fill(); g.fillStyle = '#fff'; for (const [x, y] of [[215, 120], [375, 95]]) { g.beginPath(); g.moveTo(OX + x, OY + y); g.lineTo(OX + x - 25, OY + y + 37); g.lineTo(OX + x - 6, OY + y + 28); g.lineTo(OX + x + 8, OY + y + 40); g.lineTo(OX + x + 26, OY + y + 36); g.fill(); }
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
+  g.fillStyle = '#8cc6ec'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.fillStyle = '#b5d9ef'; g.beginPath(); g.moveTo(OX, OY + 330); [[60, 200], [130, 260], [215, 120], [300, 215], [375, 95], [492, 230], [492, 547], [0, 547]].forEach(([x, y]) => g.lineTo(OX + x * RUNW / 492, OY + y)); g.fill(); g.fillStyle = '#fff'; for (let [x, y] of WIDE ? [] : [[215, 120], [375, 95]]) { g.beginPath(); g.moveTo(OX + x, OY + y); g.lineTo(OX + x - 25, OY + y + 37); g.lineTo(OX + x - 6, OY + y + 28); g.lineTo(OX + x + 8, OY + y + 40); g.lineTo(OX + x + 26, OY + y + 36); g.fill(); }
   const path = (from, to) => { for (let d = from; d <= to; d += 4) g.lineTo(...skiAt(hillX(d), hillY(d))); };
   // trees behind, then the hill
-  for (let i = 0; i < 15; i++) { const d = 12 + i * 10, [x, y] = skiAt(hillX(d), hillY(d)), h = 26 + i * 37 % 18; g.fillStyle = i % 2 ? '#2f6b4a' : '#3a7d57'; g.beginPath(); g.moveTo(x, y - h); g.lineTo(x + 10, y + 4); g.lineTo(x - 10, y + 4); g.fill(); }
-  g.fillStyle = '#f7fbff'; g.beginPath(); g.moveTo(...skiAt(0, 3)); path(0, 176); g.lineTo(OX + RUNW + 5, OY + 547); g.lineTo(OX, OY + 547); g.lineTo(OX, OY + 250); g.lineTo(...skiAt(-4, 9)); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); path(0, 176); g.stroke();
+  for (let i = 0; i < (WIDE ? 32 : 15); i++) { const d = 12 + i * (WIDE ? 5 : 10), [x, y] = skiAt(hillX(d), hillY(d)), h = 26 + i * 37 % 18; g.fillStyle = i % 2 ? '#2f6b4a' : '#3a7d57'; g.beginPath(); g.moveTo(x, y - h); g.lineTo(x + 10, y + 4); g.lineTo(x - 10, y + 4); g.fill(); }
+  g.fillStyle = '#f7fbff'; g.beginPath(); g.moveTo(...skiAt(0, 3)); path(0, WIDE ? 188 : 176); g.lineTo(OX + RUNW + 5, OY + 547); g.lineTo(OX, OY + 547); g.lineTo(OX, OY + 250); g.lineTo(...skiAt(-4, 9)); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); path(0, WIDE ? 188 : 176); g.stroke();
   for (let d = 60; d <= 140; d += 20) { const [x, y] = skiAt(hillX(d), hillY(d)); g.strokeStyle = d === 120 ? RED : '#7fa9c9'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 5, y + 20); g.stroke(); text(d, x - 7, y + 37, 18, d === 120 ? RED : '#4c7898', 'center', '400'); }
   if (m.beat != null && m.beat > 50 && m.beat < 150 && !over && m.phase === 'play') { const [x, y] = skiAt(hillX(m.beat), hillY(m.beat)); g.strokeStyle = '#0b7346'; g.lineWidth = 4; g.setLineDash([7, 5]); g.beginPath(); g.moveTo(x, y - 58); g.lineTo(x, y); g.stroke(); g.setLineDash([]); g.fillStyle = '#0b7346'; g.fillRect(x - 38, y - 82, 76, 25); text('To beat', x, y - 63, 19, PAPER, 'center', '400'); }
   for (const f of m.flags) { const [x, y] = skiAt(hillX(f.d), hillY(f.d)); disc(f.id, x, y + 5, 8); }
@@ -1295,18 +1329,18 @@ function paintSki() {
   for (const [x, u] of [[-34, .1], [-20, .47], [-7, .81]]) { const [px, py] = skiAt(x, ramp(u)[1]); g.fillStyle = '#5b6b7c'; g.fillRect(px - 4, py, 8, 320); } for (const [c, w] of [[INK, 14], ['#f7fbff', 9]]) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); for (let i = 0; i <= 12; i++) g.lineTo(...skiAt(...ramp(i / 12)).map((v, k) => v + (k ? 4 : 0))); g.stroke(); } g.lineCap = 'butt';
   // the jumper
   let x, y, an = 0, tum = 0; const L = [hillX(n.d), hillY(n.d)], u = Math.max(0, Math.min(1, (t - a) / n.fly));
-  if (t < a) { const q = (t / a) ** 1.7; [x, y] = skiAt(...ramp(q)); an = 1.05 * (1 - q); y -= 14; }
+  if (t < a) { const q = (t / a) ** 1.7; [x, y] = skiAt(...ramp(q)); an = (WIDE ? .55 : 1.05) * (1 - q); y -= 14; }
   else if (t < b) { const w = u; [x, y] = skiAt(L[0] * w, L[1] * w - Math.sin(w * Math.PI) * 15); y -= 15; an = -.25 + w * .85 + n.w * Math.sin(T * 9) * .06; }
-  else { const s = Math.min(1, (t - b) / 1.1), d = n.d + (n.fall ? 16 : 34) * (1 - (1 - s) ** 2); [x, y] = skiAt(hillX(d), hillY(d)); y -= 14; an = Math.atan2(hillY(d + 3) - hillY(d - 3), 5.2); if (n.fall) { tum = s * 9; y -= Math.abs(Math.sin(s * 9)) * 12 * (1 - s); } else if (n.wob) an += Math.sin(T * 24) * .3 * (1 - s); if (s < 1 && t > b) { g.fillStyle = 'rgba(200,225,245,.9)'; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(x - 12 - i * 7 * (1 - s), y + 12 - (i % 3) * 7 * (1 - s), 5 * (1 - s) + 1, 0, 7); g.fill(); } } }
+  else { const s = Math.min(1, (t - b) / 1.1), d = n.d + (n.fall ? 16 : 34) * (1 - (1 - s) ** 2); [x, y] = skiAt(hillX(d), hillY(d)); y -= 14; an = Math.atan2(hillY(d + 3) - hillY(d - 3), WIDE ? 12.5 : 5.2); if (n.fall) { tum = s * 9; y -= Math.abs(Math.sin(s * 9)) * 12 * (1 - s); } else if (n.wob) an += Math.sin(T * 24) * .3 * (1 - s); if (s < 1 && t > b) { g.fillStyle = 'rgba(200,225,245,.9)'; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(x - 12 - i * 7 * (1 - s), y + 12 - (i % 3) * 7 * (1 - s), 5 * (1 - s) + 1, 0, 7); g.fill(); } } }
   { g.save(); g.translate(x, y); g.rotate(an + tum); for (const [c, w] of [[INK, 7], [RED, 4]]) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); if (n.fall && t > b) { g.moveTo(-24, 6); g.lineTo(6, 22); g.moveTo(24, 2); g.lineTo(-4, 24); } else { g.moveTo(-25, 14); g.lineTo(26, 14); g.lineTo(31, 9); } g.stroke(); } g.lineCap = 'butt'; g.restore(); disc(n.t.id, x, y, 16.5); }
   // wind, name and points
   const wx = OX + RUNW - 62, wy = OY + 52, head = n.w > 0, s = Math.abs(n.w); g.fillStyle = INK; g.fillRect(OX + RUNW - 124, OY, 124, 98); g.fillStyle = s > .66 ? RED : s > .33 ? YEL : '#7fd6a0'; g.save(); g.translate(wx, wy - 14); if (head) g.scale(-1, 1); const q = 14 + s * 26; g.beginPath(); g.moveTo(q, 0); g.lineTo(q - 15, -13); g.lineTo(q - 15, -5); g.lineTo(-q, -5); g.lineTo(-q, 5); g.lineTo(q - 15, 5); g.lineTo(q - 15, 13); g.fill(); g.restore(); text((s * 4).toFixed(1) + ' m/s', wx, wy + 20, 20, PAPER, 'center', '400'); text(head ? 'gives lift' : 'pushes down', wx, wy + 39, 18, head ? '#7fd6a0' : '#ff9a86', 'center', '400');
-  const py = OY + 462; g.fillStyle = INK; g.fillRect(OX, py, RUNW, 85); disc(n.t.id, OX + 45, py + 43, 31); fit(name(n.t.id), OX + 168, py + (n.said ? 38 : 53), 32, 164, PAPER);
-  if (n.said) { text(n.fall ? 'Fall!' : n.wob ? 'Shaky landing' : 'Great landing', OX + 168, py + 66, 22, n.fall ? '#ff9a86' : n.wob ? YEL : '#7fd6a0', 'center', '400'); text(n.d.toFixed(1) + ' m', OX + 318, py + 34, 27, PAPER); text('+' + n.land.toFixed(1), OX + 318, py + 66, 27, YEL); text((n.d + n.land).toFixed(1), OX + 428, py + 57, 42, n.lead ? '#7fd6a0' : PAPER); }
-  else { const now = t < a ? 0 : u * n.d; text(t < b && t >= a ? now.toFixed(0) + ' m' : m.runs > 1 && m.run ? 'First jump ' + n.t.pts.toFixed(1) : 'Ready', OX + 380, py + 53, t >= a ? 42 : 24, YEL, 'center', t >= a ? '700' : '400'); }
+  const py = OY + (WIDE ? 6 : 462), nx = WIDE ? OX + RUNW - 624 : OX; g.fillStyle = INK; g.fillRect(nx, py - (WIDE ? 6 : 0), 502, WIDE ? 98 : 85); disc(n.t.id, nx + 45, py + 43, 31); fit(name(n.t.id), nx + 168, py + (n.said ? 38 : 53), 32, 164, PAPER);
+  if (n.said) { text(n.fall ? 'Fall!' : n.wob ? 'Shaky landing' : 'Great landing', nx + 168, py + 66, 22, n.fall ? '#ff9a86' : n.wob ? YEL : '#7fd6a0', 'center', '400'); text(n.d.toFixed(1) + ' m', nx + 318, py + 34, 27, PAPER); text('+' + n.land.toFixed(1), nx + 318, py + 66, 27, YEL); text((n.d + n.land).toFixed(1), nx + 428, py + 57, 42, n.lead ? '#7fd6a0' : PAPER); }
+  else { const now = t < a ? 0 : u * n.d; text(t < b && t >= a ? now.toFixed(0) + ' m' : m.runs > 1 && m.run ? 'First jump ' + n.t.pts.toFixed(1) : 'Ready', nx + 380, py + 53, t >= a ? 42 : 24, YEL, 'center', t >= a ? '700' : '400'); }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
   scoreStrip(m, ord8, over ? endText() : m.phase === 'play' && m.runs > 1 && m.run ? 'The leader jumps last' : m.keep === 1 ? 'Two jumps, best total wins' : `Best ${FOUR()} scores go through`, over ? '' : `${8 - m.turn} to jump`, !over && m.phase === 'play' && m.turn === 7);
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
 }
 
 // ---------- beach volleyball ----------
@@ -1334,7 +1368,7 @@ function snakePath(a, b) { // a wavy line from the head to the tail
 function paintSnake() {
   const m = match, T = m.time, over = m.phase === 'end', n = m.now, C = 49.2, BY0 = OY + 55, pos = q => { const [c, r] = Snake.xy(q); return [OX + (c + .5) * C, BY0 + (r + .5) * C]; }, home = t => [OX + 268 + t.i * 28, OY + 28], spot = (t, q) => q <= 0 ? home(t) : pos(q);
   m.stage = m.phase === 'play' ? `Turn ${m.laps + 1}` : ''; for (const t of m.teams) t.pts = t.fin ? 100 : t.at;
-  g.fillStyle = 'rgba(28,23,18,.25)'; g.fillRect(OX + 6, OY + 6, RUNW, Race.VIEW); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); g.fillStyle = INK; g.fillRect(OX, OY, RUNW, 55);
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); g.fillStyle = INK; g.fillRect(OX, OY, RUNW, 55);
   const PAL = ['#ffe9a8', '#ffd2b0', '#cdeac0', '#bfe3f2', '#ead0f0']; for (let q = 1; q <= 100; q++) { const [x, y] = pos(q); g.fillStyle = q === 100 ? YEL : PAL[(q * 3 + Math.floor((q - 1) / 10)) % 5]; g.fillRect(x - C / 2, y - C / 2, C, C); g.strokeStyle = 'rgba(28,23,18,.22)'; g.lineWidth = 1; g.strokeRect(x - C / 2, y - C / 2, C, C); text(q, x - C / 2 + 4, y - C / 2 + 15, 15, 'rgba(28,23,18,.65)', 'left', '400'); }
   { const [x, y] = pos(100); text('Home', x, y + 19, 17, INK); }
   for (const [a, b] of m.board.ladders) { const [x0, y0] = pos(a), [x1, y1] = pos(b), l = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / l * 8.5, ny = (x1 - x0) / l * 8.5; for (const [c, w] of [[INK, 6.5], ['#c07a35', 3.6]]) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); for (const s of [-1, 1]) { g.moveTo(x0 + nx * s, y0 + ny * s); g.lineTo(x1 + nx * s, y1 + ny * s); } const k = Math.round(l / 16); for (let i = 1; i < k; i++) { const u = i / k, x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u; g.moveTo(x - nx, y - ny); g.lineTo(x + nx, y + ny); } g.stroke(); } }
@@ -1350,7 +1384,96 @@ function paintSnake() {
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
   const ord8 = m.teams.slice().sort((a, b) => a.place - b.place || (a.fin || 99) - (b.fin || 99) || b.at - a.at), lead = ord8[0], late = m.laps >= 15, said = !cur || over ? '' : m.t >= n.c && n.bump ? `${name(n.bump.t.id)} pushed back 5` : m.t >= n.b && n.slide ? (n.slide[1] > n.slide[0] ? 'Ladder! Up to ' : n.slide[0] > 95 ? 'The big snake! Down to ' : 'Snake! Down to ') + n.slide[1] : n.stay && m.t > n.a ? 'Too big, no move' : n.die === 6 && m.t > n.a ? 'A 6, roll again' : ''; if (said) { m.said = said; m.saidAt = T; } const msg = m.said && T - m.saidAt < .5 ? m.said : late ? 'Late game: any number gets home' : m.keep === 1 ? 'First to 100 wins' : `First ${FOUR()} home go through`;
   scoreStrip(m, ord8, over ? endText() : msg, '', !over && m.keep === 1 && lead.at > 90);
-  text(foot('Match'), 270, 908, 40, INK);
+  foots(foot('Match'));
+}
+
+// ---------- desktop: one wide picture, 1400 x 600 ----------
+const deskQ = matchMedia('(min-width:1000px) and (min-height:480px)');
+function mode() { // phones and Recording view keep the tall picture
+  const w = deskQ.matches && !document.body.classList.contains('clean'); if (w === WIDE) return;
+  WIDE = w; cv.width = w ? 2800 : 1080; cv.height = w ? 1200 : 1920; boardCv.width = cv.width; boardCv.height = cv.height; document.body.classList.toggle('wide', w);
+  [BX, BY, RX, RY] = w ? [224, 452, 224, 190] : [150, 300, 392, 238]; BX0 = 0; BW = 540; board();
+}
+const stepList = () => [...(cup.q ? [QUALI] : []), ...path(), ...(oly?.stage === 'qual' ? [] : [1])];
+const cupText = () => !oly ? 'Cup ' + cup.no : oly.stage === 'event' ? `Event ${oly.i + 1} of ${oly.order.length}` : 'Olympics ' + oly.no;
+const wideOf = (s, px, f = '700') => { g.font = `${f} ${px}px "Passion One",Impact,sans-serif`; return g.measureText(s).width; };
+const fitL = (s, x, y, px, max, col, al = 'left', f = '700') => { const w = wideOf(s, px, f); text(s, x, y, w > max ? px * max / w : px, col, al, f); };
+function chips(x, y, w, h, cols) {
+  const all = stepList(), cur = draw ? E.round(cup).size : match.round, at = all.indexOf(cur), cw = w / cols;
+  all.forEach((n, i) => { const px = x + (i % cols) * cw, py = y + Math.floor(i / cols) * (h + 6); g.fillStyle = n === cur ? RED : i < at ? INK : '#eadfbd'; g.fillRect(px, py, cw - 6, h); text(n === 1 ? (oly ? 'Gold' : 'Cup') : n, px + (cw - 6) / 2, py + h * .76, h * .72, n === cur || i < at ? PAPER : INK, 'center', '400'); });
+}
+function topBar(right) {
+  g.fillStyle = PAPER; g.fillRect(0, 0, 1400, 46); g.fillStyle = INK; g.fillRect(0, 44, 1400, 3);
+  const px = Math.min(32, 32 * 250 / wideOf(GAME.title, 32)), w = wideOf(GAME.title, px); text(GAME.title, 18, 33, px, INK, 'left');
+  fitL(roundName(draw ? E.round(cup).size : match.round) + (draw ? ' draw' : ''), 32 + w, 32, 26, 455 - 32 - w, GAME.acc); chips(470, 9, 460, 28, stepList().length); fitL(right, 1382, 32, 26, 430, INK, 'right');
+}
+const ACROSS = { run: 1, swim: 1, car: 1, light: 1, bow: 1, lift: 1, ski: 1 };
+function field() { // the same drawing as on a phone, only the size of the field changes
+  const f = { race: paintRace, swim: paintSwim, car: paintCar, hoop: match.one ? paintFinalHoop : paintHoop, tag: paintTag, bow: paintBow, paint: paintArena, lift: paintLift, light: paintLight, floor: paintFloor, ski: paintSki, snake: paintSnake, land: paintLand, run: paintRun, sumo: paintSumo }[kind];
+  if (GAME.duel) paintDuels(); else if (f) f(); else paintGoal();
+}
+function paintAcross() {
+  const m = match, V = Race.VIEW, k = 470 / 492; g.save(); g.beginPath(); g.rect(0, 46, 1400, 470); g.clip();
+  if (kind === 'run') { RUNW = 470; Race.VIEW = 1400; ROT = Math.PI / 2; g.translate(OY + 1400, 46 - OX); g.rotate(ROT); }
+  else if (kind === 'swim' || kind === 'light' || kind === 'hoop') { const hoop = kind === 'hoop', w = hoop ? 1000 : 1400; Race.VIEW = w / k; ROT = Math.PI / 2; g.translate(hoop ? 200 : 0, 46); g.scale(k, k); g.translate(OY + Race.VIEW, -OX); g.rotate(ROT); }
+  else { RUNW = 1400; Race.VIEW = 470; g.translate(-OX, 46 - OY); }
+  try { field(); } finally { g.restore(); Race.VIEW = V; RUNW = 492; ROT = 0; }
+  if (kind === 'hoop') courts();
+  g.save(); g.translate(700 - CX, 281 - CY); BX0 = CX - 700; BW = 1400; overlay(E.live(m)); g.restore();
+  topBar([m.stage && m.stage !== m.title ? m.stage : '', m.title, FOOT, cupText()].filter(Boolean).join('   '));
+  const o = INFO || {}; g.fillStyle = o.hot ? RED : INK; g.fillRect(0, 516, 1400, 84); fitL(o.msg || '', 20, 544, 26, 1050, PAPER, 'left', '400'); text(o.right || '', 1380, 544, 27, o.hot ? PAPER : YEL, 'right');
+  if (o.stats) o.stats.forEach(([a, b], i) => { text(a, 24 + i * 300, 586, 25, o.hot ? PAPER : YEL, 'left', '400'); text(b, 24 + i * 300 + wideOf(a, 25, '400') + 14, 588, 36, PAPER, 'left'); });
+  (o.rows || []).forEach((q, i) => { const t = q.t, want = 40 + i * 172, x = t.wx = t.wx == null || !running ? want : t.wx + (want - t.wx) * .18; if (q.col) { g.fillStyle = q.col; g.beginPath(); g.arc(x, 573, 23, 0, 7); g.fill(); } disc(t.id, x, 573, 19, q.out); text(code(t.id), x + 28, 582, 26, q.out ? 'rgba(255,246,220,.6)' : PAPER, 'left', '400'); if (q.val !== '') text(q.val, x + 80, 582, 25, o.hot ? PAPER : YEL, 'left'); });
+  if (o.rows && o.cut > 1) { g.fillStyle = YEL; g.fillRect(40 + o.cut * 172 - 32, 551, 3, 42); }
+}
+function courts() { // basketball: who shoots, the ten balls and the others, left and right of the court
+  const m = match, over = m.phase === 'end';
+  for (const c of [0, 1]) { const x = c ? 0 : 1200, n = over ? null : m.now[c], cur = n?.t, team = m.teams.filter(t => t.court === c); g.fillStyle = INK; g.fillRect(x, 46, 200, 470);
+    if (cur) { disc(cur.id, x + 100, 110, 42); fit(name(cur.id), x + 100, 186, 30, 180, PAPER); text(cur.pts, x + 100, 244, 62, YEL);
+      for (let i = 0; i < 10; i++) { const v = cur.marks[i]; g.beginPath(); g.arc(x + 40 + (i % 5) * 30, 272 + (i > 4 ? 30 : 0), 11, 0, 7); g.fillStyle = v == null ? 'rgba(255,246,220,.2)' : v ? '#35b36b' : RED; g.fill(); if (!m.sudden && i === m.ball && v == null) { g.strokeStyle = YEL; g.lineWidth = 2.5; g.stroke(); } } }
+    team.filter(t => t !== cur).forEach((t, i) => { const y = (cur ? 350 : 130) + i * 50; g.globalAlpha = m.sudden && !m.tied.includes(t) ? .4 : 1; disc(t.id, x + 38, y, 20); text(code(t.id), x + 68, y + 9, 27, PAPER, 'left', '400'); text(t.pts, x + 180, y + 10, 29, YEL, 'right'); g.globalAlpha = 1; });
+  }
+  g.fillStyle = INK; g.fillRect(198, 46, 4, 470); g.fillRect(1198, 46, 4, 470);
+}
+function paintMiddle() { // card on the left, field in the middle, countries on the right, all with the same top and bottom
+  const m = match, round = ['goal', 'sumo', 'land'].includes(kind), k = round ? (kind === 'land' ? 1.14 : 1.11) : 560 / 547, cx = kind === 'race' ? OX + Race.W / 2 : CX, cy = round ? (kind === 'land' ? 440 : CY) : OY + 273.5;
+  BX0 = round ? 14 : OX; BW = round ? 512 : kind === 'race' ? Race.W : 492;
+  g.save(); g.translate(700, 300); g.scale(k, k); g.translate(-cx, -cy); field(); g.save(); g.translate(cx - CX, 0); if (kind === 'race') BX0 += CX - cx; overlay(E.live(m)); g.restore(); g.restore();
+  const o = INFO || {}, X = 24, R = 976, acc = GAME.acc;
+  g.fillStyle = PAPER; g.fillRect(X, 20, 400, 560); fitL(GAME.title, X + 20, 76, 54, 360, INK); fitL(roundName(m.round), X + 20, 116, 38, 360, acc); fitL(m.title, X + 20, 152, 32, 360, INK); if (m.stage && m.stage !== m.title) fitL(m.stage, X + 20, 184, 27, 360, acc, 'left', '400');
+  chips(X + 20, 204, 366, 38, Math.ceil(stepList().length / 2)); text(cupText(), X + 20, 334, 32, INK, 'left'); if (FOOT !== cupText()) text(FOOT, X + 380, 334, 32, INK, 'right');
+  g.fillStyle = o.hot ? RED : INK; g.fillRect(X + 20, 356, 360, 204); const big = o.right || '';
+  if (big) { fit(o.msg || '', X + 200, 402, 30, 330, PAPER); fit(big, X + 200, 510, 96, 320, o.hot ? PAPER : YEL); }
+  else { const w = (o.msg || '').split(' '), half = w.length > 2 && wideOf(o.msg, 44) > 320 ? w.findIndex((_, i) => w.slice(0, i + 1).join(' ').length >= o.msg.length / 2) + 1 : w.length; fit(w.slice(0, half).join(' '), X + 200, half < w.length ? 446 : 472, 44, 320, PAPER); if (half < w.length) fit(w.slice(half).join(' '), X + 200, 494, 44, 320, PAPER); }
+  g.fillStyle = INK; g.fillRect(R, 20, 400, 560);
+  if (o.crowd) { const n = o.crowd.length, per = n > 60 ? 10 : n > 32 ? 8 : 4, w = 364 / per, rows = Math.ceil(n / per), h = Math.min(w * (per === 4 ? 1.35 : 1), 470 / rows), q = Math.min(w, h) * .43;
+    o.stats.forEach(([a, b], i) => { text(a, R + 24 + i * 180, 64, 29, YEL, 'left', '400'); text(b, R + 24 + i * 180 + wideOf(a, 29, '400') + 12, 66, 38, PAPER, 'left'); });
+    o.crowd.forEach((t, i) => { const x = R + 18 + (i % per + .5) * w, y = 92 + (Math.floor(i / per) + .5) * h; disc(t.id, x, y - (per === 4 ? 9 : 0), Math.min(q, 24), t.place > 0); if (per === 4) text(code(t.id), x, y + 32, 18, t.place ? 'rgba(255,246,220,.6)' : PAPER, 'center', '400'); }); }
+  else { text(m.keep === 1 ? 'Only one champion' : `${FOUR()[0].toUpperCase() + FOUR().slice(1)} go through`, R + 20, 60, 32, YEL, 'left', '400');
+    (o.rows || []).forEach((q, i) => { const t = q.t, want = 105 + i * 61, y = t.wy = t.wy == null || !running ? want : t.wy + (want - t.wy) * .18, col = q.out ? 'rgba(255,246,220,.55)' : PAPER; if (q.on) { g.fillStyle = 'rgba(255,199,46,.22)'; g.fillRect(R + 6, y - 29, 388, 58); } if (q.col) { g.fillStyle = q.col; g.beginPath(); g.arc(R + 46, y, 29, 0, 7); g.fill(); } disc(t.id, R + 46, y, 24, q.out);
+      const v = String(q.val ?? ''), vw = v ? wideOf(v, 29) + 12 : 0, by = q.by != null && q.by !== t.id; fitL(name(t.id), R + 84, y + 11, 33, 294 - vw - (by || q.by === t.id ? 40 : 0), col); if (v) text(v, R + 380, y + 10, 29, YEL, 'right'); if (by) disc(q.by, R + 380 - vw - 14, y, 16); else if (q.by === t.id) text('OG', R + 380 - vw - 14, y + 8, 22, YEL); });
+    if (o.cut > 1) { g.fillStyle = YEL; g.fillRect(R + 16, 105 + o.cut * 61 - 32, 368, 3); } }
+  g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(X, 20, 400, 560); g.strokeRect(R, 20, 400, 560);
+}
+function V(x, y, k, f) { g.save(); g.translate(x, y); g.scale(k, k); f(); g.restore(); }
+function paintOlyWide() {
+  const s = oly.stage; if (s === 'open' || s === 'field') paintOly();
+  if (s === 'card') { V(12, 30, 1.15, paintOly); olyGrid(640, 32, 742, Math.min(140, 540 / Math.ceil(oly.order.length / (oly.order.length > 15 ? 4 : 3))), 1.25); }
+  if (s === 'podium') { V(24, -14, 1.2, paintOly); V(720, 28, 1.2, () => medalRows(0, 8, 52)); }
+  if (s === 'super0') { V(40, -8, 1.02, paintOly); V(690, 170 - 590 * 1.25, 1.25, olySpin); }
+  if (s === 'close') { V(24, -8, 1.15, paintOly); V(720, 40, 1.2, () => medalRows(0, 8, 49)); }
+}
+function paintWide() {
+  g.setTransform(2, 0, 0, 2, 0, 0); g.fillStyle = GAME.bg; g.fillRect(0, 0, 1400, 600); BX0 = 0; BW = 540; INFO = null; FOOT = '';
+  g.fillStyle = GAME.ray; for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10 + .1; g.beginPath(); g.moveTo(700, 300); g.lineTo(700 + Math.cos(a) * 1100, 300 + Math.sin(a) * 1100); g.lineTo(700 + Math.cos(a + .157) * 1100, 300 + Math.sin(a + .157) * 1100); g.fill(); }
+  const show = olyScreen(), m = match, across = !show && !draw && (ACROSS[kind] || kind === 'hoop' && !m.one || GAME.duel && m.duels.length > 1), y = across ? 281 : 300; let play = !running;
+  if (show) { paintOlyWide(); play &&= oly.stage !== 'close'; }
+  else if (draw) { topBar(`Pot ${Math.min(draw.per, draw.pot + 1)} of ${draw.per}   ${cupText()}`); paintDraw(); play = false; }
+  else { across ? paintAcross() : paintMiddle(); play &&= m.phase !== 'end' && m.phase !== 'goal';
+    if (m.phase === 'intro' && running && !m.intro && !GAME.duel && !['goal', 'sumo', 'land'].includes(kind)) { g.fillStyle = INK; g.beginPath(); g.arc(700, y, 60, 0, 7); g.fill(); text(Math.max(1, Math.ceil(3 - m.clock / 2.2 * 3)), 700, y + 30, 88, YEL); } }
+  if (flash > 0) { g.fillStyle = `rgba(255,246,220,${flash * .5})`; g.fillRect(0, 0, 1400, 600); }
+  for (const c of confetti) { g.save(); g.translate(c.x * 2.6, c.y * .64); g.rotate(c.r); g.fillStyle = c.c; g.fillRect(-c.s / 2, -c.s / 3, c.s, c.s / 1.5); g.restore(); }
+  if (play) { const q = show && oly.stage === 'open' ? 226 : y; g.fillStyle = RED; g.beginPath(); g.arc(700, q, 46, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke(); g.fillStyle = PAPER; g.beginPath(); g.moveTo(687, q - 20); g.lineTo(723, q); g.lineTo(687, q + 20); g.fill(); }
 }
 
 let prev = 0, acc = 0;
@@ -1478,14 +1601,22 @@ function medalRows(y, n, h = 40) { // the top of the medal table
   l.slice(0, n).forEach((id, i) => { const yy = y + 38 + i * h, c = l.m[id] || [0, 0, 0]; g.fillStyle = i % 2 ? '#fff6dc' : '#f7e8bd'; g.fillRect(0, yy, 540, h); const b = yy + h / 2; text(i + 1, 40, b + 9, 24, INK); disc(id, 80, b, h * .4); g.font = '700 25px "Passion One",Impact,sans-serif'; const w = g.measureText(name(id)).width, q = w > 212 ? 25 * 212 / w : 25; text(name(id), 106, b + 9, q, INK, 'left'); c.forEach((v, j) => text(v, 346 + j * 46, b + 9, 25, v ? INK : 'rgba(28,23,18,.3)')); text(l.p[id] || 0, 512, b + 9, 23, GAME.acc, 'right'); });
 }
 function head(a, b) { text(a, 270, 92, 46, INK); if (b) text(b, 270, 126, 24, GAME.acc, 'center', '400'); }
+function olySpin() { const o = oly, t = o.t; const n = Math.floor(spin(t)), end = t >= 4.5, k = end ? o.superK : EVENTS[(EVENTS.indexOf(o.superK) + n - 44 + EVENTS.length * 4) % EVENTS.length]; g.fillStyle = INK; g.fillRect(24, 590, 492, 190); g.fillStyle = GAMES[k].bg; g.fillRect(32, 598, 476, 174); text(end ? 'The game is' : 'Choosing the game', 270, 640, 27, INK, 'center', '400'); fit(evt(k), 270, 722, end ? 82 + Math.sin(Math.min(1, (t - 4.5) * 3) * Math.PI) * 12 : 66, 450, INK); fit('The winner is the Olympic champion', 270, 826, 30, 490, INK); }
+function olyGrid(X, Y, W, H, z) { const o = oly; const cols = o.order.length > 15 ? 4 : 3, cw = W / cols, bw = cw - 6, sp = (cols > 3 ? 34 : 46) * z, rr = (cols > 3 ? 15.5 : 19) * z; o.order.forEach((q, i) => { const x = X + (i % cols) * cw, y = Y + Math.floor(i / cols) * H, p = o.res[q], cur = i === o.i, mx = x + bw / 2; g.fillStyle = cur ? RED : INK; g.fillRect(x, y, bw, H - 8); const e = cur ? 5 : 3; g.fillStyle = p || cur ? GAMES[q].bg : '#d8ccb0'; g.fillRect(x + e, y + e, bw - e * 2, H - 8 - e * 2); fit(evt(q), mx, y + H * .31, 23 * z, bw - 16, INK); if (p) p.slice(0, 3).forEach((id, j) => { const dx = mx + (j - 1) * sp; g.fillStyle = MEDAL[j]; g.beginPath(); g.arc(dx, y + H * .6, rr, 0, 7); g.fill(); disc(id, dx, y + H * .6, rr - 2.5); }); else text(cur ? 'Now' : 'Event ' + (i + 1), mx, y + H * .67, 21 * z, cur ? RED : 'rgba(28,23,18,.6)', 'center', '400'); }); }
 function paintOly() {
   const o = oly, t = o.t, s = o.stage;
-  if (s === 'open') {
+  if (WIDE && s === 'open') { text('Countries Olympics', 700, 104, 100, INK); text('Number ' + o.no, 700, 140, 30, GAME.acc, 'center', '400'); torch(700, 226, .72, t);
+    for (let r = 0; r < 4; r++) { const y = 344 + r * 56, ids = o.rank.filter((_, i) => i % 4 === r), W = Math.max(1480, ids.length * 58); g.fillStyle = r % 2 ? '#e3d4ae' : '#dccb9f'; g.fillRect(0, y - 28, 1400, 56); ids.forEach((id, j) => { const x = (((j * 58 + t * 85 * (r % 2 ? -1 : 1)) % W) + W) % W - 40; disc(id, x, y + Math.abs(Math.sin(t * 6 + j)) * -4, 22); }); }
+    g.fillStyle = INK; g.fillRect(0, 540, 1400, 60); text(`211 countries, 128 places, ${o.order.length} gold medals and one Super Final`, 700, 581, 34, PAPER);
+  } else if (WIDE && s === 'field') { text('128 countries are ready', 700, 58, 48, INK); text('Gold ring: straight in. The others won their place.', 700, 90, 25, GAME.acc, 'center', '400');
+    o.field.forEach((id, i) => { const u = Math.max(0, Math.min(1, t * 90 - i)); if (!u) return; const x = 700 + (i % 22 - 10.5) * 61, y = 134 + Math.floor(i / 22) * 68; if (i < 48) { g.fillStyle = MEDAL[0]; g.beginPath(); g.arc(x, y, 24, 0, 7); g.fill(); } disc(id, x, y, (i < 48 ? 21 : 22) * u); text(code(id), x, y + 39, 16, INK, 'center', '400'); });
+    g.fillStyle = INK; g.fillRect(0, 536, 1400, 64); text('First event: ' + evt(o.order[0]), 700, 580, 38, PAPER);
+  } else if (s === 'open') {
     text('Countries', 270, 118, 74, INK); text('Olympics', 270, 186, 86, GAME.acc); text('Number ' + o.no, 270, 222, 27, INK, 'center', '400'); torch(270, 352, .95, t);
     for (let r = 0; r < 5; r++) { const y = 520 + r * 56, ids = o.rank.filter((_, i) => i % 5 === r), W = ids.length * 58; g.fillStyle = r % 2 ? '#e3d4ae' : '#dccb9f'; g.fillRect(0, y - 28, 540, 56); ids.forEach((id, j) => { const x = (((j * 58 + t * 85 * (r % 2 ? -1 : 1)) % W) + W) % W - 40; if (x < 580) disc(id, x, y + Math.abs(Math.sin(t * 6 + j)) * -4, 22); }); }
     g.fillStyle = INK; g.fillRect(0, 800, 540, 74); text('211 countries, 128 places', 270, 832, 30, PAPER); text(o.order.length + ' gold medals and one Super Final', 270, 860, 23, YEL, 'center', '400');
   }
-  if (s === 'field') { head('128 countries are ready', 'Gold ring: straight in. The others won their place.');
+  if (!WIDE && s === 'field') { head('128 countries are ready', 'Gold ring: straight in. The others won their place.');
     o.field.forEach((id, i) => { const u = Math.max(0, Math.min(1, t * 90 - i)); if (!u) return; const x = 270 + (i % 12 - 5.5) * 41, y = 176 + Math.floor(i / 12) * 51; if (i < 48) { g.fillStyle = MEDAL[0]; g.beginPath(); g.arc(x, y, 19.5, 0, 7); g.fill(); } disc(id, x, y, (i < 48 ? 17 : 18) * u); text(code(id), x, y + 31, 13, INK, 'center', '400'); });
     g.fillStyle = INK; g.fillRect(0, 780, 540, 76); text('First event', 270, 808, 22, YEL, 'center', '400'); fit(evt(o.order[0]), 270, 844, 38, 480, PAPER); }
   if (s === 'card') { const k = o.order[o.i], G = GAMES[k]; text(`Event ${o.i + 1} of ${o.order.length}`, 270, 84, 34, INK);
@@ -1493,14 +1624,15 @@ function paintOly() {
     fit(evt(k), 270, 226, 88, 450, INK); if (o.last != null) { const w = Math.min(420, 90 + name(o.last).length * 10 + 130); g.fillStyle = INK; g.fillRect(270 - w / 2, 268, w, 46); disc(o.last, 270 - w / 2 + 28, 291, 18); fit('Last cup winner: ' + name(o.last), 270 + 22, 299, 23, w - 72, PAPER); } else text('Nobody has won this game yet', 270, 296, 24, G.acc, 'center', '400');
     const busy = E.round(cup).size > Math.max(8, watch), all = o.simOf || 0; g.fillStyle = INK; g.fillRect(24, 356, 492, 58);
     if (all) { g.fillStyle = '#4a4238'; g.fillRect(40, 394, 460, 10); g.fillStyle = busy ? YEL : '#35b36b'; g.fillRect(40, 394, 460 * Math.min(1, o.sim / all), 10); text(busy ? `Playing the early rounds, ${o.sim} of ${all}` : `Early rounds done. ${E.round(cup).size} countries left.`, 270, 384, 23, PAPER, 'center', '400'); } else text(cup.big ? '128 countries, 4 races' : '128 countries, 31 matches', 270, 393, 26, PAPER, 'center', '400');
-    const cols = o.order.length > 15 ? 4 : 3, cw = 498 / cols, bw = cw - 6, sp = cols > 3 ? 34 : 46, rr = cols > 3 ? 15.5 : 19; o.order.forEach((q, i) => { const x = 24 + (i % cols) * cw, y = 430 + Math.floor(i / cols) * 90, p = o.res[q], cur = i === o.i, mx = x + bw / 2; g.fillStyle = cur ? RED : INK; g.fillRect(x, y, bw, 82); const e = cur ? 5 : 3; g.fillStyle = p || cur ? GAMES[q].bg : '#d8ccb0'; g.fillRect(x + e, y + e, bw - e * 2, 82 - e * 2); fit(evt(q), mx, y + 28, 23, bw - 16, INK); if (p) p.slice(0, 3).forEach((id, j) => { const dx = mx + (j - 1) * sp; g.fillStyle = MEDAL[j]; g.beginPath(); g.arc(dx, y + 54, rr, 0, 7); g.fill(); disc(id, dx, y + 54, rr - 2.5); }); else text(cur ? 'Now' : 'Event ' + (i + 1), mx, y + 60, 21, cur ? RED : 'rgba(28,23,18,.6)', 'center', '400'); }); }
+    if (!WIDE) olyGrid(24, 430, 498, 90, 1); }
   if (s === 'podium') { const k = o.order[o.i], p = o.res[k]; head(evt(k), `Event ${o.i + 1} of ${o.order.length}`);
     [[1, 108, 128, 46], [2, 432, 100, 42], [0, 270, 178, 58]].forEach(([i, x, h, r], n) => { const u = Math.max(0, Math.min(1, (t - n * .45) / .4)), e = 1 - (1 - u) ** 3, top = 500 - h * e; g.fillStyle = INK; g.fillRect(x - 78, top, 156, h * e); g.fillStyle = MEDAL[i]; g.fillRect(x - 74, top + 4, 148, Math.max(0, h * e - 4)); if (u < 1) return; if (i === 0) laurel(x, top - r - 8, r + 13); disc(p[i], x, top - r - 6, r); fit(name(p[i]), x, top + 36, 27, 138, INK); text(['Gold', 'Silver', 'Bronze'][i], x, top + 64, 24, INK, 'center', '400'); });
-    medalRows(500, 8, 42); }
+    if (!WIDE) medalRows(500, 8, 42); }
   if (s === 'super0') { head('Super Final', 'One last game for the Olympic title'); const l = medals();
     l.slice(0, 8).forEach((id, i) => { const x = 24 + (i % 2) * 249, y = 150 + Math.floor(i / 2) * 104, c = l.m[id] || [0, 0, 0]; g.fillStyle = INK; g.fillRect(x, y, 243, 96); g.fillStyle = PAPER; g.fillRect(x + 3, y + 3, 237, 90); disc(id, x + 48, y + 48, 36); fit(name(id), x + 162, y + 40, 28, 142, INK); c.forEach((v, j) => medal(x + 122 + j * 40, y + 68, 14, j, v)); });
-    const n = Math.floor(spin(t)), end = t >= 4.5, k = end ? o.superK : EVENTS[(EVENTS.indexOf(o.superK) + n - 44 + EVENTS.length * 4) % EVENTS.length]; g.fillStyle = INK; g.fillRect(24, 590, 492, 190); g.fillStyle = GAMES[k].bg; g.fillRect(32, 598, 476, 174); text(end ? 'The game is' : 'Choosing the game', 270, 640, 27, INK, 'center', '400'); fit(evt(k), 270, 722, end ? 82 + Math.sin(Math.min(1, (t - 4.5) * 3) * Math.PI) * 12 : 66, 450, INK); fit('The winner is the Olympic champion', 270, 826, 30, 490, INK); }
-  if (s === 'close') { text('Olympic champion', 270, 92, 50, GAME.acc); laurel(270, 262, 138); disc(o.champ, 270, 262, 108); fit(name(o.champ), 270, 474, 76, 490, INK); text(`Won the Super Final in ${evt(o.superK).toLowerCase()}`, 270, 508, 24, INK, 'center', '400'); medalRows(530, 7, 42); text('Olympics ' + o.no, 270, 900, 30, INK); }
+    if (!WIDE) olySpin(); }
+  if (s === 'close') { text('Olympic champion', 270, 92, 50, GAME.acc); laurel(270, 262, 138); disc(o.champ, 270, 262, 108); fit(name(o.champ), 270, 474, 76, 490, INK); text(`Won the Super Final in ${evt(o.superK).toLowerCase()}`, 270, 508, 24, INK, 'center', '400'); if (!WIDE) { medalRows(530, 7, 42); text('Olympics ' + o.no, 270, 900, 30, INK); } }
+  if (WIDE) return;
   for (const c of confetti) { g.save(); g.translate(c.x, c.y); g.rotate(c.r); g.fillStyle = c.c; g.fillRect(-c.s / 2, -c.s / 3, c.s, c.s / 1.5); g.restore(); }
   if (!running && s !== 'close' && !document.body.classList.contains('clean')) { const y = s === 'open' ? 352 : CY; g.fillStyle = RED; g.beginPath(); g.arc(CX, y, 46, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke(); g.fillStyle = PAPER; g.beginPath(); g.moveTo(CX - 13, y - 20); g.lineTo(CX + 23, y); g.lineTo(CX - 13, y + 20); g.fill(); }
 }
