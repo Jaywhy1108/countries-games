@@ -25,7 +25,7 @@ const Engine = (() => {
   function serve(m) {
     const a = Math.random() * TAU;
     m.ball = { x: 0, y: 0, dx: Math.cos(a), dy: Math.sin(a) };
-    m.since = 0;
+    m.since = 0; m.touch = null;
     aim(m);
   }
 
@@ -78,7 +78,7 @@ const Engine = (() => {
       const kx = Math.cos(t.a + t.k) * KEEP_R, ky = Math.sin(t.a + t.k) * KEEP_R;
       const nx = b.x - kx, ny = b.y - ky, d = Math.hypot(nx, ny);
       if (d < DISC + BALL && d > 0 && b.dx * nx + b.dy * ny < 0 && Math.hypot(b.x, b.y) < R) {
-        bounce(m, nx / d, ny / d); t.saved = m.clock; return 'save';
+        bounce(m, nx / d, ny / d); t.saved = m.clock; m.touch = t.id; return 'save';
       }
     }
     const r = Math.hypot(b.x, b.y);
@@ -92,7 +92,7 @@ const Engine = (() => {
   }
 
   function concede(m, t) {
-    t.place = live(m).length; t.outAt = m.time;
+    t.place = live(m).length; t.outAt = m.time; t.by = m.touch; // the last country on the ball scored. null: nobody, the same country: own goal
     m.last = t; m.phase = 'goal'; m.clock = 0;
   }
   // Call after the goal pause: either closes the gap and plays on, or ends the match
@@ -116,7 +116,7 @@ const Engine = (() => {
   // Red light, green light puts everyone in one race: 211, 128, 64, 32, then the final eight.
   const BIG = { 211: 128, 128: 64, 64: 32, 32: 8 }, bigPath = n => { const p = [n]; while (BIG[n]) p.push(n = BIG[n]); return p; };
   function one(c, ids) { addRound(c, ids, ids.length); if (BIG[ids.length]) Object.assign(round(c), { keep: BIG[ids.length], drawn: true }); }
-  function newCup(seed, tag, big) { const c = { v: 3, seed, rounds: [], champion: null, tag: !!tag, big: !!big && !!BIG[seed.length] }; if (c.big) { one(c, seed); return c; } addRound(c, seed, tag ? 16 : 8); if (tag) round(c).keep = 8; return c; }
+  function newCup(seed, tag, big) { const c = { v: 3, rule: 2, seed, rounds: [], champion: null, tag: !!tag, big: !!big && !!BIG[seed.length] }; if (c.big) { one(c, seed); return c; } addRound(c, seed, tag ? 16 : 8); if (tag) round(c).keep = 8; return c; }
   function addRound(c, ids, per = 8, late = []) { // late: teams that go behind everyone else in the pots
     // Eight pots by ranking. Each group gets one team from every pot, in pot order.
     const at = new Map(c.seed.map((id, i) => [id, i + (late.includes(id) ? 1000 : 0)])), n = ids.length / per;
@@ -129,6 +129,7 @@ const Engine = (() => {
   const group = c => round(c).groups.find(g => !g.through);
   function record(c, m) {
     const r = round(c), g = group(c);
+    if (m.times) g.res = result(m);
     g.through = live(m).map(t => t.id);
     if (r.size === 8) { c.champion = g.through[0]; c.places = m.teams.slice().sort((a, b) => a.place - b.place).map(t => t.id); return; }
     if (c.big) { one(c, g.through); return; }
@@ -146,6 +147,20 @@ const Engine = (() => {
     r.lucky = r.groups.map(g => g.fifth).sort((a, b) => b.t - a.t).slice(0, next(r.size) - on.length).map(f => f.id);
     addRound(c, [...on, ...r.lucky]);
   }
+  // Races with times: everybody in finishing order, [team, seconds]
+  const result = m => m.teams.slice().sort((a, b) => a.fin - b.fin).map(t => [t.id, Math.round(t.at * 1000) / 1000]);
+  // Every place that is decided so far, best first: [place, team, round size, place in the group, seconds].
+  // Later rounds first, then the place in the group, then the time.
+  function places(c) {
+    const out = [], add = (list, last) => list.forEach((q, i) => out.push([last - list.length + 1 + i, ...q]));
+    const lost = (groups, size, on) => groups.flatMap(g => (g.res || []).map(([id, t], i) => [id, size, i + 1, t])).filter(q => !on.has(q[0])).sort((a, b) => a[2] - b[2] || a[3] - b[3]);
+    for (const r of c.rounds.slice().reverse()) {
+      if (!r.groups.every(g => g.through && g.res)) continue;
+      const on = new Set(r.size === 8 ? [] : [...r.groups.flatMap(g => g.through), ...(r.lucky || [])]); add(lost(r.groups, r.size, on), r.size);
+    }
+    if (c.q?.through && c.q.res) add(lost([c.q], 211, new Set(c.q.through)), 211);
+    return out;
+  }
   // Points for every team once the tournament is over
   const FINAL = [100, 75, 60, 50, 40, 40, 40, 40], OUT = [1, 4, 8, 15, 25], OUT_TAG = [1, 2, 4, 8, 15, 25];
   function award(c) {
@@ -154,6 +169,6 @@ const Engine = (() => {
     c.places.forEach((id, i) => { pts[id] = FINAL[i]; });
     return pts;
   }
-  return { R, BALL, DISC, KEEP_R, TAU, norm, shuffle, live, newMatch, step, resume, finish, newCup, path, bigPath, next, round, group, record, award };
+  return { R, BALL, DISC, KEEP_R, TAU, norm, shuffle, live, newMatch, step, resume, finish, newCup, path, bigPath, next, round, group, record, result, places, award };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;

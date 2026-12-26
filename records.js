@@ -6,7 +6,7 @@ const Records = (() => {
   const sec = v => v.toFixed(1) + ' s', pts = v => v + ' points', long = label => ({ label, dir: 1, fmt: sec, get: m => last(m, m.time) }), fast = label => ({ label, dir: -1, fmt: v => v.toFixed(2) + ' s', get: m => best(m.teams.filter(t => t.fin === 1), t => t.at, -1) });
   const most = label => ({ label, dir: 1, fmt: pts, get: m => m.one ? null : best(m.teams, t => t.pts) }), score = label => ({ label, dir: 1, fmt: pts, get: m => best(duels(m), q => q.d.s[0] + q.d.s[1]) });
   const LIST = {
-    goal: [long('Longest final won')], race: [fast('Fastest race')], sumo: [long('Longest final won')], run: [fast('Fastest 400m')],
+    goal: [long('Longest final won'), { label: 'Most goals in one cup', dir: 1, sum: true, fmt: v => v + (v === 1 ? ' goal' : ' goals'), get: m => m.tally ? best(m.teams, t => m.tally[t.id] || NaN) : null }], race: [fast('Fastest race')], sumo: [long('Longest final won')], run: [fast('Fastest 400m')],
     land: [{ label: 'Biggest part of the map', dir: 1, fmt: v => v.toFixed(1) + '%', get: m => best(m.teams.filter(t => !t.place), t => t.tiles / m.total * 100) }],
     pen: [{ label: 'Most goals in a shootout', dir: 1, fmt: v => v + ' goals', get: m => best(duels(m), q => q.d.s[q.d.win]) }],
     bad: [score('Longest match won')], pong: [score('Longest match won')], swim: [fast('Fastest 200m')], car: [fast('Fastest race')],
@@ -19,7 +19,7 @@ const Records = (() => {
     snake: [{ label: 'Fewest turns to win a final', dir: -1, fmt: v => v + ' turns', get: m => last(m, m.laps + 1) }],
   };
   function check(k, m, book, code, at) { // writes new records in the book and returns the ones that beat an old record
-    const out = []; LIST[k].forEach((r, i) => { const q = r.get(m), key = k + i, o = book[key]; if (!q || !Number.isFinite(q[0])) return; const v = Math.round(q[0] * 100) / 100; if (o && (v - o.v) * r.dir <= 0) return; book[key] = { v, c: code(q[1]), at }; if (o) out.push({ id: q[1], text: r.fmt(v), label: r.label }); });
+    const out = []; LIST[k].forEach((r, i) => { const q = r.get(m), key = k + i, o = book[key]; if (!q || !Number.isFinite(q[0])) return; const v = Math.round(q[0] * 100) / 100; if (o && (v - o.v) * r.dir <= 0) return; book[key] = { v, c: code(q[1]), at }; if (o && !(r.sum && o.at === at)) out.push({ id: q[1], text: r.fmt(v), label: r.label }); });
     return out;
   }
   // ---------- save backup: every part of the save in one short text ----------
