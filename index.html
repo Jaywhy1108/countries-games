@@ -175,27 +175,27 @@ footer{background:var(--ink);color:var(--paper)}footer .in2{padding-block:22px;d
 </style>
 <div id="page" hidden></div>
 <footer><div class="in2"><span>Your cups and records are kept only in this browser. <a href="#save">Make a backup</a></span><span>Not connected to FIFA or the Olympic Games. Made for fun.</span></div></footer>
-<script src="teams.js?v=3"></script>
-<script src="ranking.js?v=3"></script>
-<script src="engine.js?v=3"></script>
-<script src="race.js?v=3"></script>
-<script src="sumo.js?v=3"></script>
-<script src="run.js?v=3"></script>
-<script src="land.js?v=3"></script>
-<script src="duel.js?v=3"></script>
-<script src="swim.js?v=3"></script>
-<script src="car.js?v=3"></script>
-<script src="hoop.js?v=3"></script>
-<script src="park.js?v=3"></script>
-<script src="tag.js?v=3"></script>
-<script src="bow.js?v=3"></script>
-<script src="paint.js?v=3"></script>
-<script src="lift.js?v=3"></script>
-<script src="light.js?v=3"></script>
-<script src="floor.js?v=3"></script>
-<script src="ski.js?v=3"></script>
-<script src="snake.js?v=3"></script>
-<script src="records.js?v=3"></script>
+<script src="teams.js?v=4"></script>
+<script src="ranking.js?v=4"></script>
+<script src="engine.js?v=4"></script>
+<script src="race.js?v=4"></script>
+<script src="sumo.js?v=4"></script>
+<script src="run.js?v=4"></script>
+<script src="land.js?v=4"></script>
+<script src="duel.js?v=4"></script>
+<script src="swim.js?v=4"></script>
+<script src="car.js?v=4"></script>
+<script src="hoop.js?v=4"></script>
+<script src="park.js?v=4"></script>
+<script src="tag.js?v=4"></script>
+<script src="bow.js?v=4"></script>
+<script src="paint.js?v=4"></script>
+<script src="lift.js?v=4"></script>
+<script src="light.js?v=4"></script>
+<script src="floor.js?v=4"></script>
+<script src="ski.js?v=4"></script>
+<script src="snake.js?v=4"></script>
+<script src="records.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id), E = Engine, cv = $('stage'), ctx = cv.getContext('2d');
@@ -241,7 +241,7 @@ const GAMES = {
   lift: { key: 'lks3-lift', title: 'Weightlifting', play: Lift, bg: '#e8a0a0', ray: '#eeb2b2', acc: '#4a0f2a', fifth: 'longest-lasting',
     about: '211 countries, eight at a time. Everyone lifts the same weight, then it gets heavier. Drop it and you are out.', alt: 'Eight lifters on their platforms. Click to start or pause.' },
   light: { key: 'lks3-light', title: 'Red light, green light', short: 'Red light', play: Light, big: true, bg: '#8fc7ff', ray: '#a5d2ff', acc: '#a01212', fifth: '',
-    about: 'All 211 countries run at the same time. If you still move on red, you are out or you go back a few steps. The first 128 over the line go through, then 64, then 32, then the final eight.', alt: 'Field with countries running to a finish line under a traffic light. Click to start or pause.' },
+    about: 'All 211 countries run at the same time. If you still move on red, you are out. The first 128 over the line go through, then 64, then 32. In the final eight everyone runs on, so every place is decided.', alt: 'Field with countries running to a finish line under a traffic light. Click to start or pause.' },
   floor: { key: 'lks3-floor', title: 'Falling floor', play: Floor, bg: '#bba6f2', ray: '#c8b7f5', acc: '#3a1466', fifth: 'longest-lasting',
     about: '211 countries, eight at a time, on two floors of tiles. The first step cracks a tile, the second one makes it fall. The last four go through, and all the others are ranked by place and then by how long they stayed.', alt: 'Tiled floor with eight countries, seen from above. Click to start or pause.' },
   ski: { key: 'lks3-ski', title: 'Ski jump', play: Ski, bg: '#d5e6f2', ray: '#e2eff8', acc: '#0f3f7a', fifth: 'highest-scoring',
@@ -434,6 +434,7 @@ function tick(dt) {
   if (kind === 'light') {
     if (ev === 'yellow') tone(520, .25, .16); else if (ev === 'green' || ev === 'fake') { tone(784, .16, .16); setTimeout(() => tone(1047, .2, .16), 90); if (ev === 'fake') $('live').textContent = 'Fake! The light turns green again'; }
     else if (ev === 'red') tone(180, .4, .25, 'square'); else if (ev === 'caught') { shake = .5; tone(150, .45, .28, 'square'); setTimeout(() => tone(80, .4, .3, 'sawtooth'), 160); $('live').textContent = match.n > 3 ? match.n + ' countries caught moving' : name(match.last.id) + (match.n > 1 ? ` and ${match.n - 1} more` : '') + ' caught moving'; }
+    else if (ev === 'won') { tone(880, .35, .25); crowd(); $('live').textContent = `${name(match.teams.find(t => t.fin === 1).id)} win it, the others run for places`; }
     else if (ev === 'fin') { const t = performance.now(); if (t - clack > 60) { clack = t; tone(SCALE[note++ % SCALE.length], .1, .1); } }
     return;
   }
@@ -607,11 +608,13 @@ function paintGoal() {
 const FOUR = () => ({ 5: 'five', 8: 'eight' })[match.keep] || (match.keep > 8 ? String(match.keep) : 'four');
 const endText = () => match.keep === 1 ? 'Champion' : 'Through to ' + nextName(match.round);
 function strip(l, msg, hot) { // all eight teams, the ones still in first
-  if (match.times) { // falling floor: they play for every place, so the ones who fell can still be through
-    const m = match, up = m.teams.filter(t => !t.fin), row = [...up, ...m.teams.filter(t => t.fin).sort((a, b) => a.fin - b.fin)], val = t => t.fin > 1 ? t.at.toFixed(2) : t.fin ? 'Winner' : '', right = up.length ? up.length + ' left' : '';
-    if (WIDE) { INFO = { msg, hot, right, cut: m.keep, rows: row.map(t => ({ t, out: t.place > 0, val: val(t) })) }; return; }
+  const lf = kind === 'light' && match.keep === 1; // the final of red light, green light: over the line first, then the runners, then who is out
+  if (match.times || lf) { // falling floor: they play for every place, so the ones who fell can still be through
+    const m = match, up = m.teams.filter(t => !t.fin && !t.place).sort((a, b) => lf ? b.d - a.d : 0), done = m.teams.filter(t => t.fin).sort((a, b) => a.fin - b.fin), gone = t => lf ? t.hit != null : t.place > 0;
+    const row = lf ? [...done, ...up, ...m.teams.filter(gone).sort((a, b) => a.place - b.place)] : [...up, ...done], val = t => lf ? (t.fin ? t.finAt.toFixed(2) : gone(t) ? 'Out' : '') : t.fin > 1 ? t.at.toFixed(2) : t.fin ? 'Winner' : '', right = up.length ? up.length + (lf ? ' running' : ' left') : '';
+    if (WIDE) { INFO = { msg, hot, right, cut: m.keep, rows: row.map(t => ({ t, out: gone(t), val: val(t) })) }; return; }
     g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128); text(msg, 28, 752, 25, PAPER, 'left', '400'); text(right, 512, 752, 25, hot ? PAPER : YEL, 'right', '400');
-    row.forEach((t, i) => { const x = 270 + (i - 3.5) * 62; disc(t.id, x, 787, 24, t.place > 0); text(code(t.id), x, 830, 19, t.place ? 'rgba(255,246,220,.6)' : PAPER, 'center', '400'); text(val(t), x, 846, 16, hot ? PAPER : YEL, 'center', '400'); });
+    row.forEach((t, i) => { const x = 270 + (i - 3.5) * 62; disc(t.id, x, 787, 24, gone(t)); text(code(t.id), x, 830, 19, gone(t) ? 'rgba(255,246,220,.6)' : PAPER, 'center', '400'); text(val(t), x, 846, 16, hot ? PAPER : YEL, 'center', '400'); });
     if (m.keep > 1) { g.fillStyle = YEL; g.fillRect(269 + (m.keep - 4) * 62, 764, 2, 76); } return;
   }
   const row = [...l, ...match.teams.filter(t => t.place).sort((a, b) => a.place - b.place)];
@@ -1301,10 +1304,9 @@ function paintLight() {
   const field = m.teams.filter(t => !t.fin && (!t.place || t.hit != null && T - t.hit < 1.35)).sort((a, b) => (a.id === ringId) - (b.id === ringId) || a.d - b.d);
   for (const t of field) { let [x, y] = at2(t); const run = t.v > 0 && m.phase === 'play'; if (run) y -= Math.abs(Math.sin(T * 13 + t.id)) * r * .3;
     if (t.hit != null) { const e = T - t.hit; g.globalAlpha = e > 1 ? Math.max(0, 1 - (e - 1) / .35) : 1; x += Math.sin(T * 60) * 1.6; if (e > 1) y += (e - 1) * 60; g.fillStyle = RED; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.fill(); disc(t.id, x, y, r); g.strokeStyle = '#fff'; g.lineWidth = r * .22; g.beginPath(); for (const s of [-1, 1]) { g.moveTo(x - r * .5, y - s * r * .5); g.lineTo(x + r * .5, y + s * r * .5); } g.stroke(); g.globalAlpha = 1; continue; }
-    if (t.back != null && T - t.back < 1.3) { g.fillStyle = '#ffc72e'; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.fill(); }
     disc(t.id, x, y, r); if (n > 8 && t.id === ringId) up(x, y, () => { const v = -r - 14 - Math.abs(Math.sin(now2() * 5)) * 4; g.fillStyle = INK; g.fillRect(-21, v - 19, 42, 20); g.beginPath(); g.moveTo(-7, v); g.lineTo(7, v); g.lineTo(0, v + 8); g.fill(); text(code(t.id), 0, v - 3, 20, '#ffd21f', 'center', '400'); }); if (n <= 8) chip(code(t.id), x, y + r + (ROT ? 32 : 12.5), 54, 19, 19); }
   g.restore(); g.strokeStyle = red ? RED : INK; g.lineWidth = red ? 8 : 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
-  const left = l.length - m.keep, msg = over ? endText() : m.phase === 'intro' ? (m.keep === 1 ? 'First over the line wins' : `First ${FOUR()} are safe`) : red && m.saved ? (m.n ? `${m.n} out, ` : '') + `${m.saved} must go back` : red ? (m.n ? `${m.n} caught moving` : 'Everybody stopped') : S0 === 'yellow' ? 'Red is coming...' : m.keep === 1 ? 'First over the line wins' : `First ${FOUR()} are safe`;
+  const left = l.length - m.keep, msg = over ? endText() : m.phase === 'intro' ? (m.keep === 1 ? 'First over the line wins' : `First ${FOUR()} are safe`) : red ? (m.n ? `${m.n} caught moving` : 'Everybody stopped') : S0 === 'yellow' ? 'Red is coming...' : m.keep === 1 ? (fin ? `${name(m.teams.find(t => t.fin === 1).id)} win it! Racing for places` : 'First over the line wins') : `First ${FOUR()} are safe`;
   if (n <= 8) strip(l, msg, red); else if (WIDE) INFO = { msg, right: left > 0 && !over ? left + ' must go' : '', hot: red, stats: [['Safe', over ? m.keep : fin + ' / ' + m.keep], ['Running', over ? 0 : l.length - fin], ['Out', n - l.length]] }; else {
     g.fillStyle = red ? RED : INK; g.fillRect(0, 722, 540, 128); text(msg, 28, 752, 25, PAPER, 'left', '400'); text(left > 0 && !over ? left + ' must go' : '', 512, 752, 25, red ? PAPER : YEL, 'right', '400');
     [['Safe', over ? m.keep : fin + ' / ' + m.keep], ['Running', over ? 0 : l.length - fin], ['Out', n - l.length]].forEach(([a, b], i) => { const x = 98 + i * 172; g.fillStyle = 'rgba(255,246,220,.13)'; g.fillRect(x - 78, 766, 156, 70); text(b, x, 805, 40, PAPER); text(a, x, 827, 20, red ? PAPER : YEL, 'center', '400'); }); }
