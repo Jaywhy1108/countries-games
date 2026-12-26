@@ -11,8 +11,9 @@ const Run = (() => {
   // Swinging gate: 1 is fully open, 0 is shut
   const gateOpen = (o, lane, time) => Math.max(0, Math.min(1, Math.sin((time + o.ph[lane]) * Math.PI * 2 / 2.6) * 2.2 + .75));
 
-  function newMatch(ids, keep) {
-    return { keep, phase: 'intro', clock: 0, time: 0, fins: 0, course: course(), cam: 0,
+  // full: all eight finish. seed: the obstacles of this round
+  function newMatch(ids, keep, { full, seed } = {}) {
+    return { keep, times: !!full, seed, phase: 'intro', clock: 0, time: 0, fins: 0, course: Engine.withSeed(seed, course), cam: 0,
       teams: ids.map((id, lane) => ({ id, lane, place: 0, fin: 0, d: 0, v: 0, next: 0, style: rnd(-1, 1), form: Array.from({ length: 10 }, () => rnd(.95, 1.05)),
         slow: 0, slowBy: 1, down: 0, spin: 0, jump: 0, stride: rnd(0, 6), wait: false })) };
   }
@@ -56,7 +57,7 @@ const Run = (() => {
     const o = order(m), run = o.filter(t => !t.fin), pack = m.fins ? null : run.slice(0, 5);
     const want = pack ? pack.reduce((s, t) => s + t.d, 0) / pack.length + 3 : LAP - 4;
     m.cam += (want - m.cam) * (1 - Math.exp(-dt * 2.5));
-    if (m.fins >= 5 || m.fins >= 4 && m.time - (m.four ||= m.time) > 8) {
+    if (m.times ? m.fins >= m.teams.length : m.fins >= 5 || m.fins >= 4 && m.time - (m.four ||= m.time) > 8) {
       o.forEach((t, i) => { t.place = i < m.keep ? 0 : i + 1; t.outAt = t.fin ? -t.at : -m.time - (LAP - t.d) / 9; });
       const a = o[m.keep - 1], b = o[m.keep]; m.photo = b.fin && b.at - a.at < .08 ? b.at - a.at : 0;
       m.phase = 'end'; m.clock = 0;

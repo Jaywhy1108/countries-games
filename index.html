@@ -122,7 +122,7 @@ th{position:sticky;top:0;background:var(--ink);color:var(--paper);font-size:14px
 th:nth-child(2),td:nth-child(2){text-align:left}
 td:nth-child(2) i{display:inline-block;vertical-align:middle;margin-right:8px}
 td b{font-size:17px}.up{color:var(--pitch)}.dn{color:var(--red)}
-#tab .cn,.box .cn{display:inline-flex;align-items:center;vertical-align:middle}#tab .f,.box .f{flex:none}@media(max-width:560px){.box th,.box td{padding-inline:6px;font-size:14px}.box .cn{overflow-wrap:anywhere}}@media(min-width:561px){.box td:nth-child(3){white-space:nowrap}}
+#tab .cn,.box .cn{display:inline-flex;align-items:center;vertical-align:middle}#tab .f,.box .f{flex:none}.box{container-type:inline-size}.box .cn{white-space:normal;overflow-wrap:break-word}.box td:nth-child(3){white-space:nowrap}@container(max-width:460px){.box th,.box td{padding-inline:6px;font-size:14px}.box td:nth-child(3){white-space:normal}}.sh small{display:block;font-size:12px;opacity:.75}.sh td.on{background:rgba(255,199,46,.28)}.sh th.on{color:#ffc72e}.box .sh th,.box .sh td{padding-inline:5px}@container(max-width:340px){.box th,.box td{padding-inline:5px;font-size:13px}.box .cn{font-size:13px}.box .f{transform:scale(.8);margin-inline:-3px 0}.box .sh th,.box .sh td{padding-inline:3px}.box .sh .cn{font-size:12.5px}.sh small{font-size:11px}}
 #find{min-height:44px;width:100%;max-width:300px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;background:var(--paper)}
 #hist{margin:8px 0 0;padding-left:22px}
 .pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:10px;font-size:14px}
@@ -130,7 +130,7 @@ td b{font-size:17px}.up{color:var(--pitch)}.dn{color:var(--red)}
 </style>
 <section id="xs" hidden>
 <h2 id="xt"></h2>
-<div class="row" id="xtabs" style="margin-top:10px"><button data-v="now">This cup</button><button data-v="all">All time</button></div>
+<div class="row" id="xtabs" style="margin-top:10px"></div>
 <p id="xnote" style="margin:8px 0 10px"></p>
 <div id="xb" class="box"></div>
 </section>
@@ -176,27 +176,27 @@ footer{background:var(--ink);color:var(--paper)}footer .in2{padding-block:22px;d
 </style>
 <div id="page" hidden></div>
 <footer><div class="in2"><span>Your cups and records are kept only in this browser. <a href="#save">Make a backup</a></span><span>Not connected to FIFA or the Olympic Games. Made for fun.</span></div></footer>
-<script src="teams.js?v=2"></script>
-<script src="ranking.js?v=2"></script>
-<script src="engine.js?v=2"></script>
-<script src="race.js?v=2"></script>
-<script src="sumo.js?v=2"></script>
-<script src="run.js?v=2"></script>
-<script src="land.js?v=2"></script>
-<script src="duel.js?v=2"></script>
-<script src="swim.js?v=2"></script>
-<script src="car.js?v=2"></script>
-<script src="hoop.js?v=2"></script>
-<script src="park.js?v=2"></script>
-<script src="tag.js?v=2"></script>
-<script src="bow.js?v=2"></script>
-<script src="paint.js?v=2"></script>
-<script src="lift.js?v=2"></script>
-<script src="light.js?v=2"></script>
-<script src="floor.js?v=2"></script>
-<script src="ski.js?v=2"></script>
-<script src="snake.js?v=2"></script>
-<script src="records.js?v=2"></script>
+<script src="teams.js?v=3"></script>
+<script src="ranking.js?v=3"></script>
+<script src="engine.js?v=3"></script>
+<script src="race.js?v=3"></script>
+<script src="sumo.js?v=3"></script>
+<script src="run.js?v=3"></script>
+<script src="land.js?v=3"></script>
+<script src="duel.js?v=3"></script>
+<script src="swim.js?v=3"></script>
+<script src="car.js?v=3"></script>
+<script src="hoop.js?v=3"></script>
+<script src="park.js?v=3"></script>
+<script src="tag.js?v=3"></script>
+<script src="bow.js?v=3"></script>
+<script src="paint.js?v=3"></script>
+<script src="lift.js?v=3"></script>
+<script src="light.js?v=3"></script>
+<script src="floor.js?v=3"></script>
+<script src="ski.js?v=3"></script>
+<script src="snake.js?v=3"></script>
+<script src="records.js?v=3"></script>
 <script>
 {
 const $ = id => document.getElementById(id), E = Engine, cv = $('stage'), ctx = cv.getContext('2d');
@@ -218,7 +218,7 @@ const GAMES = {
   sumo: { key: 'lks3-sumo', title: 'Sumo', play: Sumo, bg: '#f39a80', ray: '#f6ab94', acc: '#74121c', fifth: 'longest-lasting',
     about: '211 countries, eight wrestlers at a time, and a ring that keeps breaking away. Fall off and you are out.', alt: 'Sumo ring with eight country wrestlers. Click to start or pause.' },
   run: { key: 'lks3-run', title: '400m obstacles', play: Run, bg: '#a9bdf5', ray: '#b9caf8', acc: '#3a1a78', fifth: 'fastest',
-    about: '211 countries, eight runners at a time, one lap with obstacles. Everyone stays in their own lane, and the first four go through.', alt: 'Running track with eight country runners. Click to start or pause.' },
+    about: '211 countries, eight runners at a time, one lap with obstacles, the same ones for every group in a round. The first four go through, and all the others are ranked by place and then by time.', alt: 'Running track with eight country runners. Click to start or pause.' },
   land: { key: 'lks3-land', title: 'Territory war', play: Land, bg: '#d9c79a', ray: '#e1d2ab', acc: '#7a2a12', fifth: 'largest',
     about: '211 countries, eight on one map. Each ball turns the land it hits into its own colour. Everyone gets the same power-ups at the same time. After 40 seconds the four biggest go through.', alt: 'Round map with eight coloured countries. Click to start or pause.' },
   pen: { key: 'lks3-pen', title: 'Penalties', play: Duel.pen, bg: '#8fd18c', ray: '#a1daa0', acc: '#5f1420', duel: true,
@@ -228,9 +228,9 @@ const GAMES = {
   pong: { key: 'lks3-pong', title: 'Ping pong', play: Duel.pong, bg: '#ffa257', ray: '#ffb274', acc: '#6e1408', duel: true,
     about: '211 countries, one against one, first to 5 points, or 11 in the grand final. A group of eight plays four duels side by side, and the four winners go through.', alt: 'Ping pong tables seen from above. Click to start or pause.' },
   swim: { key: 'lks3-swim', title: 'Swimming', play: Swim, bg: '#f7d3bb', ray: '#fadfcc', acc: '#0f4a7a', fifth: 'fastest',
-    about: '211 countries, eight swimmers at a time, 200m: butterfly, backstroke, breaststroke and freestyle. The first four go through.', alt: 'Swimming pool with eight country swimmers. Click to start or pause.' },
+    about: '211 countries, eight swimmers at a time, 200m: butterfly, backstroke, breaststroke and freestyle. The first four go through, and all the others are ranked by place and then by time.', alt: 'Swimming pool with eight country swimmers. Click to start or pause.' },
   car: { key: 'lks3-car', title: 'Car race', play: Car, bg: '#c9c8c0', ray: '#d5d4cd', acc: '#a01a12', fifth: 'fastest',
-    about: '211 countries, eight cars at a time, three laps and one pit stop on a new track every race. The first four go through.', alt: 'Race track with eight country cars. Click to start or pause.' },
+    about: '211 countries, eight cars at a time, three laps and one pit stop. Every group in a round gets the same track and the same weather. The first four go through, and all the others are ranked by place and then by time.', alt: 'Race track with eight country cars. Click to start or pause.' },
   hoop: { key: 'lks3-hoop', title: 'Basketball', play: Hoop, bg: '#c9aaea', ray: '#d4bbee', acc: '#5a1030', fifth: 'highest-scoring',
     about: '211 countries, eight at a time, ten balls each: four mid-range for 2 points, four threes and two logo shots for 4 points. The four best scores go through.', alt: 'Basketball court with eight countries taking turns to shoot. Click to start or pause.' },
   tag: { key: 'lks3-tag', title: 'Tag', play: Tag, tag: true, bg: '#a8d672', ray: '#b6df86', acc: '#7a1616', fifth: 'longest-lasting',
@@ -242,9 +242,9 @@ const GAMES = {
   lift: { key: 'lks3-lift', title: 'Weightlifting', play: Lift, bg: '#e8a0a0', ray: '#eeb2b2', acc: '#4a0f2a', fifth: 'longest-lasting',
     about: '211 countries, eight at a time. Everyone lifts the same weight, then it gets heavier. Drop it and you are out.', alt: 'Eight lifters on their platforms. Click to start or pause.' },
   light: { key: 'lks3-light', title: 'Red light, green light', short: 'Red light', play: Light, big: true, bg: '#8fc7ff', ray: '#a5d2ff', acc: '#a01212', fifth: '',
-    about: 'All 211 countries run at the same time. Stop when the light turns red, or you are out. 128 go through, then 64, then 32, then the final eight.', alt: 'Field with countries running to a finish line under a traffic light. Click to start or pause.' },
+    about: 'All 211 countries run at the same time. If you still move on red, you are out or you go back a few steps. The first 128 over the line go through, then 64, then 32, then the final eight.', alt: 'Field with countries running to a finish line under a traffic light. Click to start or pause.' },
   floor: { key: 'lks3-floor', title: 'Falling floor', play: Floor, bg: '#bba6f2', ray: '#c8b7f5', acc: '#3a1466', fifth: 'longest-lasting',
-    about: '211 countries, eight at a time, on two floors of tiles. The first step cracks a tile, the second one makes it fall. Fall through both floors and you are out.', alt: 'Tiled floor with eight countries, seen from above. Click to start or pause.' },
+    about: '211 countries, eight at a time, on two floors of tiles. The first step cracks a tile, the second one makes it fall. The last four go through, and all the others are ranked by place and then by how long they stayed.', alt: 'Tiled floor with eight countries, seen from above. Click to start or pause.' },
   ski: { key: 'lks3-ski', title: 'Ski jump', play: Ski, bg: '#d5e6f2', ray: '#e2eff8', acc: '#0f3f7a', fifth: 'highest-scoring',
     about: '211 countries, eight at a time, one jump each and a wind that keeps changing. Score is metres plus up to 20 landing points. In the final everyone jumps twice and the leader jumps last.', alt: 'Ski jump hill seen from the side. Click to start or pause.' },
   vol: { key: 'lks3-vol', title: 'Beach volleyball', short: 'Volleyball', play: Duel.vol, bg: '#ffdf8f', ray: '#ffe6a6', acc: '#8a3208', duel: true,
@@ -273,7 +273,18 @@ function book(k, m) { // new records after every match, watched or skipped
   if (k === 'goal' && cup.rule) { // who scored: goals in this cup and goals of all time. Own goals do not count
     const all = me.goals ||= {}, now = cup.goals ||= {}; for (const t of m.teams) if (t.place && t.by != null && t.by !== t.id) { now[t.by] = (now[t.by] || 0) + 1; all[code(t.by)] = (all[code(t.by)] || 0) + 1; } m.tally = now;
   }
+  if (k === 'pen') for (const d of new Set([...(m.past || []), ...m.duels])) d.marks.forEach((q, i) => tally(k, d.team[i].id, q.map(ok => [0, ok])));
+  if (k === 'hoop') for (const t of m.teams) tally(k, t.id, t.marks.map((ok, i) => [Hoop.SHOTS[i].pts - 2, ok]));
   const l = Records.check(k, m, me.rec, code, oly ? 'Olympics ' + oly.no : 'Cup ' + cup.no); if (l.length) m.rec = l; saveMe();
+}
+// Shots of all time: [scored, taken] for every kind of shot. Penalties have one kind, basketball has 2, 3 and 4 points
+const KINDS = { pen: 1, hoop: 3 }, LEAST = { pen: 10, hoop: 20 };
+function tally(k, id, l) { const q = ((me.shots ||= {})[k] ||= {})[code(id)] ||= Array(KINDS[k] * 2).fill(0); for (const [i, ok] of l) { q[i * 2 + 1]++; if (ok) q[i * 2]++; } }
+const hits = (q, i = -1) => i >= 0 ? [q[i * 2], q[i * 2 + 1]] : [0, 1].map(j => q.reduce((s, v, n) => n % 2 === j ? s + v : s, 0)); // i: one kind, or all together
+const pct = ([a, b]) => b ? (a / b * 100).toFixed(1) + '%' : '-';
+function shooters(k, i = -1) { // [team, shots, ranked], best percentage first. A country needs enough shots to get a rank
+  const w = Object.entries(me.shots?.[k] || {}).map(([c, q]) => ({ id: byCode[c], q, h: hits(q, i), ok: hits(q)[1] >= LEAST[k] && hits(q, i)[1] >= (i < 0 ? 0 : 8) })).filter(o => o.h[1]);
+  return w.sort((a, b) => b.ok - a.ok || b.h[0] / b.h[1] - a.h[0] / a.h[1] || b.h[1] - a.h[1] || fifa[a.id] - fifa[b.id]);
 }
 const pt = i => world.pts[code(i)] || 0;
 // Own points first, FIFA ranking between equal teams
@@ -316,7 +327,7 @@ const where = () => { const r = E.round(cup); return r.size === 8 ? (oly ? (oly.
 const label = i => i < 26 ? String.fromCharCode(65 + i) : 'A' + String.fromCharCode(39 + i);
 function newCup() {
   const all = standings();
-  cup = { v: 3, rule: 2, no: world.n + 1, champion: null, rounds: [], tag: !!GAME.tag, q: { direct: all.slice(0, -8), ids: all.slice(-8), through: null } };
+  cup = { v: 3, rule: 3, no: world.n + 1, champion: null, rounds: [], tag: !!GAME.tag, q: { direct: all.slice(0, -8), ids: all.slice(-8), through: null } };
   if (GAME.big) cup = Object.assign(E.newCup(all, false, true), { no: cup.no });
   confetti = []; nextMatch(); render();
 }
@@ -335,15 +346,17 @@ function finishCup() {
   const pts = E.award(cup), before = {}; standings().forEach((id, i) => before[id] = i);
   world.before = before; world.gain = pts; world.n++;
   for (const id in pts) world.pts[code(id)] = (world.pts[code(id)] || 0) + pts[id];
-  if (kind === 'race' && cup.rule) world.last = { no: cup.no, list: E.places(cup).map(q => q.slice(1)) };
+  if (full()) world.last = { no: cup.no, list: ranks(cup).map(q => q.slice(1)) };
   if (kind === 'goal' && cup.rule) { const l = scorers(cup.goals); if (l.length) world.top = { no: cup.no, n: l[0][1], ids: l.filter(q => q[1] === l[0][1]).map(q => q[0]).slice(0, 5) }; }
   world.hist.push(cup.places.slice(0, 3)); champLog(kind, 'Cup ' + cup.no, cup.places[0]);
   const st = me.st[kind] ||= {}; for (const id in pts) { const q = st[code(id)] ||= [0, 0]; q[0]++; q[1] = Math.max(q[1], pts[id]); } if (cup.q) for (const id of cup.q.ids) if (!cup.q.through.includes(id)) (st[code(id)] ||= [0, 0])[0]++; saveMe(); // cups played and best result
   table();
 }
-// A marble race knows the track of its round: every group gets the same one
-const trackOf = () => { if (!cup.rule) return 0; const r = inQuali() ? cup.q : E.round(cup); return r.track ||= Race.newSeed(); };
-const extra = (k, o = {}) => k === 'race' ? { ...o, seed: trackOf() } : o;
+// In these games all eight finish and every country gets a place from 1 to 211. The number: the oldest cup rules that can do it
+const ALLFIN = { race: 2, run: 3, swim: 3, car: 3, floor: 3 }, full = (k = kind) => cup.rule >= ALLFIN[k], ranks = c => E.places(c, kind === 'floor' ? -1 : 1);
+// A round knows its track: every group gets the same one
+const trackOf = () => { const r = inQuali() ? cup.q : E.round(cup); return r.track ||= Race.newSeed(); };
+const extra = (k, o = {}) => full(k) ? { ...o, full: true, seed: trackOf() } : o;
 function nextMatch() {
   const quali = inQuali(), size = quali ? QUALI : E.round(cup).size;
   match = GAME.play.newMatch(E.shuffle(quali ? cup.q.ids : E.group(cup).ids), quali ? 5 : E.round(cup).keep || (size === 8 ? 1 : 4), extra(kind, { revival: !quali && E.round(cup).revival }));
@@ -427,7 +440,7 @@ function tick(dt) {
   }
   if (kind === 'floor') {
     const t = performance.now();
-    if (ev === 'out') { shake = .7; crowd(); tone(110, .6, .3, 'sine'); $('live').textContent = `${name(match.last.id)} out, ${ord(match.last.place)}`; }
+    if (ev === 'out') { shake = .7; crowd(); tone(110, .6, .3, 'sine'); $('live').textContent = match.last.place ? `${name(match.last.id)} out, ${ord(match.last.place)}` : `${name(match.last.id)} fall and take place ${match.last.fin}, still through`; }
     else if (ev === 'drop') { shake = .3; tone(420, .1, .2); setTimeout(() => tone(210, .3, .2), 80); $('live').textContent = `${name(match.last.id)} fall to the second floor`; }
     else if (ev === 'jump') tone(620, .08, .07, 'sine'); else if (ev === 'bump') tone(170, .1, .16, 'sine');
     else if (ev && t - clack > 80) { clack = t; tone(ev === 'tile' ? 130 : 330, .06, ev === 'tile' ? .1 : .035, 'sine'); }
@@ -595,6 +608,13 @@ function paintGoal() {
 const FOUR = () => ({ 5: 'five', 8: 'eight' })[match.keep] || (match.keep > 8 ? String(match.keep) : 'four');
 const endText = () => match.keep === 1 ? 'Champion' : 'Through to ' + nextName(match.round);
 function strip(l, msg, hot) { // all eight teams, the ones still in first
+  if (match.times) { // falling floor: they play for every place, so the ones who fell can still be through
+    const m = match, up = m.teams.filter(t => !t.fin), row = [...up, ...m.teams.filter(t => t.fin).sort((a, b) => a.fin - b.fin)], val = t => t.fin > 1 ? t.at.toFixed(2) : t.fin ? 'Winner' : '', right = up.length ? up.length + ' left' : '';
+    if (WIDE) { INFO = { msg, hot, right, cut: m.keep, rows: row.map(t => ({ t, out: t.place > 0, val: val(t) })) }; return; }
+    g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128); text(msg, 28, 752, 25, PAPER, 'left', '400'); text(right, 512, 752, 25, hot ? PAPER : YEL, 'right', '400');
+    row.forEach((t, i) => { const x = 270 + (i - 3.5) * 62; disc(t.id, x, 787, 24, t.place > 0); text(code(t.id), x, 830, 19, t.place ? 'rgba(255,246,220,.6)' : PAPER, 'center', '400'); text(val(t), x, 846, 16, hot ? PAPER : YEL, 'center', '400'); });
+    if (m.keep > 1) { g.fillStyle = YEL; g.fillRect(269 + (m.keep - 4) * 62, 764, 2, 76); } return;
+  }
   const row = [...l, ...match.teams.filter(t => t.place).sort((a, b) => a.place - b.place)];
   if (WIDE) { INFO = { msg, hot, right: l.length > 1 && match.phase !== 'end' ? l.length + ' left' : '', rows: row.map(t => { const n = kind === 'goal' && !t.place ? match.teams.filter(q => q.place && q.by === t.id).length : 0; return { t, out: t.place > 0, val: t.place ? ord(t.place) : n ? n + (n === 1 ? ' goal' : ' goals') : '', by: kind === 'goal' && t.place ? t.by : null }; }) }; return; }
   g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128);
@@ -1049,6 +1069,7 @@ function paintCar() {
   for (const t of ord8.slice().reverse()) { const [x, y] = carAt(K, t.d, 0); disc(t.id, mx + x * k, my + y * k, 8); }
   if (m.safety > 0) { g.fillStyle = YEL; g.fillRect(OX, OY + Race.VIEW - 46, RUNW, 46); text('Safety car', OX + W2, OY + Race.VIEW - 13, 34, INK); }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m, CY + 120);
+  if (m.times && m.phase === 'intro') { const y = OY + Race.VIEW - 62; g.fillStyle = INK; g.fillRect(OX, y, RUNW, 50); fit(Race.trackName(m.seed) + (m.wet < 1e9 ? ', rain is coming' : ', dry all day'), OX + RUNW / 2, y + 36, 32, 450, YEL); }
   raceStrip(m, ord8, over, 'First one home wins'); foots(foot('Race'));
 }
 
@@ -1281,10 +1302,10 @@ function paintLight() {
   const field = m.teams.filter(t => !t.fin && (!t.place || t.hit != null && T - t.hit < 1.35)).sort((a, b) => (a.id === ringId) - (b.id === ringId) || a.d - b.d);
   for (const t of field) { let [x, y] = at2(t); const run = t.v > 0 && m.phase === 'play'; if (run) y -= Math.abs(Math.sin(T * 13 + t.id)) * r * .3;
     if (t.hit != null) { const e = T - t.hit; g.globalAlpha = e > 1 ? Math.max(0, 1 - (e - 1) / .35) : 1; x += Math.sin(T * 60) * 1.6; if (e > 1) y += (e - 1) * 60; g.fillStyle = RED; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.fill(); disc(t.id, x, y, r); g.strokeStyle = '#fff'; g.lineWidth = r * .22; g.beginPath(); for (const s of [-1, 1]) { g.moveTo(x - r * .5, y - s * r * .5); g.lineTo(x + r * .5, y + s * r * .5); } g.stroke(); g.globalAlpha = 1; continue; }
-    if (t.back != null && T - t.back < 1.3) { g.fillStyle = '#2fbf5b'; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.fill(); }
+    if (t.back != null && T - t.back < 1.3) { g.fillStyle = '#ffc72e'; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.fill(); }
     disc(t.id, x, y, r); if (n > 8 && t.id === ringId) up(x, y, () => { const v = -r - 14 - Math.abs(Math.sin(now2() * 5)) * 4; g.fillStyle = INK; g.fillRect(-21, v - 19, 42, 20); g.beginPath(); g.moveTo(-7, v); g.lineTo(7, v); g.lineTo(0, v + 8); g.fill(); text(code(t.id), 0, v - 3, 20, '#ffd21f', 'center', '400'); }); if (n <= 8) chip(code(t.id), x, y + r + (ROT ? 32 : 12.5), 54, 19, 19); }
   g.restore(); g.strokeStyle = red ? RED : INK; g.lineWidth = red ? 8 : 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
-  const left = l.length - m.keep, msg = over ? endText() : m.phase === 'intro' ? (m.keep === 1 ? 'First over the line wins' : `First ${FOUR()} are safe`) : red && m.saved ? `${m.saved} come back, too many out` : red ? (m.n ? `${m.n} caught moving` : 'Everybody stopped') : S0 === 'yellow' ? 'Red is coming...' : m.keep === 1 ? 'First over the line wins' : `First ${FOUR()} are safe`;
+  const left = l.length - m.keep, msg = over ? endText() : m.phase === 'intro' ? (m.keep === 1 ? 'First over the line wins' : `First ${FOUR()} are safe`) : red && m.saved ? (m.n ? `${m.n} out, ` : '') + `${m.saved} must go back` : red ? (m.n ? `${m.n} caught moving` : 'Everybody stopped') : S0 === 'yellow' ? 'Red is coming...' : m.keep === 1 ? 'First over the line wins' : `First ${FOUR()} are safe`;
   if (n <= 8) strip(l, msg, red); else if (WIDE) INFO = { msg, right: left > 0 && !over ? left + ' must go' : '', hot: red, stats: [['Safe', over ? m.keep : fin + ' / ' + m.keep], ['Running', over ? 0 : l.length - fin], ['Out', n - l.length]] }; else {
     g.fillStyle = red ? RED : INK; g.fillRect(0, 722, 540, 128); text(msg, 28, 752, 25, PAPER, 'left', '400'); text(left > 0 && !over ? left + ' must go' : '', 512, 752, 25, red ? PAPER : YEL, 'right', '400');
     [['Safe', over ? m.keep : fin + ' / ' + m.keep], ['Running', over ? 0 : l.length - fin], ['Out', n - l.length]].forEach(([a, b], i) => { const x = 98 + i * 172; g.fillStyle = 'rgba(255,246,220,.13)'; g.fillRect(x - 78, 766, 156, 70); text(b, x, 805, 40, PAPER); text(a, x, 827, 20, red ? PAPER : YEL, 'center', '400'); }); }
@@ -1293,7 +1314,7 @@ function paintLight() {
 
 // ---------- falling floor ----------
 function paintFloor() {
-  const m = match, T = m.time, F = Floor, over = m.phase === 'end', l = E.live(m), top = m.teams.some(t => !t.place && t.f === 0), cx = CX, cy = OY + 273.5; if (!running && m.z == null || m.phase === 'intro') m.z = 0; else if (!top) m.z = Math.min(1, (m.z || 0) + .035);
+  const m = match, T = m.time, F = Floor, over = m.phase === 'end', l = E.live(m).filter(t => !(t.fin > 1)), top = m.teams.some(t => !t.place && t.f === 0), cx = CX, cy = OY + 273.5; if (!running && m.z == null || m.phase === 'intro') m.z = 0; else if (!top) m.z = Math.min(1, (m.z || 0) + .035);
   const Z = .8 + .2 * m.z, at2 = (x, y, z) => [cx + (x - F.W / 2) * z, cy + (y - F.H / 2) * z];
   m.stage = m.phase !== 'play' ? '' : top ? 'Two floors' : 'Last floor';
   shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); g.fillStyle = '#17112e'; g.fillRect(OX, OY, RUNW, Race.VIEW); g.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(OX + (i * 97 % 492), OY + (i * 151 % 547), 1 + i % 3, 0, 7); g.fill(); }
@@ -1302,12 +1323,12 @@ function paintFloor() {
     const [x, y] = at2((X + .5) * F.CW, (Y + .5) * F.CH, z), w = F.CW * z * k, h = F.CH * z * k, C = COL[f]; g.fillStyle = 'rgba(10,6,30,.55)'; g.fillRect(x - w / 2 + 1 + dx, y - h / 2 + 5 + dy, w - 2, h - 1); g.fillStyle = q.h <= 0 || q.s != null ? C[2] : q.h === 1 ? C[1] : C[0][(X + Y) % 2]; g.fillRect(x - w / 2 + 1 + dx, y - h / 2 + 1 + dy, w - 2, h - 3);
     if (q.h === 1 || q.h <= 0) { g.strokeStyle = 'rgba(28,23,18,.55)'; g.lineWidth = 1.6 * z; g.beginPath(); const s = i % 2 ? 1 : -1; g.moveTo(x + dx - w * .36 * s, y + dy - h * .34); g.lineTo(x + dx - w * .05 * s, y + dy - h * .04); g.lineTo(x + dx + w * .1 * s, y + dy + h * .32); g.moveTo(x + dx - w * .05 * s, y + dy - h * .04); g.lineTo(x + dx + w * .34 * s, y + dy - h * .16); g.stroke(); } g.globalAlpha = f ? 1 : fade; });
   const man = (t, z) => { const up = t.air > 0 ? Math.sin((1 - t.air / F.HOP) * Math.PI) : 0, [x, y] = at2(t.x, t.y, z), r = F.R * z; if (up) { g.fillStyle = 'rgba(28,23,18,.35)'; g.beginPath(); g.ellipse(x, y + r * .6, r * .8, r * .5, 0, 0, 7); g.fill(); } disc(t.id, x, y - up * 20, r * (1 + up * .28)); if (m.phase === 'play' && z > .7) { g.fillStyle = INK; g.fillRect(x - 15, y - up * 20 - r * (1 + up * .28) - 16, 30, 14); text(code(t.id), x, y - up * 20 - r * (1 + up * .28) - 4, 14, PAPER, 'center', '400'); } };
-  let fade = 1; tiles(1, Z); for (const t of m.teams) if (t.f === 1) { if (t.place) { const u = (T - t.outAt) / .7; if (u < 1) { const [x, y] = at2(t.x, t.y, Z); g.globalAlpha = 1 - u; disc(t.id, x, y + u * 14, F.R * Z * (1 - u * .85)); g.globalAlpha = 1; } } else if (t.drop > 0) { const u = t.drop / .45; man(t, Z + (1 - Z) * u); } else man(t, Z); }
+  let fade = 1; tiles(1, Z); for (const t of m.teams) if (t.f === 1) { if (t.place || t.fin > 1) { const u = (T - t.outAt) / .7; if (u < 1) { const [x, y] = at2(t.x, t.y, Z); g.globalAlpha = 1 - u; disc(t.id, x, y + u * 14, F.R * Z * (1 - u * .85)); g.globalAlpha = 1; } } else if (t.drop > 0) { const u = t.drop / .45; man(t, Z + (1 - Z) * u); } else man(t, Z); }
   if (m.z < 1) { g.fillStyle = `rgba(23,17,46,${.38 * (1 - m.z)})`; g.fillRect(OX, OY, RUNW, Race.VIEW); fade = Math.max(0, 1 - m.z * 1.6); g.globalAlpha = fade; if (fade > 0) tiles(0, 1); g.globalAlpha = 1; for (const t of m.teams) if (t.f === 0 && !t.place) man(t, 1); }
   if (m.phase === 'intro') for (const t of m.teams) { const [x, y] = at2(t.x, t.y, 1), nm = name(t.id); g.font = '400 21px "Passion One",Impact,sans-serif'; const w = Math.min(120, g.measureText(nm).width + 14), lx = Math.max(OX + w / 2 + 2, Math.min(OX + RUNW - w / 2 - 2, x)); g.fillStyle = INK; g.fillRect(lx - w / 2, y + 19, w, 25); fitSmall(nm, lx, y + 38, w - 10); }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m);
-  const hot = !over && m.phase === 'play' && l.length === m.keep + 1, said = !over && m.last && m.last.place && T - m.last.outAt < 1.3, down = !over && m.down && T - m.down.at < 1.1;
-  strip(l, over ? endText() : said ? name(m.last.id) + ' is out' : down ? name(m.down.t.id) + ' fell to floor 2' : hot ? 'Next fall decides' : m.keep === 1 ? 'Last one standing wins' : `Last ${FOUR()} go through`, hot);
+  const hot = !over && m.phase === 'play' && l.length === m.keep + 1, said = !over && m.last && (m.last.place || m.last.fin) && T - m.last.outAt < 1.3, down = !over && m.down && T - m.down.at < 1.1;
+  strip(l, over ? endText() : said ? name(m.last.id) + (m.last.place ? ' is out' : ' is ' + ord(m.last.fin)) : down ? name(m.down.t.id) + ' fell to floor 2' : hot ? 'Next fall decides' : m.times && m.keep > 1 && l.length <= m.keep ? `Top ${FOUR()} are through, playing for places` : m.keep === 1 ? 'Last one standing wins' : `Last ${FOUR()} go through`, hot);
   foots(foot('Match'));
 }
 
@@ -1424,7 +1445,7 @@ function paintAcross() {
   const o = INFO || {}; g.fillStyle = o.hot ? RED : INK; g.fillRect(0, 516, 1400, 84); fitL(o.msg || '', 20, 544, 26, 1050, PAPER, 'left', '400'); text(o.right || '', 1380, 544, 27, o.hot ? PAPER : YEL, 'right');
   if (o.stats) o.stats.forEach(([a, b], i) => { text(a, 24 + i * 300, 586, 25, o.hot ? PAPER : YEL, 'left', '400'); text(b, 24 + i * 300 + wideOf(a, 25, '400') + 14, 588, 36, PAPER, 'left'); });
   (o.rows || []).forEach((q, i) => { const t = q.t, want = 40 + i * 172, x = t.wx = t.wx == null || !running ? want : t.wx + (want - t.wx) * .18; if (q.col) { g.fillStyle = q.col; g.beginPath(); g.arc(x, 573, 23, 0, 7); g.fill(); } disc(t.id, x, 573, 19, q.out); text(code(t.id), x + 28, 582, 26, q.out ? 'rgba(255,246,220,.6)' : PAPER, 'left', '400'); if (q.val !== '') text(q.val, x + 80, 582, 25, o.hot ? PAPER : YEL, 'left'); });
-  if (o.rows && o.cut > 1) { g.fillStyle = YEL; g.fillRect(40 + o.cut * 172 - 32, 551, 3, 42); }
+  if (o.rows && o.cut > 1) { g.fillStyle = YEL; g.fillRect(40 + o.cut * 172 - 26, 551, 3, 42); }
 }
 function courts() { // basketball: who shoots, the ten balls and the others, left and right of the court
   const m = match, over = m.phase === 'end';
@@ -1509,7 +1530,7 @@ function newOly(quiet) {
   const all = ranked(sum);
   oly = { no: olyPast.length + 1, stage: 'open', t: 0, i: 0, rank: all, order: E.shuffle(EVENTS), qk: [...E.shuffle(EVENTS), ...E.shuffle(EVENTS)].slice(0, 21), superK: oneOf(EVENTS), field: null, res: {} };
   // 48 go straight in. The 8 lowest play first, then 160 play for 80 places.
-  cup = { v: 3, rule: 2, no: oly.no, champion: null, rounds: [], tag: false, q: { direct: all.slice(48, 203), ids: all.slice(-8), through: null } };
+  cup = { v: 3, rule: 3, no: oly.no, champion: null, rounds: [], tag: false, q: { direct: all.slice(48, 203), ids: all.slice(-8), through: null } };
   match = null; draw = null; confetti = []; setGame('oly'); if (!quiet) { $('about').textContent = OLY.about.replace(/20/g, oly.order.length); render(); table(); }
 }
 function screen(stage) { oly.stage = stage; oly.t = 0; match = null; draw = null; setGame('oly'); render(); table(); }
@@ -1650,7 +1671,7 @@ function mine() { // where my country is right now. s: now, wait, out, no
     if (olyScreen()) return { s: 'wait', t: st === 'super0' ? `${N} are in the Super Final!` : `${N} play in every event.` };
     if (st === 'qual' && oly.rank.indexOf(id) < 48) return { s: 'wait', t: `${N} go straight to the 128.` };
   }
-  if (c.champion != null) { const p = c.places.indexOf(id); return { s: 'out', t: p === 0 ? `${N} won ${oly ? 'the gold medal' : 'this cup'}!` : p > 0 ? `${N} finished ${ord(p + 1)} here.` : !oly && kind === 'race' && c.rule ? `${N} finished ${ord(E.places(c).find(q => q[1] === id)[0])} of 211.` : `${N} are out${fell(id)}.` }; }
+  if (c.champion != null) { const p = c.places.indexOf(id); return { s: 'out', t: p === 0 ? `${N} won ${oly ? 'the gold medal' : 'this cup'}!` : p > 0 ? `${N} finished ${ord(p + 1)} here.` : !oly && full() ? `${N} finished ${ord(ranks(c).find(q => q[1] === id)[0])} of 211.` : `${N} are out${fell(id)}.` }; }
   if (!draw && match && !match.done && match.teams.some(t => t.id === id)) return { s: 'now', t: `${N} are in this match.` };
   if (c.q?.ids.includes(id)) { if (!c.q.through) return { s: 'wait', t: `${N} play qualifying.` }; if (!c.q.through.includes(id)) return { s: 'out', t: `${N} are out in qualifying.` }; }
   if (!c.rounds.length) return { s: 'wait', t: `${N} wait for the draw.` };
@@ -1718,13 +1739,14 @@ function country(id) {
   view(`<section class="sec in2"><div class="dh">${flag(id)}<div><h1>${esc(id)}</h1><p style="margin-top:10px">${id === fan() ? '<b>This is your country.</b>' : `<button class="go" data-follow="${c}">Follow this country</button>`}</p></div></div>
   <div class="tiles"><span><b>${tot[0]}</b>Gold</span><span><b>${tot[1]}</b>Silver</span><span><b>${tot[2]}</b>Bronze</span><span><b>${ot}</b>Olympic ${ot === 1 ? 'title' : 'titles'}</span><span><b>${any ? ord(ranked(A.sum).indexOf(id) + 1) : '-'}</b>All games together</span>${me.goals?.[c] ? `<span><b>${me.goals[c]}</b>Football goals</span>` : ''}</div>
   ${on.length ? `<p>${on.length > 1 ? `Best game: <b>${evt(B.k)}</b> (${ord(B.pos)}). Worst game: <b>${evt(L.k)}</b> (${ord(L.pos)}).` : `Best game so far: <b>${evt(B.k)}</b> (${ord(B.pos)}).`} The medals are ${a.reduce((x, y) => x + y)} from cups and ${b.reduce((x, y) => x + y)} from Olympic events.</p>` : '<p>No finished cups yet.</p>'}
+  ${me.shots?.pen?.[c] || me.shots?.hoop?.[c] ? `<div style="margin-top:20px"><h2>Shooting, all time</h2>${me.shots.pen?.[c] ? `<p><b>Penalties</b>: ${pct(hits(me.shots.pen[c]))}, ${hits(me.shots.pen[c]).join(' goals from ')} kicks</p>` : ''}${me.shots.hoop?.[c] ? `<p><b>Basketball</b>: ${[0, 1, 2].map(i => `${i + 2}pt ${pct(hits(me.shots.hoop[c], i))}`).join(', ')}, overall ${pct(hits(me.shots.hoop[c]))} (${hits(me.shots.hoop[c]).join(' of ')})</p>` : ''}</div>` : ''}
   ${recs.length ? `<div style="margin-top:20px"><h2>Records</h2>${recs.map(([k, q, v]) => `<p><b>${evt(k)}</b>, ${q.label.toLowerCase()}: ${q.fmt(v.v)} (${v.at})</p>`).join('')}</div>` : ''}
   <div style="margin-top:26px"><h2>All 20 games</h2><div class="tw"><table><thead><tr><th>Game</th><th style="text-align:right">Rank</th><th>Points</th><th>Cup medals</th><th>Best result</th></tr></thead><tbody>${rows.map(q => `<tr><td><a class="cn" href="${slug(q.k)}"><b>${evt(q.k)}</b></a></td><td style="text-align:right">${q.n ? ord(q.pos) : '-'}</td><td>${q.n ? q.p : '-'}</td><td>${q.n ? q.md.join(' - ') : '-'}</td><td>${q.top != null ? RES[q.top] : '-'}</td></tr>`).join('')}</tbody></table></div><p style="margin-top:8px;font-size:14px">Medals are gold, silver and bronze. Older cups only kept the top 3, so other best results start from cups that finished after this page was added.</p></div></section>`);
 }
 function recordPage() {
   const A = allData(), top = (m, f) => { let b = null; for (const id in m) { const v = f(m[id]); if (v > 0 && (!b || v > b[1])) b = [+id, v]; } return b; }, ot = {}; A.past.forEach(o => ot[o.champ] = (ot[o.champ] || 0) + 1);
   const wins = {}; for (const k of EVENTS) for (const id of new Set(A.W[k].hist.map(h => h[0]))) wins[id] = (wins[id] || 0) + 1; const all = {}; for (const m of [A.cups, A.om]) for (const id in m) all[id] = (all[id] || 0) + m[id].reduce((a, b) => a + b);
-  const big = [['Most cups won', top(A.cups, v => v[0])], ['Most different games won', top(wins, v => v)], ['Most medals, cups and Olympics', top(all, v => v)], ['Most Olympic titles', top(ot, v => v)], ['Most football goals of all time', top(Object.fromEntries(Object.entries(me.goals || {}).map(([c, n]) => [byCode[c], n])), v => v)]];
+  const big = [['Most cups won', top(A.cups, v => v[0])], ['Most different games won', top(wins, v => v)], ['Most medals, cups and Olympics', top(all, v => v)], ['Most Olympic titles', top(ot, v => v)], ['Most football goals of all time', top(Object.fromEntries(Object.entries(me.goals || {}).map(([c, n]) => [byCode[c], n])), v => v)], ...[['pen', 'Best penalty goal percentage'], ['hoop', 'Best basketball percentage']].map(([k, t]) => { const o = shooters(k)[0]; return [t, o?.ok ? [o.id, pct(o.h)] : null]; })];
   view(`<section class="sec in2"><h1 style="margin-bottom:18px">Records</h1><div class="duo"><div class="tw"><table><thead><tr><th>All games</th><th>Country</th><th></th></tr></thead><tbody>${big.map(([t, q]) => `<tr><td><b>${t}</b></td><td>${q ? cn(q[0]) : '-'}</td><td><b>${q ? q[1] : ''}</b></td></tr>`).join('')}</tbody></table></div>
   <div class="tw"><table><thead><tr><th>Game</th><th>Country</th><th>Record</th></tr></thead><tbody>${EVENTS.flatMap(k => Records.LIST[k].map((q, i) => { const v = me.rec[k + i]; return `<tr><td><b>${evt(k)}</b><br>${q.label}</td><td>${v ? cn(byCode[v.c]) : 'Not set yet'}</td><td>${v ? `<b>${q.fmt(v.v)}</b><br>${v.at}` : ''}</td></tr>`; })).join('')}</tbody></table></div></div><p style="font-size:14px;margin-top:12px">Records count from every match, watched or skipped, in cups and Olympics. They start from the day the records were added.</p></section>`);
 }
@@ -1782,29 +1804,39 @@ function render() {
 }
 function after1() { if (oly) side(); const box = $('rounds'), now = box.querySelector('.now'); box.scrollTop = now ? now.offsetTop - 40 : 0; save(); myInfo(); }
 function raceInfo(r) { // the track of this round and the quickest time on it
-  if (kind !== 'race' || !r.track) return ''; const b = (r.groups || [r]).map(q => q.res?.[0]).filter(Boolean).sort((a, b) => a[1] - b[1])[0];
-  return `<p style="font-size:14px">Track: <b>${Race.trackName(r.track)}</b>${b ? `. Fastest: ${b[1].toFixed(2)} s, ${esc(b[0])}` : ''}</p>`;
+  if (!ALLFIN[kind] || oly?.stage === 'qual' || !r.track) return ''; const far = kind === 'floor' ? -1 : 1, b = (r.groups || [r]).map(q => q.res?.[0]).filter(Boolean).sort((a, b) => (a[1] - b[1]) * far)[0];
+  const how = kind === 'race' ? `Track: <b>${Race.trackName(r.track)}</b>` : kind === 'car' ? `Track: <b>${Race.trackName(r.track)}</b>, ${Car.rain(r.track) ? 'rain' : 'dry'}` : kind === 'run' ? 'Same obstacles for every group' : '';
+  return how || b ? `<p style="font-size:14px">${[how, b && `${far < 0 ? 'Longest' : 'Fastest'}: ${b[1].toFixed(2)} s, ${esc(b[0])}`].filter(Boolean).join('. ')}</p>` : '';
 }
 function bracket() { // every round of this cup, newest first
   const cur = cup.rounds.length && E.group(cup), now8 = inQuali();
   const mineCls = id => id === fan() ? ' me' : '', card = (ids, through, title, on, lucky) => `<div class="g${on ? ' now' : ''}"><b>${title}</b><div>${ids.map(id => `<span title="${name(id)}" class="${through && !through.includes(id) && !lucky?.includes(id) ? 'out' : ''}${mineCls(id)}"><a class="cn" href="${cPage(id)}" aria-label="${name(id)}"><i class="f" style="${cell(id)}"></i>${code(id)}</a></span>`).join('')}</div></div>`;
   return [...(oly?.stage === 'qual' ? cup.rounds.slice(0, 1) : cup.rounds)].reverse().map(r => `<div><b>${roundName(r.size)}, ${r.size} countries</b>${raceInfo(r)}${cup.tag && r.size > 128 ? '<p style="font-size:14px">The top 8 in each group go through. Places 9, 10 and 11 go to the revival.</p>' : r.revival ? '<p style="font-size:14px">All 39 in one park. Every caught country becomes a hunter. The last 24 go through.</p>' : cup.big && r.size > 8 ? `<p style="font-size:14px">Everyone in one race. ${r.keep} go through.</p>` : E.next(r.size) > r.size / 2 && r.size > 8 ? `<p style="font-size:14px">${r.lucky ? `Also through, ${GAME.duel ? 'closest losers' : GAME.fifth + ' fifth places'}: ` + r.lucky.map(name).join(', ') : `${GAME.duel ? `All winners and the ${E.next(r.size) - r.size / 2} closest losers go through.` : `The top 4 in each group and the ${E.next(r.size) - r.size / 2} ${GAME.fifth} fifth places go through.`}`}</p>` : ''}<div class="gr">${!r.drawn && r.size > 8 ? '<p>Waiting for the draw.</p>' : r.groups.map((q, i) => card(q.ids, q.through, r.size === 8 ? 'Final eight' : r.revival ? 'Revival park' : cup.big ? 'All together' : 'Group ' + label(i), q === cur, r.lucky)).join('')}</div></div>`).join('') + (cup.q ? `<div><b>Qualifying, 8 countries</b>${raceInfo(cup.q)}<p style="font-size:14px">The 8 lowest teams play once. 5 go into the draw with the other ${oly ? 155 : 203}.</p><div class="gr">${card(cup.q.ids, cup.q.through, 'Qualifying match', now8)}</div></div>` : '');
 }
-// Football: top scorers. Marble race: every place from 1 to 211
-let xTab = 'now';
+// Football: top scorers. Penalties and basketball: percentages. Games where everybody finishes: every place from 1 to 211
+let xTab = 'now', xShot = -1;
+const TABS = [['now', 'This cup'], ['all', 'All time']], SHOTTABS = [[-1, 'Overall'], [0, '2 points'], [1, '3 points'], [2, '4 points']];
 function side() {
-  const foot1 = !oly && kind === 'goal', race = !oly && kind === 'race'; $('xs').hidden = !foot1 && !race; if (!foot1 && !race) return;
-  $('xtabs').hidden = !foot1; const row = (id, a, b) => `<tr${id === fan() ? ' class="me"' : ''}>${a}<td>${cn(id)}</td>${b}</tr>`, head = l => `<table><thead><tr>${l.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>`;
+  const foot1 = !oly && kind === 'goal', race = !oly && ALLFIN[kind], shots = !oly && KINDS[kind]; $('xs').hidden = !foot1 && !race && !shots; if ($('xs').hidden) return;
+  const tabs = foot1 ? TABS : shots > 1 ? SHOTTABS : []; $('xtabs').hidden = !tabs.length; if ($('xtabs').children.length !== tabs.length) $('xtabs').innerHTML = tabs.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join(''); for (const b of $('xtabs').children) b.setAttribute('aria-pressed', b.dataset.v === String(foot1 ? xTab : xShot)); const row = (id, a, b) => `<tr${id === fan() ? ' class="me"' : ''}>${a}<td>${cn(id)}</td>${b}</tr>`, head = l => `<table><thead><tr>${l.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>`;
   if (foot1) {
-    $('xt').textContent = 'Top scorers'; $('xtabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === xTab));
+    $('xt').textContent = 'Top scorers';
     const l = xTab === 'all' ? scorers(Object.fromEntries(Object.entries(me.goals || {}).map(([c, n]) => [byCode[c], n]))) : scorers(cup.goals), T = world.top, best = T ? ` Top scorer of Cup ${T.no}: ${T.ids.map(esc).join(', ')}, ${T.n} goals.` : '';
     $('xnote').innerHTML = xTab === 'all' ? (l.length ? 'Goals from every football cup and every Olympics.' : 'No goals yet.') : !cup.rule ? 'Goals count from your next cup.' : (l.length ? `Goals in Cup ${cup.no}. Own goals do not count.` : `No goals in Cup ${cup.no} yet.`) + (cup.champion == null ? best : '');
     let at = 0; $('xb').innerHTML = l.length ? head(['#', 'Country', 'Goals']) + l.map(([id, n], i) => { if (!i || l[i - 1][1] !== n) at = i + 1; return row(id, `<td>${at}</td>`, `<td><b>${n}</b></td>`); }).join('') + '</tbody></table>' : ''; return;
   }
-  const now = cup.rule ? E.places(cup) : [], old = world.last, use = now.length ? now : old ? old.list.map((q, i) => [i + 1, ...q]) : [];
+  if (shots) {
+    const i = shots > 1 ? xShot : -1, l = shooters(kind, i), all = hits(Object.values(me.shots?.[kind] || {}).reduce((a, q) => q.map((v, n) => v + (a[n] || 0)), []), i), few = l.some(o => !o.ok);
+    $('xt').textContent = shots > 1 ? 'Shooting percentage' : 'Goal percentage';
+    $('xnote').textContent = !l.length ? `Counts every ${shots > 1 ? 'shot' : 'kick'} from now on, in cups and Olympics, watched or skipped.` : `All time, cups and Olympics. All countries together: ${pct(all)}.` + (few ? ` A country gets a rank after ${LEAST[kind]} ${shots > 1 ? 'shots' : 'kicks'}${i >= 0 ? ` and 8 shots for ${i + 2} points` : ''}.` : '');
+    $('xb').innerHTML = !l.length ? '' : (shots > 1 ? `<table class="sh"><thead><tr><th>#</th><th>Country</th>${['2pt', '3pt', '4pt', 'All'].map((t, n) => `<th${(n + 1) % 4 - 1 === i ? ' class="on"' : ''}>${t}</th>`).join('')}</tr></thead><tbody>` : head(['#', 'Country', 'Goals', 'Goal %']))
+      + l.map((o, n) => row(o.id, `<td>${o.ok ? n + 1 : '-'}</td>`, shots > 1 ? [0, 1, 2, -1].map(j => { const h = hits(o.q, j), s = pct(h);  return `<td${j === i ? ' class="on"' : ''}>${j === i ? `<b>${s}</b>` : h[1] ? Math.round(h[0] / h[1] * 100) + '%' : '-'}${j === i ? `<small>${h.join('/')}</small>` : ''}</td>`; }).join('') : `<td style="white-space:nowrap">${o.h[0]} of ${o.h[1]}</td><td><b>${pct(o.h)}</b></td>`)).join('') + '</tbody></table>';
+    return;
+  }
+  const now = full() ? ranks(cup) : [], floor = kind === 'floor', old = world.last, use = now.length ? now : old ? old.list.map((q, i) => [i + 1, ...q]) : [];
   $('xt').textContent = 'Places 1 to 211';
-  $('xnote').textContent = !cup.rule && !old ? 'The full ranking starts from your next cup.' : now.length ? `Cup ${cup.no}${cup.champion != null ? ', final ranking' : ` so far, places ${now[0][0]} to 211`}. The place in the race counts first, then the time.` : old ? `Final ranking of Cup ${old.no}. The places of Cup ${cup.no} show here after qualifying.` : 'The first places show here after qualifying.';
-  $('xb').innerHTML = use.length ? head(['#', 'Country', 'Race', 'Time']) + use.map(([n, id, size, p, t]) => row(id, `<td>${n}</td>`, `<td>${size === 8 ? 'Final' : size === 211 ? 'Qualifying' : roundName(size)}, ${ord(p)}</td><td><b>${t.toFixed(2)}</b></td>`)).join('') + '</tbody></table>' : '';
+  $('xnote').textContent = !full() && !old ? 'The full ranking starts from your next cup.' : now.length ? `Cup ${cup.no}${cup.champion != null ? ', final ranking' : ` so far, places ${now[0][0]} to 211`}. ${floor ? 'The place in the match counts first, then how long they stayed.' : 'The place in the race counts first, then the time.'}` : old ? `Final ranking of Cup ${old.no}. The places of Cup ${cup.no} show here ${full() ? 'after qualifying' : 'from your next cup'}.` : 'The first places show here after qualifying.';
+  $('xb').innerHTML = use.length ? head(['#', 'Country', floor ? 'Match' : 'Race', 'Time']) + use.map(([n, id, size, p, t]) => row(id, `<td>${n}</td>`, `<td>${size === 8 ? 'Final' : size === 211 ? 'Qualifying' : roundName(size)}, ${ord(p)}</td><td><b>${floor && p === 1 ? 'Winner' : t.toFixed(2)}</b></td>`)).join('') + '</tbody></table>' : '';
 }
 function table() {
   if (oly) return olyTable();
@@ -1823,12 +1855,12 @@ $('watches').insertAdjacentHTML('beforeend', [[128, 'Everything'], [32, 'Last 32
 $('watches').onclick = e => { const v = e.target.dataset.v; if (v) { watch = +v; options(); } };
 $('otabs').onclick = e => { const v = e.target.dataset.v; if (v) { olyTab = v; table(); } };
 $('find').oninput = () => table();
-$('xtabs').onclick = e => { const v = e.target.dataset.v; if (v) { xTab = v; side(); } };
+$('xtabs').onclick = e => { const v = e.target.dataset.v; if (!v) return; if (kind === 'goal') xTab = v; else xShot = +v; side(); };
 let sure = 0; const resetName = () => oly ? 'Reset all Olympics' : 'Reset this game';
 $('reset').onclick = () => {
   if (jumping) return;
   if (!sure) { $('reset').textContent = oly ? 'Press again to delete all Olympics' : 'Press again to delete this ranking and its records'; sure = setTimeout(() => { sure = 0; $('reset').textContent = resetName(); }, 4000); return; }
-  clearTimeout(sure); sure = 0; $('reset').textContent = resetName(); running = false; if (oly) { olyPast = []; newOly(); $('live').textContent = 'All Olympics deleted'; return; } delete me.st[kind]; for (const k in me.rec) if (k.slice(0, -1) === kind) delete me.rec[k]; if (kind === 'goal') delete me.goals; saveMe(); world = fresh(); newCup(); table(); $('live').textContent = 'This ranking is deleted';
+  clearTimeout(sure); sure = 0; $('reset').textContent = resetName(); running = false; if (oly) { olyPast = []; newOly(); $('live').textContent = 'All Olympics deleted'; return; } delete me.st[kind]; for (const k in me.rec) if (k.slice(0, -1) === kind) delete me.rec[k]; if (kind === 'goal') delete me.goals; if (me.shots) delete me.shots[kind]; saveMe(); world = fresh(); newCup(); table(); $('live').textContent = 'This ranking is deleted';
 };
 $('play').onclick = () => { if (!jumping) { toggle(); myInfo(); } };
 function skipMatch() { if (match.phase === 'end') { settle(); if (cup.champion == null) advance(); return; }
@@ -1852,7 +1884,7 @@ function show() { // put the current game on screen
   $('about').textContent = GAME.about + ' Every country earns points when the tournament ends' + (GAME.big ? '' : ', and the points decide the pots for the next draw') + '. Each game has its own ranking, kept in this browser.';
   confetti = []; trail = []; shake = flash = 0;
   const old = cup && !cup.q && cup.rounds.length === 1 && !cup.rounds[0].drawn;
-  if (cup?.q && !cup.q.through && !cup.rounds.length) cup.rule = 2; // a cup without a single match can start with the newest rules
+  if (cup?.q && !cup.q.through && !cup.rounds.length) cup.rule = 3; // a cup without a single match can start with the newest rules
   if (cup && cup.champion == null && !old) advance(); else newCup();
   render(); table(); options();
 }

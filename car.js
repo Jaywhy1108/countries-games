@@ -17,16 +17,18 @@ const Car = (() => {
       return { pts: rot(pts), bend: B.map((_, i) => Math.max(...[-1, 0, 1, 2, 3, 4, 5, 6].map(j => B[(i + j + N) % N]))), N, len, step: len / N };
     }
   }
-  function newMatch(ids, keep) {
-    const track = build(), wet = chance(.35) ? rnd(8, 30) : 1e9;
-    return { keep, track, wet, dry: wet + rnd(14, 24), phase: 'intro', clock: 0, time: 0, fins: 0, cam: 0, safety: 0, used: false, total: track.len * LAPS,
+  const sky = () => { const wet = chance(.35) ? rnd(8, 30) : 1e9; return [wet, wet + rnd(14, 24)]; }, rain = seed => Engine.withSeed(seed, sky)[0] < 1e9;
+  // full: all eight finish. seed: the track and the weather of this round
+  function newMatch(ids, keep, { full, seed } = {}) {
+    const [[wet, dry], track] = Engine.withSeed(seed, () => [sky(), build()]);
+    return { keep, times: !!full, seed, track, wet, dry, phase: 'intro', clock: 0, time: 0, fins: 0, cam: 0, safety: 0, used: false, total: track.len * LAPS,
       teams: ids.map((id, i) => ({ id, i, place: 0, fin: 0, d: -28 - (i >> 2) * 38, x: (i % 4 - 1.5) * .72, v: 0, tyre: 1, pitLap: chance(.5) ? 1 : 2, pit: 0, pitDone: false, spin: 0, form: Array.from({ length: 9 }, () => rnd(.9, 1.1)), side: 0, kick: rnd(0, 90) })) };
   }
   const order = m => m.teams.slice().sort((a, b) => (a.fin || 99) - (b.fin || 99) || b.d - a.d);
   const raining = m => m.time > m.wet && m.time < m.dry;
   function step(m, dt) {
     m.clock += dt; if (m.phase !== 'play') return null;
-    m.time += dt; let ev = null; const o = order(m), run = o.filter(t => !t.fin), wet = raining(m), K = m.track; m.safety = Math.max(0, m.safety - dt);
+    m.time += dt; let ev = null; const done = [], o = order(m), run = o.filter(t => !t.fin), wet = raining(m), K = m.track; m.safety = Math.max(0, m.safety - dt);
     if (wet && !m.told) { m.told = true; ev = 'rain'; }
     const crash = (t, s) => { t.spin = t.spinFor = s; t.v *= .25; };
     run.forEach((t, r) => {
@@ -50,8 +52,9 @@ const Car = (() => {
         else if (chance(dt * (wet ? .035 : .01) * (1.6 - t.tyre))) { crash(t, 1.3); m.last = t; m.other = null; ev ||= 'spin'; }
       }
       if (!t.pitDone && t.d >= t.pitLap * K.len) { t.pit = t.pitFor = rnd(1.9, 3); t.d = t.pitLap * K.len + 1; ev ||= 'pit'; }
-      if (t.d >= m.total) { t.fin = ++m.fins; t.at = m.time - (t.d - m.total) / t.v; m.last = t; ev = 'fin'; }
+      if (t.d >= m.total) { t.at = m.time - (t.d - m.total) / t.v; done.push(t); }
     });
+    for (const t of done.sort((a, b) => a.at - b.at)) { t.fin = ++m.fins; m.last = t; ev = 'fin'; }
     for (let i = 0; i < m.teams.length; i++) for (let j = i + 1; j < m.teams.length; j++) { // cars never share the same piece of road
       const a = m.teams[i], b = m.teams[j]; if (a.pit > 0 || b.pit > 0) continue;
       const q = b.d - a.d, dx = b.x - a.x || (i % 2 ? .01 : -.01); if (Math.abs(q) > 50 || Math.abs(dx) > .66) continue;
@@ -62,10 +65,10 @@ const Car = (() => {
     const o2 = order(m), foc = m.fins ? null : o2.slice(0, 4), spread = foc && foc[0].d - foc[3].d;
     const want = !foc ? m.total - 40 : spread < 330 ? (foc[0].d + foc[3].d) / 2 : m.keep === 1 ? foc[0].d - 60 : foc[3].d + 40;
     m.cam += (want - m.cam) * (1 - Math.exp(-dt * 3));
-    if (m.fins >= 5) { const q = o2; q.forEach((t, i) => { t.place = i < m.keep ? 0 : i + 1; t.outAt = t.fin ? -t.at : -m.time - (m.total - t.d) / 200; }); const a = q[m.keep - 1], b = q[m.keep]; m.photo = b.fin && b.at - a.at < .08 ? Math.max(0, b.at - a.at) : 0; m.phase = 'end'; m.clock = 0; }
+    if (m.fins >= (m.times ? m.teams.length : 5)) { const q = o2; q.forEach((t, i) => { t.place = i < m.keep ? 0 : i + 1; t.outAt = t.fin ? -t.at : -m.time - (m.total - t.d) / 200; }); const a = q[m.keep - 1], b = q[m.keep]; m.photo = b.fin && b.at - a.at < .08 ? Math.max(0, b.at - a.at) : 0; m.phase = 'end'; m.clock = 0; }
     return ev;
   }
   function finish(m) { if (m.phase === 'intro') m.phase = 'play'; while (m.phase !== 'end') step(m, 1 / 60); }
-  return { LAPS, HALF, newMatch, step, finish, order, raining };
+  return { LAPS, HALF, newMatch, step, finish, order, raining, rain };
 })();
 if (typeof module !== 'undefined') module.exports = Car;

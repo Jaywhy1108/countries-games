@@ -6,6 +6,11 @@ const Engine = (() => {
   const gauss = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) * 1.0;
   const shuffle = l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   const live = m => m.teams.filter(t => !t.place);
+  // Makes something random that is the same every time for the same number, like the track of a round
+  function withSeed(s, f) {
+    if (!s) return f(); const old = Math.random; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    try { return f(); } finally { Math.random = old; }
+  }
 
   // ids: teams in this match, keep: how many go through
   function newMatch(ids, keep) {
@@ -116,7 +121,7 @@ const Engine = (() => {
   // Red light, green light puts everyone in one race: 211, 128, 64, 32, then the final eight.
   const BIG = { 211: 128, 128: 64, 64: 32, 32: 8 }, bigPath = n => { const p = [n]; while (BIG[n]) p.push(n = BIG[n]); return p; };
   function one(c, ids) { addRound(c, ids, ids.length); if (BIG[ids.length]) Object.assign(round(c), { keep: BIG[ids.length], drawn: true }); }
-  function newCup(seed, tag, big) { const c = { v: 3, rule: 2, seed, rounds: [], champion: null, tag: !!tag, big: !!big && !!BIG[seed.length] }; if (c.big) { one(c, seed); return c; } addRound(c, seed, tag ? 16 : 8); if (tag) round(c).keep = 8; return c; }
+  function newCup(seed, tag, big) { const c = { v: 3, rule: 3, seed, rounds: [], champion: null, tag: !!tag, big: !!big && !!BIG[seed.length] }; if (c.big) { one(c, seed); return c; } addRound(c, seed, tag ? 16 : 8); if (tag) round(c).keep = 8; return c; }
   function addRound(c, ids, per = 8, late = []) { // late: teams that go behind everyone else in the pots
     // Eight pots by ranking. Each group gets one team from every pot, in pot order.
     const at = new Map(c.seed.map((id, i) => [id, i + (late.includes(id) ? 1000 : 0)])), n = ids.length / per;
@@ -151,9 +156,10 @@ const Engine = (() => {
   const result = m => m.teams.slice().sort((a, b) => a.fin - b.fin).map(t => [t.id, Math.round(t.at * 1000) / 1000]);
   // Every place that is decided so far, best first: [place, team, round size, place in the group, seconds].
   // Later rounds first, then the place in the group, then the time.
-  function places(c) {
+  // dir -1: a longer time is better (falling floor)
+  function places(c, dir = 1) {
     const out = [], add = (list, last) => list.forEach((q, i) => out.push([last - list.length + 1 + i, ...q]));
-    const lost = (groups, size, on) => groups.flatMap(g => (g.res || []).map(([id, t], i) => [id, size, i + 1, t])).filter(q => !on.has(q[0])).sort((a, b) => a[2] - b[2] || a[3] - b[3]);
+    const lost = (groups, size, on) => groups.flatMap(g => (g.res || []).map(([id, t], i) => [id, size, i + 1, t])).filter(q => !on.has(q[0])).sort((a, b) => a[2] - b[2] || (a[3] - b[3]) * dir);
     for (const r of c.rounds.slice().reverse()) {
       if (!r.groups.every(g => g.through && g.res)) continue;
       const on = new Set(r.size === 8 ? [] : [...r.groups.flatMap(g => g.through), ...(r.lucky || [])]); add(lost(r.groups, r.size, on), r.size);
@@ -169,6 +175,6 @@ const Engine = (() => {
     c.places.forEach((id, i) => { pts[id] = FINAL[i]; });
     return pts;
   }
-  return { R, BALL, DISC, KEEP_R, TAU, norm, shuffle, live, newMatch, step, resume, finish, newCup, path, bigPath, next, round, group, record, result, places, award };
+  return { R, BALL, DISC, KEEP_R, TAU, norm, shuffle, withSeed, live, newMatch, step, resume, finish, newCup, path, bigPath, next, round, group, record, result, places, award };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;
