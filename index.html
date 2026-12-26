@@ -1720,6 +1720,7 @@ function show() { // put the current game on screen
   $('about').textContent = GAME.about + ' Every country earns points when the tournament ends' + (GAME.big ? '' : ', and the points decide the pots for the next draw') + '. Each game has its own ranking, kept in this browser.';
   confetti = []; trail = []; shake = flash = 0;
   const old = cup && !cup.q && cup.rounds.length === 1 && !cup.rounds[0].drawn;
+  if (cup?.q && !cup.q.through && !cup.rounds.length) cup.rule = 2; // a cup without a single match can start with the newest rules
   if (cup && cup.champion == null && !old) advance(); else newCup();
   render(); table(); options();
 }
