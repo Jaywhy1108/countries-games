@@ -67,15 +67,14 @@ body.wide .side>section:nth-last-child(2){grid-row:span 2}body.wide .side>:last-
 body.wide:has(#game:not([hidden])) footer .in2{max-width:calc(var(--sw) + 32px)}
 body.wide .side>:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 body.wide .side>:first-child>*{margin:0!important}
-body.wide #hop{order:4;margin-left:auto!important}body.wide #live{order:5;flex-basis:100%}body.wide #about{order:6;max-width:none!important;flex-basis:100%}
+body.wide #live{order:5;flex-basis:100%}body.wide #about{order:6;max-width:none!important;flex-basis:100%}
 body.wide #ttl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-body.wide .lab{flex-basis:auto}body.wide #hop a.btn{min-height:44px;padding:2px 14px}
+body.wide .lab{flex-basis:auto}
 </style>
 <main id="game">
 <canvas id="stage" width="1080" height="1920" role="img" aria-label="Round pitch with countries guarding goals. Click to start or pause."></canvas>
 <div class="side">
 <section>
-<div class="row" id="hop" style="margin-bottom:18px"></div>
 <h1 id="ttl">Last keeper standing</h1>
 <p id="about" style="margin:8px 0 16px;max-width:56ch"></p>
 <div class="row">
@@ -1777,7 +1776,7 @@ function route() {
   const h = location.hash.slice(1).toLowerCase(), k = h === 'olympics' ? 'oly' : EVENTS.find(q => slug(q) === '#' + h), id = h.startsWith('country-') ? byCode[h.slice(8).toUpperCase()] : null;
   if (k) {
     if (k !== here()) { save(); jumping = null; running = false; load(k); $('live').textContent = ''; $('find').value = ''; $('game').hidden = false; show(); }
-    lastGame = k; const i = EVENTS.indexOf(k), p = EVENTS.at(i - 1), n = EVENTS[(i + 1) % EVENTS.length]; $('hop').innerHTML = `<a class="btn" href="#home">All games</a>` + (k === 'oly' ? '' : `<a class="btn" href="${slug(p)}">Before: ${evt(p)}</a><a class="btn" href="${slug(n)}">Next: ${evt(n)}</a>`);
+    lastGame = k;
     $('game').hidden = false; $('page').hidden = true; myKey = ''; myInfo(); render(); if (after2) { const f = after2; after2 = null; f(); }
   } else {
     if (jumping) { jumping = null; render(); table(); } running = false; clean(false); save(); $('game').hidden = true; $('page').hidden = false;
