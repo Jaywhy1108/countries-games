@@ -17,6 +17,9 @@ const Records = (() => {
     ski: [{ label: 'Longest jump', dir: 1, fmt: v => v.toFixed(1) + ' m', get: m => best(m.teams, t => Math.max(...t.jumps.filter(j => !j.fall).map(j => j.d))) }, { label: 'Best final, two jumps', dir: 1, fmt: v => v.toFixed(1) + ' points', get: m => m.keep === 1 ? best(m.teams, t => t.pts) : null }],
     vol: [score('Longest match won')],
     snake: [{ label: 'Fewest turns to win a final', dir: -1, fmt: v => v + ' turns', get: m => last(m, m.laps + 1) }],
+    relay: [fast('Fastest relay')], tri: [fast('Fastest triathlon')], jav: [{ label: 'Longest throw', dir: 1, fmt: v => v.toFixed(2) + ' m', get: m => best(m.teams, t => t.best || NaN) }],
+    bowl: [{ label: 'Highest score', dir: 1, fmt: pts, get: m => best(m.teams, t => t.pts) }, { label: 'Most strikes in one game', dir: 1, fmt: v => v + ' strikes', get: m => best(m.teams, t => t.strikes) }],
+    golf: [{ label: 'Fewest shots for three holes', dir: -1, fmt: v => v + ' shots', get: m => best(m.teams, t => t.pts, -1) }],
   };
   function check(k, m, book, code, at) { // writes new records in the book and returns the ones that beat an old record
     const out = []; LIST[k].forEach((r, i) => { const q = r.get(m), key = k + i, o = book[key]; if (!q || !Number.isFinite(q[0])) return; const v = Math.round(q[0] * 100) / 100; if (o && (v - o.v) * r.dir <= 0) return; book[key] = { v, c: code(q[1]), at }; if (o && !(r.sum && o.at === at)) out.push({ id: q[1], text: r.fmt(v), label: r.label }); });

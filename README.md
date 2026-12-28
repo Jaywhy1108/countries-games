@@ -1,6 +1,6 @@
 # Countries Games
 
-20 mini games for 211 countries. Every match plays by itself and it is all pure luck.
+25 mini games for 211 countries. Every match plays by itself and it is all pure luck.
 
 **Play it here:** https://jaywhy1108.github.io/countries-games/
 
@@ -8,10 +8,10 @@
 
 ## What is inside
 
-- **20 games:** football, marble race, sumo, 400m, territory war, penalties, badminton, ping pong, swimming, car race, basketball, tag, archery, paintball, weightlifting, red light green light, falling floor, ski jump, beach volleyball, and snakes and ladders
+- **25 games:** football, marble race, sumo, 400m, territory war, penalties, badminton, ping pong, swimming, car race, basketball, tag, archery, paintball, weightlifting, red light green light, falling floor, ski jump, beach volleyball, snakes and ladders, 4x100m relay, triathlon, javelin, bowling, and mini golf
 - **Cups:** qualifying, a draw with pots, group rounds and a final eight in most games
-- **Rankings:** each game has its own points table, and it decides the pots of the next draw
-- **Countries Olympics:** all 20 games in one tournament, with a medal table and a Super Final
+- **Rankings:** every country gets a place from 1 to 211 in every cup, and each game has its own points table that decides the pots of the next draw
+- **Countries Olympics:** all 25 games in one tournament, with a medal table and a Super Final
 - **Country pages and records:** follow a country, jump to its next match, and see who holds each record
 - **Save backup:** copy your save as text and load it on another device
 

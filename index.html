@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Countries Games</title>
-<meta name="description" content="20 mini games for 211 countries, each with its own cup, ranking and records. Follow a country and see who wins. Pure luck, every match plays by itself.">
+<meta name="description" content="25 mini games for 211 countries, each with its own cup, ranking and records. Follow a country and see who wins. Pure luck, every match plays by itself.">
 <meta property="og:title" content="Countries Games">
-<meta property="og:description" content="20 mini games for 211 countries, each with its own cup, ranking and records. Follow a country and see who wins. Pure luck, every match plays by itself.">
+<meta property="og:description" content="25 mini games for 211 countries, each with its own cup, ranking and records. Follow a country and see who wins. Pure luck, every match plays by itself.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jaywhy1108.github.io/countries-games/share.png">
 <link rel="icon" href="icon.png">
@@ -15,7 +15,7 @@
 :root{color-scheme:light;--bg:#ffc72e;--ink:#1c1712;--paper:#fff6dc;--red:#d5321f;--pitch:#0b7346}
 *{box-sizing:border-box;min-width:0}
 html[data-game=race]{--bg:#7ed3cd}html[data-game=sumo]{--bg:#f39a80}html[data-game=run]{--bg:#a9bdf5}html[data-game=land]{--bg:#d9c79a}html[data-game=pen]{--bg:#8fd18c}html[data-game=bad]{--bg:#f2b1cf}html[data-game=pong]{--bg:#ffa257}html[data-game=swim]{--bg:#f7d3bb}html[data-game=car]{--bg:#c9c8c0}html[data-game=oly]{--bg:#efe6d2}[hidden]{display:none!important}html[data-game=hoop]{--bg:#c9aaea}html[data-game=tag]{--bg:#a8d672}html[data-game=bow]{--bg:#f0e0a0}html[data-game=paint]{--bg:#9fd8e8}html[data-game=lift]{--bg:#e8a0a0}html[data-game=light]{--bg:#8fc7ff}html[data-game=floor]{--bg:#bba6f2}html[data-game=ski]{--bg:#d5e6f2}html[data-game=vol]{--bg:#ffdf8f}html[data-game=snake]{--bg:#9fe0b0}
-html[data-game=site]{--bg:#fff6dc}
+html[data-game=relay]{--bg:#ffb59e}html[data-game=tri]{--bg:#8fdcd0}html[data-game=jav]{--bg:#e6d27a}html[data-game=bowl]{--bg:#c4b2f0}html[data-game=golf]{--bg:#b5dd7e}html[data-game=site]{--bg:#fff6dc}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:500 16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font:700 34px/1 "Passion One",Impact,sans-serif;margin:0}
@@ -161,8 +161,8 @@ a.btn{display:inline-flex;align-items:center;min-height:48px;padding:4px 20px;bo
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
 .mybox{background:#0b7346;color:#fff;border-radius:14px;padding:22px}.mybox .top{display:flex;gap:18px;align-items:center}.mybox .flag{width:92px;height:92px;margin:6px}.mybox h2{margin:0!important}.mybox a.txt{color:#fff}.nums{display:flex;flex-wrap:wrap;gap:8px 26px;margin:16px 0 18px}.nums b{display:block;font:700 38px/1 "Passion One",Impact,sans-serif}
 .last{list-style:none;margin:0;padding:0}.last li{display:flex;gap:14px;align-items:center;padding:9px 0;border-bottom:2px solid #ead9a8}.last .flag{width:36px;height:36px;margin:3px}.last a{color:inherit;font-weight:700;text-decoration:none}.last a:hover{text-decoration:underline}.last span{margin-left:auto;text-align:right}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}.card{display:block;border:3px solid var(--ink);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;background:var(--c)}.pic{display:block;aspect-ratio:16/9;background-image:url(pics.webp);background-size:400% 500%;border-bottom:3px solid var(--ink)}.card:hover{outline:4px solid var(--red)}.card .b{display:block;padding:12px 14px 14px}.card .n{display:block;font:700 28px/1 "Passion One",Impact,sans-serif}.card .w{display:flex;gap:10px;align-items:center;margin-top:9px;font-weight:700;min-height:34px}.card .flag{width:26px;height:26px;margin:4px}.card small{font-size:14px}
-@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .n{font-size:22px}.card .b{padding:10px}.card .w{font-size:14px;gap:6px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}.card{display:block;border:3px solid var(--ink);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;background:var(--c)}.pic{display:block;aspect-ratio:16/9;background-image:url(pics.webp?v=6);background-size:400% 700%;border-bottom:3px solid var(--ink)}.card:hover{outline:4px solid var(--red)}.card .b{display:block;padding:12px 14px 14px}.card .n{display:block;font:700 28px/1 "Passion One",Impact,sans-serif}.card .w{display:flex;gap:10px;align-items:center;margin-top:9px;font-weight:700;min-height:34px}.card .flag{width:26px;height:26px;margin:4px}.card small{font-size:14px}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .n{font-size:22px}.card .b{padding:10px}.card .w{font-size:14px;gap:6px}}
 .obox{background:var(--ink);color:var(--paper);border-radius:14px;padding:26px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.obox h2{color:#ffc72e;margin-bottom:6px!important}.obox .pod{display:flex;gap:22px}.obox .pod a{color:inherit;text-decoration:none;text-align:center;font-weight:700;font-size:14px;max-width:96px}.obox .flag{width:60px;height:60px;margin:6px auto 10px}
 .all{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.all a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e6d5a3;border-radius:10px;padding:8px 10px;color:inherit;text-decoration:none;font-weight:700;line-height:1.25}.all a:hover{border-color:var(--ink)}.all .flag{width:38px;height:38px;margin:4px;box-shadow:none}.all .flag.mine{box-shadow:0 0 0 3px #ffd21f,0 0 0 4.5px var(--ink)}.all small{display:block;font-weight:500;font-size:14px}@media(max-width:560px){.all{grid-template-columns:repeat(2,minmax(0,1fr))}.all a{gap:8px;padding:7px;font-size:14px}.all small{font-size:13px}}
 #cfind{min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;width:min(100%,280px)}
@@ -175,27 +175,32 @@ footer{background:var(--ink);color:var(--paper)}footer .in2{padding-block:22px;d
 </style>
 <div id="page" hidden></div>
 <footer><div class="in2"><span>Your cups and records are kept only in this browser. <a href="#save">Make a backup</a></span><span>Not connected to FIFA or the Olympic Games. Made for fun.</span></div></footer>
-<script src="teams.js?v=5"></script>
-<script src="ranking.js?v=5"></script>
-<script src="engine.js?v=5"></script>
-<script src="race.js?v=5"></script>
-<script src="sumo.js?v=5"></script>
-<script src="run.js?v=5"></script>
-<script src="land.js?v=5"></script>
-<script src="duel.js?v=5"></script>
-<script src="swim.js?v=5"></script>
-<script src="car.js?v=5"></script>
-<script src="hoop.js?v=5"></script>
-<script src="park.js?v=5"></script>
-<script src="tag.js?v=5"></script>
-<script src="bow.js?v=5"></script>
-<script src="paint.js?v=5"></script>
-<script src="lift.js?v=5"></script>
-<script src="light.js?v=5"></script>
-<script src="floor.js?v=5"></script>
-<script src="ski.js?v=5"></script>
-<script src="snake.js?v=5"></script>
-<script src="records.js?v=5"></script>
+<script src="teams.js?v=6"></script>
+<script src="ranking.js?v=6"></script>
+<script src="engine.js?v=6"></script>
+<script src="race.js?v=6"></script>
+<script src="sumo.js?v=6"></script>
+<script src="run.js?v=6"></script>
+<script src="land.js?v=6"></script>
+<script src="duel.js?v=6"></script>
+<script src="swim.js?v=6"></script>
+<script src="car.js?v=6"></script>
+<script src="hoop.js?v=6"></script>
+<script src="park.js?v=6"></script>
+<script src="tag.js?v=6"></script>
+<script src="bow.js?v=6"></script>
+<script src="paint.js?v=6"></script>
+<script src="lift.js?v=6"></script>
+<script src="light.js?v=6"></script>
+<script src="floor.js?v=6"></script>
+<script src="ski.js?v=6"></script>
+<script src="snake.js?v=6"></script>
+<script src="relay.js?v=6"></script>
+<script src="tri.js?v=6"></script>
+<script src="jav.js?v=6"></script>
+<script src="bowl.js?v=6"></script>
+<script src="golf.js?v=6"></script>
+<script src="records.js?v=6"></script>
 <script>
 {
 const $ = id => document.getElementById(id), E = Engine, cv = $('stage'), ctx = cv.getContext('2d');
@@ -250,10 +255,20 @@ const GAMES = {
     about: '211 countries, one against one with two players each, first to 7 points (5 in the quarter-finals, semi-finals and 3rd place match, 11 and two ahead in the grand final). A group of eight plays four matches side by side, and the four winners go through.', alt: 'Beach volleyball courts seen from the side. Click to start or pause.' },
   snake: { key: 'lks3-snake', title: 'Snakes and ladders', short: 'Snakes', play: Snake, bg: '#9fe0b0', ray: '#b1e7bf', acc: '#0b4f33', fifth: 'furthest',
     about: '211 countries, eight on one board, and every group in a round plays on the same board. A 6 rolls again, and if you land on another country it goes back 5 squares. You need the exact number to get home, except in the late game after turn 15.', alt: 'Snakes and ladders board with eight countries. Click to start or pause.' },
+  relay: { key: 'lks3-relay', title: '4x100m relay', short: 'Relay', play: Relay, bg: '#ffb59e', ray: '#ffc4b1', acc: '#7a1420', fifth: 'fastest',
+    about: '211 countries, eight at a time, four runners each. They must pass the baton three times. A bad pass costs time, and a dropped baton costs a lot more. The first four go through, and the others are ranked by their time.', alt: 'Running track with eight relay teams. Click to start or pause.' },
+  tri: { key: 'lks3-tri', title: 'Triathlon', play: Tri, bg: '#8fdcd0', ray: '#a3e3d9', acc: '#0f4a5a', fifth: 'fastest',
+    about: '211 countries, eight at a time. Swim, bike and run in one race, with a quick change in between. Watch out for flat tyres, lost shoes and tired legs. The first four go through, and the others are ranked by their time.', alt: 'Triathlon course with eight countries that swim, bike and run. Click to start or pause.' },
+  jav: { key: 'lks3-jav', title: 'Javelin', play: Jav, bg: '#e6d27a', ray: '#ecdb92', acc: '#6a2a0c', fifth: 'longest-throwing',
+    about: '211 countries, eight at a time, three throws each and a wind that keeps changing. Only the longest throw counts, and a step over the line is a foul. In the last round the leader throws last.', alt: 'Javelin field seen from above. Click to start or pause.' },
+  bowl: { key: 'lks3-bowl', title: 'Bowling', play: Bowl, bg: '#c4b2f0', ray: '#d0c1f4', acc: '#4a1260', fifth: 'highest-scoring',
+    about: '211 countries, eight lanes, five frames each. A strike counts the next two balls as well, and a spare the next one. 150 points is a perfect game. The four best scores go through.', alt: 'Eight bowling lanes. Click to start or pause.' },
+  golf: { key: 'lks3-golf', title: 'Mini golf', play: Golf, bg: '#b5dd7e', ray: '#c1e392', acc: '#1f5a2a', fifth: 'best',
+    about: '211 countries, eight balls at the same time on three funny holes. Every group in a round gets the same three holes. The fewest shots go through, and with equal shots the faster country is better. After seven shots you must pick up the ball and it counts as eight.', alt: 'Mini golf hole with eight country balls. Click to start or pause.' },
 };
-const EVENTS = Object.keys(GAMES); // the 20 Olympic events. An Olympics that already started keeps its own list
+const EVENTS = Object.keys(GAMES), NUM = EVENTS.length; // the Olympic events. An Olympics that already started keeps its own list
 const OLY = { key: 'lks3-oly', title: 'Countries Olympics', bg: '#efe6d2', ray: '#f6f0e1', acc: '#b3201f', fifth: '',
-  about: 'All 20 games in one big tournament. 48 countries go straight in and the others play qualifying for 80 places. Then 128 countries fight for 20 gold medals, and the 8 best in the medal table play the Super Final. Your normal cups and rankings do not change here.', alt: 'The Countries Olympics. Click to start or pause.' };
+  about: 'All # games in one big tournament. 48 countries go straight in and the others play qualifying for 80 places. Then 128 countries fight for # gold medals, and the 8 best in the medal table play the Super Final. Your normal cups and rankings do not change here.', alt: 'The Countries Olympics. Click to start or pause.' };
 let oly = null, olyPast = [], watch = 16, olyTab = 'now';
 let kind = 'goal', GAME = GAMES.goal;
 function load(k) {
@@ -360,7 +375,9 @@ const RANK = { race: TIME, run: TIME, swim: TIME, car: TIME, floor: { dir: -1, v
   land: { dir: -1, group: true, v: t => t.outAt, f: v => v < 1000 ? 'Out, ' + v.toFixed(0) + ' s' : (Math.floor(v - 1000) / Land.TILES.length * 100).toFixed(1) + '%', head: 'Land', say: 'the size of their land' },
   paint: { dir: -1, group: true, v: t => t.pts, w: t => -t.hits, f: v => v + ' pts', head: 'Score', say: 'the score' }, pen: LOSS, bad: LOSS, pong: LOSS, vol: LOSS,
   hoop: POINTS, ski: POINTS, bow: { ...POINTS, w: t => -t.sum }, lift: { dir: -1, v: t => t.best, w: t => t.held, f: v => v + ' kg', head: 'Best lift', say: 'the heaviest lift counts first, then who held the last bar longer', best: 'Heaviest' },
-  light: { dir: -1, group: true, v: t => t.fin ? 100 : Math.min(99.9, t.d / Light.LEN * 100), f: v => Math.floor(v) + '%', head: 'Distance', say: 'how far they came' }, snake: { dir: -1, v: t => t.at, f: v => 'Square ' + v, head: 'Square', say: 'the square' } };
+  light: { dir: -1, group: true, v: t => t.fin ? 100 : Math.min(99.9, t.d / Light.LEN * 100), f: v => Math.floor(v) + '%', head: 'Distance', say: 'how far they came' }, snake: { dir: -1, v: t => t.at, f: v => 'Square ' + v, head: 'Square', say: 'the square' },
+  relay: TIME, tri: TIME, jav: { dir: -1, v: t => t.best, w: t => t.second, f: v => v ? v.toFixed(2) + ' m' : 'Three fouls', head: 'Best throw', say: 'the longest throw counts first, then the second longest', best: 'Longest throw' },
+  bowl: { ...POINTS, w: t => t.strikes }, golf: { dir: 1, v: t => t.pts, w: t => -t.took, f: v => v + ' shots', head: 'Shots', say: 'the number of shots counts first, then the time', best: 'Fewest shots' } };
 const r3 = v => v == null || !Number.isFinite(v) ? null : Math.round(v * 1000) / 1000;
 const rows = (k, m) => m.teams.slice().sort((a, b) => (a.place || 0) - (b.place || 0) || (a.fin || 0) - (b.fin || 0)).map(t => RANK[k].w ? [t.id, r3(RANK[k].v(t)), r3(RANK[k].w(t))] : [t.id, r3(RANK[k].v(t))]);
 // The oldest cup rules that can rank everybody. New games start with rule 4
@@ -398,12 +415,21 @@ function tick(dt) {
   if (match.phase === 'intro') { GAME.play.step(match, dt); if (match.clock > 2.2) { match.phase = 'play'; match.clock = 0; } return; }
   if (match.phase === 'end') { settle(); match.clock += dt; if (match.clock > 3.6 && cup.champion == null) advance(); else if (oly && match.clock > 4.5) olyAfter(); return; }
   const ev = GAME.play.step(match, dt);
-  if (kind === 'race' || kind === 'run' || kind === 'swim' || kind === 'car') {
+  if (kind === 'race' || kind === 'run' || kind === 'swim' || kind === 'car' || kind === 'relay' || kind === 'tri') {
     const t = performance.now();
     if (ev === 'fin') { tone(match.last.fin <= match.keep ? 880 : 330, .35, .25); if (match.last.fin === match.keep) crowd(); $('live').textContent = `${name(match.last.id)} finish ${ord(match.last.fin)}${match.times ? ` in ${match.last.at.toFixed(2)} s` : ''}`; }
     else if (kind === 'swim') {
       if (ev === 'slip') $('live').textContent = `Bad turn for ${name(match.bad.id)}`;
       if (ev && t - clack > 60) { clack = t; tone(ev === 'splash' ? 300 : ev === 'slip' ? 150 : 520, ev === 'turn' ? .07 : .2, .13, 'sine'); }
+    }
+    else if (kind === 'relay') {
+      if (ev === 'drop') { shake = .3; tone(300, .1, .2); setTimeout(() => tone(150, .3, .25), 90); $('live').textContent = `${name(match.last.id)} drop the baton!`; }
+      else if (ev === 'bad') { tone(200, .15, .16, 'sine'); $('live').textContent = `Bad pass for ${name(match.last.id)}`; }
+      else if (ev && t - clack > 60) { clack = t; tone(ev === 'good' ? 880 : 620, .08, .1); }
+    }
+    else if (kind === 'tri') {
+      if (ev === 'oops' || ev === 'tired') { tone(200, .3, .2, 'sine'); $('live').textContent = `${name(match.last.id)}: ${match.last.note.toLowerCase()}`; }
+      else if (ev && t - clack > 60) { clack = t; tone(ev === 'splash' ? 300 : ev === 'go' ? 700 : 420, ev === 'splash' ? .2 : .08, .12, ev === 'splash' ? 'sine' : 'triangle'); }
     }
     else if (kind === 'car') {
       if (ev === 'crash' || ev === 'safety') { shake = .6; tone(80, .5, .4, 'sawtooth'); $('live').textContent = `${name(match.last.id)} and ${name(match.other.id)} crash${ev === 'safety' ? ', safety car out' : ''}`; }
@@ -461,6 +487,23 @@ function tick(dt) {
   if (kind === 'ski') {
     if (ev === 'take') { tone(520, .5, .12, 'sine'); } else if (ev === 'fall') { shake = .5; tone(90, .5, .35, 'sine'); $('live').textContent = `${name(match.last.id)} fall after ${match.now.d.toFixed(1)} m`; }
     else if (ev === 'lead' || ev === 'land') { tone(ev === 'lead' ? 880 : 440, .3, .2); if (ev === 'lead') crowd(); $('live').textContent = `${name(match.last.id)} jump ${match.now.d.toFixed(1)} m${ev === 'lead' ? ' and take the lead' : ''}`; } else if (ev === 'second') crowd();
+    return;
+  }
+  if (kind === 'jav') {
+    const n = match.now; if (ev === 'throw') tone(620, .25, .1, 'sine'); else if (ev === 'foul') { tone(180, .4, .22, 'square'); $('live').textContent = `Foul for ${name(n.t.id)}`; }
+    else if (ev === 'land' || ev === 'lead') { tone(ev === 'lead' ? 880 : 330, .25, .2); if (ev === 'lead') crowd(); $('live').textContent = `${name(n.t.id)} throw ${n.d.toFixed(2)} m${ev === 'lead' ? ' and take the lead' : ''}`; } else if (ev === 'set') crowd();
+    return;
+  }
+  if (kind === 'bowl') {
+    const t = performance.now(); if (ev === 'strike') { crowd(); tone(988, .35, .2); } else if (ev === 'spare') tone(784, .3, .18); else if (ev === 'gutter') tone(140, .25, .2, 'sine');
+    else if (ev === 'sudden') { crowd(); $('live').textContent = 'Roll-off for ' + match.tied.map(t => name(t.id)).join(', '); }
+    else if (ev && t - clack > 50) { clack = t; ev === 'pins' ? tone(900 + Math.random() * 500, .05, .12, 'square') : tone(ev === 'roll' ? 110 : 400, .2, .1, 'sine'); }
+    return;
+  }
+  if (kind === 'golf') {
+    const t = performance.now(); if (ev === 'ace') { crowd(); tone(1047, .5, .22); $('live').textContent = `Hole in one for ${name(match.last.id)}!`; } else if (ev === 'in') [660, 880].forEach((f, i) => setTimeout(() => tone(f, .14, .15), i * 70));
+    else if (ev === 'water') { tone(260, .35, .2, 'sine'); $('live').textContent = `${name(match.last.id)} in the water`; } else if (ev === 'hole') crowd();
+    else if (ev && t - clack > 50) { clack = t; tone({ shot: 520, wall: 240, kick: 760, mill: 180, ball: 620 }[ev] || 400, .06, .1); }
     return;
   }
   if (kind === 'snake') {
@@ -563,11 +606,11 @@ function paint(now) {
     text(n === 1 ? (oly ? 'Gold' : 'Cup') : n, x + (w - 6) / 2, 146, 19, cur || on ? PAPER : INK, 'center', '400'); });
   if (draw) { paintDraw(); return; }
   if (kind === 'race') { paintRace(); overlay(E.live(match)); return; }
-  const more = { swim: paintSwim, car: paintCar, hoop: match.one ? paintFinalHoop : paintHoop, tag: paintTag, bow: paintBow, paint: paintArena, lift: paintLift, light: paintLight, floor: paintFloor, ski: paintSki, snake: paintSnake }[kind];
+  const more = { tri: paintTri, jav: paintJav, bowl: paintBowl, golf: paintGolf, swim: paintSwim, car: paintCar, hoop: match.one ? paintFinalHoop : paintHoop, tag: paintTag, bow: paintBow, paint: paintArena, lift: paintLift, light: paintLight, floor: paintFloor, ski: paintSki, snake: paintSnake }[kind];
   if (more) { more(); overlay(E.live(match)); return; }
   if (GAME.duel) { paintDuels(); overlay(E.live(match)); return; }
   if (kind === 'land') { paintLand(); overlay(E.live(match)); return; }
-  if (kind === 'run') { paintRun(); overlay(E.live(match)); return; }
+  if (kind === 'run' || kind === 'relay') { paintRun(); overlay(E.live(match)); return; }
   if (kind === 'sumo') paintSumo(); else paintGoal();
   overlay(E.live(match));
 }
@@ -848,7 +891,7 @@ function oval(r, c = g) { c.beginPath(); c.arc(0, -HALF, r, Math.PI, 0); c.lineT
 function patch(d0, d1, r0, r1, col) { g.beginPath(); for (let i = 0; i <= 8; i++) g.lineTo(...at(d0 + (d1 - d0) * i / 8, r1).slice(0, 2)); for (let i = 8; i >= 0; i--) g.lineTo(...at(d0 + (d1 - d0) * i / 8, r0).slice(0, 2)); g.closePath(); g.fillStyle = col; g.fill(); }
 function on(d, r, f) { const [x, y, a] = at(d, r); g.save(); g.translate(x, y); g.rotate(a); f(); g.restore(); } // x points where they run
 function paintRun() {
-  const m = match, T = m.time, ord8 = Run.order(m), over = m.phase === 'end', out = R0 + LW * 8, intro = m.phase === 'intro';
+  const m = match, relay = kind === 'relay', T = m.time, ord8 = (relay ? Relay : Run).order(m), over = m.phase === 'end', out = R0 + LW * 8, intro = m.phase === 'intro';
   const [cx, cy] = at(Math.max(0, m.cam), RMID), W2 = RUNW / 2, H2 = Race.VIEW / 2;
   shade();
   g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip();
@@ -874,6 +917,14 @@ function paintRun() {
     }
   }
   const spot = t => at(Math.max(-1.5, t.d - (intro || !t.d ? 1.5 : 0)), laneR(t.lane));
+  const feet = (stride, go) => { for (const k of [-1, 1]) { const q = Math.sin(stride + (k > 0 ? Math.PI : 0)) * (go ? 10 : 0); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.ellipse(q + 1, k * 7, 7, 4, 0, 0, 7); g.fill(); g.stroke(); } };
+  const bib = (n, x, y) => { g.fillStyle = YEL; g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.arc(x, y, 6.5, 0, 7); g.fill(); g.stroke(); text(n, x, y + 4, 12, INK); };
+  if (relay) { // change zones, the runners who wait and the ones who are done
+    m.stage = m.phase === 'play' && !m.fins ? `Runner ${ord8[0].leg + 1} of 4` : '';
+    for (let q = 1; q < 4; q++) { patch(q * 100 - 10, q * 100 + 10, R0, out, 'rgba(255,199,46,.3)'); patch(q * 100 - .25, q * 100 + .25, R0, out, '#fff'); }
+    const man = (id, d, lane, stride, go, n) => { const [x, y, a] = at(d, laneR(lane)); if (Math.abs(x - cx) > W2 + 30 || Math.abs(y - cy) > H2 + 30) return; g.save(); g.translate(x, y); g.rotate(a); feet(stride, go); g.restore(); disc(id, x, y, 11.5); bib(n, x + 9, y - 9); };
+    for (const t of m.teams) { g.globalAlpha = .6; for (const o of t.old) man(t.id, o.d, t.lane, o.stride, o.v > .5, o.leg + 1); g.globalAlpha = 1; for (let q = t.leg + 1; q < 4; q++) { const o = q === t.leg + 1 && t.out; man(t.id, o ? o.d : q * 100 - Relay.WAIT, t.lane, o ? o.stride : 0, o && o.v > .5, q + 1); } }
+  }
   for (const t of ord8.slice().reverse()) {
     const [x, y, a] = spot(t); if (Math.abs(x - cx) > W2 + 40 || Math.abs(y - cy) > H2 + 40) continue;
     const up = t.jump > 0 && !t.down ? Math.sin(Math.min(1, t.jump / .5) * Math.PI) : 0, r = 12.5 * (1 + up * .28);
@@ -884,7 +935,9 @@ function paintRun() {
     if (t.down > 0) { g.save(); g.translate(x, y); g.rotate(t.spin ? T * 14 : 1.4); disc(t.id, 0, 0, r); g.restore(); for (let i = 0; i < 3; i++) { const q = T * 5 + i * 2.1; g.fillStyle = YEL; g.strokeStyle = INK; g.lineWidth = 1.2; g.beginPath(); g.arc(x + Math.cos(q) * 17, y - 9 + Math.sin(q) * 6, 3.4, 0, 7); g.fill(); g.stroke(); } }
     else disc(t.id, x, y, r);
     chip(code(t.id), x - Math.cos(a) * (ROT ? 25 : 33), y - Math.sin(a) * (ROT ? 33 : 25), 30, 14, 14);
+    if (relay) { const lost = t.stop > 0; g.save(); g.translate(x, y); g.rotate(a + (lost ? T * 3 : 0)); if (lost) g.translate(16, 8); g.fillStyle = YEL; g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.roundRect(lost ? -8 : 6, lost ? -2.5 : 8, 16, 5, 2); g.fill(); g.stroke(); g.restore(); bib(t.leg + 1, x + 10, y - 10); }
   }
+  if (relay) for (const t of m.teams) if (t.note && T - t.at0 < 1.4 && !t.fin) { const [x, y, a] = spot(t), col = t.note === 'Perfect!' ? '#0b7346' : RED; ROT ? chip(t.note, x + Math.cos(a) * 36, y + Math.sin(a) * 46, 62, 17, 15, col) : chip({ 'Perfect!': 'Nice', 'Bad pass': 'Bad', 'Dropped!': 'Drop' }[t.note], x + Math.cos(a) * 30, y + Math.sin(a) * 30, 31, 16, 14, col); }
   g.restore();
   g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW);
   // whole lap, small
@@ -1421,6 +1474,125 @@ function paintSnake() {
   foots(foot('Match'));
 }
 
+// ---------- triathlon ----------
+function bike(x, y, s, a = 1) { // seen from above, riding up
+  g.save(); g.translate(x, y); g.globalAlpha *= a; g.strokeStyle = INK; g.lineCap = 'round'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, -27); g.lineTo(0, -13); g.moveTo(0, 13); g.lineTo(0, 27); g.stroke(); g.strokeStyle = '#f5f1e6'; g.lineWidth = 2; g.stroke();
+  g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -14); g.lineTo(0, 14); g.moveTo(-12, -13); g.lineTo(12, -13); g.stroke(); g.strokeStyle = RED; g.lineWidth = 2.4; g.stroke(); if (s != null) { g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; for (const k of [-1, 1]) { g.beginPath(); g.ellipse(k * 9, 5 + Math.sin(s + (k > 0 ? Math.PI : 0)) * 6, 4, 6, 0, 0, 7); g.fill(); g.stroke(); } } g.lineCap = 'butt'; g.restore();
+}
+function paintTri() {
+  const m = match, T = m.time, ord8 = Tri.order(m), over = m.phase === 'end', K = 13, LW8 = 57, x0 = OX + 14, W = LW8 * 8, V = Race.VIEW, mid = OY + V * .52, Y = d => mid - (d - m.cam) * K, seg = (a, b, col, x = OX, w = RUNW) => { const y1 = Math.max(OY - 2, Y(b)), y2 = Math.min(OY + V + 2, Y(a)); if (y2 > y1) { g.fillStyle = col; g.fillRect(x, y1, w, y2 - y1); } }, each = (a, b, st, f) => { for (let d = a; d <= b; d += st) { const y = Y(d); if (y > OY - 40 && y < OY + V + 40) f(y, d); } };
+  const lead = ord8.find(t => !t.fin); m.stage = m.phase === 'play' && lead && !m.fins ? Tri.NAME[lead.part] : '';
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, V); g.clip(); g.fillStyle = '#6ab961'; g.fillRect(OX, OY, RUNW, V); each(0, 470, 12, y => { g.fillStyle = '#5fae57'; g.fillRect(OX, y, RUNW, 6 * K); });
+  seg(-60, Tri.A, '#1b8fc4'); seg(-60, -1.2, '#d9b98a'); seg(-1.6, -1, '#fff');
+  g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 2; each(1, Tri.A - 2, 3, (y, d) => { for (let l = 0; l < 16; l++) { g.beginPath(); g.arc(OX + 14 + l * 31 + Math.sin(T * 1.5 + d + l) * 5, y + (l % 2) * 16, 8, .3, 2.2); g.stroke(); } });
+  each(6, Tri.A - 4, 11, y => { for (const x of [x0 - 3, x0 + LW8 * 4, x0 + W + 3]) { g.fillStyle = '#ff8a2b'; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(x, y + Math.sin(T * 2 + x) * 2, 6.5, 0, 7); g.fill(); g.stroke(); } });
+  seg(Tri.A - .8, Tri.A, '#e9f6ff'); seg(Tri.A, Tri.B, '#f0d9a0'); seg(Tri.B, Tri.C, '#5a5d66', x0, W); seg(Tri.C, Tri.D, '#f0d9a0'); seg(Tri.D, Tri.END + 14, '#c9553a', x0, W);
+  for (const x of [x0, x0 + W - 4]) { seg(Tri.B, Tri.C, '#fff', x, 4); seg(Tri.D, Tri.END + 14, '#fff6dc', x, 4); }
+  each(Tri.B + 1, Tri.C - 2, 4, y => { g.fillStyle = 'rgba(255,255,255,.55)'; for (let l = 1; l < 8; l++) g.fillRect(x0 + l * LW8 - 1.5, y, 3, 22); }); each(Tri.B + 30, Tri.C - 20, 50, (y, d) => up(x0 + W / 2, y, () => text(Math.round(Tri.C - d) + ' m to go', 0, 0, 34, 'rgba(255,255,255,.28)')));
+  for (let l = 1; l < 8; l++) seg(Tri.D, Tri.END + 14, 'rgba(255,246,220,.75)', x0 + l * LW8 - 1, 2);
+  each(Tri.B + 6, Tri.END, 15, (y, d) => { for (const [x, k] of [[OX + 2, 1], [OX + RUNW - 2, 2]]) { g.fillStyle = '#2f7a3c'; g.beginPath(); g.arc(x, y + (k * 40) % 60, 10 + (d * k) % 5, 0, 7); g.fill(); } });
+  for (let i = 0; i < 16; i++) for (const k of [0, 1]) { const y = Y(Tri.END); g.fillStyle = (i + k) % 2 ? '#fff' : INK; g.fillRect(x0 + i * W / 16, y - 14 + k * 9, W / 16, 9); } { const y = Y(Tri.END + 4); if (y > OY - 40) up(x0 + W / 2, y, () => { g.fillStyle = INK; g.fillRect(-95, -20, 190, 40); text('Finish', 0, 12, 36, YEL); }); }
+  for (const t of m.teams) { const c = x0 + (t.lane + .5) * LW8, y1 = Y(Tri.A + 9.2), y2 = Y(Tri.C + 9); if (t.part < 1 || t.part === 1 && !t.go) bike(c + 14, y1, null); if (t.part > 2 && !(t.part === 3 && t.d < Tri.C + 3)) bike(c + 14, y2, null, .8); if (t.part < 3 || t.part === 3 && !t.go) { g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; for (const k of [-6, 6]) { g.beginPath(); g.ellipse(c - 13 + k, y2, 4, 7, 0, 0, 7); g.fill(); g.stroke(); } } }
+  for (const t of ord8.slice().reverse()) {
+    const c = x0 + (t.lane + .5) * LW8, d = t.react > 0 ? -2.6 : t.d, y = Y(d), r = 15; if (y < OY - 40 || y > OY + V + 40) continue; const run = t.v > .5, p = t.part;
+    if (p === 0 && t.react <= 0) { g.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(c + Math.sin(t.stride * 1.7 + i * 2.4) * 8, y + 22 + i * 5, 5 - i * .6, 0, 7); g.fill(); }
+      g.lineCap = 'round'; for (const k of [-1, 1]) { const a = t.stride + (k > 0 ? 0 : Math.PI), ex = c + k * (r + 8 * Math.abs(Math.cos(a)) + 1), ey = y - Math.sin(a) * 19; for (const [col, w] of [[INK, 9.5], ['#f0bd8d', 6]]) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(c + k * (r - 5), y - 1); g.lineTo(ex, ey); g.stroke(); } } g.lineCap = 'butt'; }
+    else if (p === 2) { if (t.hold > 0) { g.save(); g.translate(c, y); g.rotate(ROT ? .5 : .35); bike(0, 0, null); g.restore(); } else { if (t.v > 12) { g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 2; for (const k of [-11, 0, 11]) { g.beginPath(); g.moveTo(c + k, y + 32); g.lineTo(c + k, y + 44 + Math.sin(T * 20 + k) * 5); g.stroke(); } } bike(c, y, t.stride); } }
+    else for (const k of [-1, 1]) { const q = Math.sin(t.stride + (k > 0 ? Math.PI : 0)) * (run ? 10 : 0); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.ellipse(c + k * 8, y - q, 4.5, 8, 0, 0, 7); g.fill(); g.stroke(); }
+    disc(t.id, c, y, r); chip(code(t.id), c, y + (p === 2 ? ROT ? 48 : 40 : ROT ? 36 : 30), 31, 14, 14);
+    if (t.hold > 0) { const u = p === 2 ? 0 : 1; g.fillStyle = INK; up(c, y, () => { g.fillStyle = INK; g.fillRect(-19, -30, 38, 8); g.fillStyle = u ? '#7fd6a0' : RED; g.fillRect(-17, -28, 34 * Math.max(0, Math.min(1, 1 - t.hold / 1.7)), 4); }); }
+    if (t.note && T - t.noteAt < 1.6) chip(t.note, c, y - (ROT ? 56 : 40), 74, 18, 15, RED);
+    if (t.fin) { g.fillStyle = t.fin <= m.keep ? '#0b7346' : INK; g.beginPath(); g.arc(c, y - 28, 12, 0, 7); g.fill(); text(t.fin, c, y - 21.5, 19, PAPER); }
+  }
+  // the whole course with every country on it
+  { const x = OX + RUNW - 8, h = V - 24, y = d => OY + V - 12 - Math.max(0, Math.min(Tri.END, d)) / Tri.END * h; g.fillStyle = INK; g.fillRect(x - 5, OY + 10, 10, h + 4); for (const [a, b, col] of [[0, Tri.A, '#2ba0d4'], [Tri.A, Tri.B, '#f0d9a0'], [Tri.B, Tri.C, '#8b8f99'], [Tri.C, Tri.D, '#f0d9a0'], [Tri.D, Tri.END, '#e07355']]) { g.fillStyle = col; g.fillRect(x - 3, y(b), 6, y(a) - y(b)); } for (const t of ord8.slice().reverse()) disc(t.id, x, y(t.d), 7.5); }
+  g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, V); count(m);
+  raceStrip(m, ord8, over, 'First one home wins'); foots(foot('Race'));
+}
+
+// ---------- javelin ----------
+function javPanel(m, x, y, w, h, wx) { // who throws, the three throws and the wind
+  const n = m.now, t = n.t, flying = n.off && !n.said && !n.foul, u = Math.min(1, (m.t - Jav.T.run) / n.fly);
+  g.fillStyle = INK; g.fillRect(x, y, w, h); disc(t.id, x + 44, y + h / 2, 30); fit(name(t.id), x + 160, y + 36, 30, 164, PAPER);
+  for (let i = 0; i < 3; i++) { const v = t.throws[i], on = i === t.throws.length && m.phase === 'play'; g.fillStyle = v == null ? 'rgba(255,246,220,.16)' : v && v === t.best ? '#0b7346' : 'rgba(255,246,220,.3)'; g.fillRect(x + 82 + i * 55, y + 48, 51, 27); if (on) { g.strokeStyle = YEL; g.lineWidth = 2; g.strokeRect(x + 82 + i * 55, y + 48, 51, 27); } if (v != null) text(v ? v.toFixed(1) : 'Foul', x + 107.5 + i * 55, y + 68, 21, PAPER, 'center', '400'); }
+  const big = n.foul && n.off ? 'Foul!' : flying ? (n.d * u).toFixed(0) + ' m' : n.said ? n.d.toFixed(2) + ' m' : 'Ready'; text(big, x + 325, y + (n.said && !n.foul && (n.lead || n.pb) ? 48 : 58), 40, n.foul && n.off ? '#ff9a86' : n.lead ? '#7fd6a0' : YEL); if (n.said && !n.foul && (n.lead || n.pb)) text(n.lead ? 'In the lead!' : 'Best throw so far', x + 325, y + 73, 21, n.lead ? '#7fd6a0' : PAPER, 'center', '400');
+  const s = Math.abs(m.wind), ax = wx == null ? x + w - 46 : wx + 480 - 110, ay = y + 34; if (wx != null) { g.fillStyle = INK; g.fillRect(ax - 60, y, 170, h); } const cx = wx == null ? ax : ax + 25; g.fillStyle = m.wind > 0 ? '#7fd6a0' : '#ff9a86'; g.save(); g.translate(cx, ay); g.rotate((wx == null ? -Math.PI / 2 : 0) + (m.wind < 0 ? Math.PI : 0)); const q = 10 + s * 16; g.beginPath(); g.moveTo(q, 0); g.lineTo(q - 11, -10); g.lineTo(q - 11, -4); g.lineTo(-q, -4); g.lineTo(-q, 4); g.lineTo(q - 11, 4); g.lineTo(q - 11, 10); g.fill(); g.restore(); text((s * 4).toFixed(1) + ' m/s', cx, y + 76, 19, PAPER, 'center', '400');
+}
+function paintJav() {
+  const m = match, T = m.time, over = m.phase === 'end', n = m.now, V = Race.VIEW, y0 = OY + V - (WIDE ? 78 : 150), K = (y0 - OY - 22) / 104, HW = d => 26 + d * 2.02, at = (d, l) => [CX + l * HW(d), y0 - d * K + Math.abs(l) ** 2 * d * .16 * (WIDE ? 2 : 1)], ord8 = Jav.order(m); for (const t of m.teams) t.show = t.best ? t.best.toFixed(1) : '-';
+  m.stage = m.phase === 'play' ? `Throw ${Math.min(3, m.set + 1)} of 3` : '';
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, V); g.clip(); g.fillStyle = '#4c9a52'; g.fillRect(OX, OY, RUNW, V);
+  const line = d => { g.beginPath(); for (let i = -10; i <= 10; i++) g.lineTo(...at(d, i / 10)); };
+  for (let d = 0; d < 110; d += 10) { g.fillStyle = d % 20 ? '#6ab961' : '#5fae57'; line(d); for (let i = 10; i >= -10; i--) g.lineTo(...at(Math.min(114, d + 10), i / 10)); g.fill(); }
+  g.strokeStyle = '#fff'; g.lineWidth = 3.5; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(...at(0, s)); for (let d = 10; d < 118; d += 10) g.lineTo(...at(d, s)); g.stroke(); }
+  for (let d = 30; d <= 100; d += 10) { g.strokeStyle = d === 90 ? RED : 'rgba(255,255,255,.7)'; g.lineWidth = d === 90 ? 3 : 2; line(d); g.stroke(); if (d >= 50) { const [x, y] = at(d, -1); chip(d, x - 2, y, 32, 18, 17, d === 90 ? RED : INK); } }
+  // run-up and the foul line
+  g.fillStyle = '#c9553a'; g.fillRect(CX - 24, y0, 48, 400); g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(CX - 24, y0, 48, 400); g.fillStyle = '#fff'; g.fillRect(CX - 34, y0 - 4, 68, 6);
+  const best = m.beat; if (best && !over && m.phase === 'play') { g.strokeStyle = '#0b7346'; g.lineWidth = 4; g.setLineDash([9, 6]); line(best); g.stroke(); g.setLineDash([]); const [x, y] = at(best, 1); chip('To beat', x - 6, y, 56, 18, 16, '#0b7346'); }
+  for (const q of m.marks) { const [x, y] = at(q.d, q.lat); if (q.d === q.t.best) disc(q.t.id, x, y, 11); else { g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } }
+  const t = m.phase === 'play' || over ? m.t : 0, a = Jav.T.run, u = Math.max(0, Math.min(1, (t - a) / n.fly)), run = Math.min(1, t / a), [ex, ey] = at(n.d, n.lat), sy = y0 + 14, stick = (x, y, an, z) => { g.save(); g.translate(x, y); g.rotate(an); g.scale(z, z); for (const [c, w] of [[INK, 5.5], ['#ffd84a', 3]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-20, 0); g.lineTo(20, 0); g.stroke(); } g.fillStyle = INK; g.beginPath(); g.moveTo(27, 0); g.lineTo(17, -4); g.lineTo(17, 4); g.fill(); g.restore(); }, an = Math.atan2(ey - sy, ex - CX);
+  if (!over) { const px = CX, py = sy + (WIDE ? 52 : 46) * (1 - run) - (n.foul && t > a ? 22 : 0); if (run < 1 && t > 0) for (const k of [-1, 1]) { g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.ellipse(px + k * 8, py + Math.sin(T * 20 + (k > 0 ? Math.PI : 0)) * 9, 4.5, 8, 0, 0, 7); g.fill(); g.stroke(); } disc(n.t.id, px, py, 17); if (u <= 0 || n.foul) { if (!(n.foul && t > a)) stick(px + 17, py - 4, -Math.PI / 2, 1); }
+    if (n.foul && t > a) { const y = y0 - 26; g.strokeStyle = RED; g.lineWidth = 7; g.beginPath(); g.moveTo(CX - 60, y - 14); g.lineTo(CX - 32, y + 14); g.moveTo(CX - 32, y - 14); g.lineTo(CX - 60, y + 14); g.stroke(); }
+    else if (u > 0) { const x = CX + (ex - CX) * u, y = sy + (ey - sy) * u, h = Math.sin(u * Math.PI); g.save(); g.globalAlpha = .3; if (u < 1) stick(x + h * 18, y + h * 14, an, .9); g.restore(); if (u < 1 || t - a - n.fly < 9) stick(x, y, an, 1 + h * .75); if (u >= 1) { const v = Math.min(1, (t - a - n.fly) / .35); g.strokeStyle = `rgba(255,246,220,${1 - v})`; g.lineWidth = 3; g.beginPath(); g.arc(ex, ey, 6 + v * 20, 0, 7); g.stroke(); } } }
+  if (!WIDE) javPanel(m, OX, OY + V - 86, RUNW, 86);
+  g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, V); count(m, CY - 40);
+  scoreStrip(m, ord8, over ? endText() : m.set === 2 ? 'Last throws, the leader throws last' : m.keep === 1 ? 'The longest throw wins' : `The longest ${FOUR()} go through`, over || m.phase !== 'play' ? '' : `${(3 - m.set) * 8 - m.turn} throws left`, !over && m.phase === 'play' && m.set === 2);
+  foots(foot('Match'));
+}
+
+// ---------- bowling ----------
+function paintBowl() {
+  const m = match, T = m.time, over = m.phase === 'end', W = WIDE ? 175 : 123, H = WIDE ? 470 : 273.5, S1 = WIDE ? 1.28 : .95, ord8 = Bowl.order(m), HEAD = WIDE ? 40 : 30, FOOTH = WIDE ? 42 : 34;
+  m.stage = m.phase !== 'play' ? '' : m.sudden ? 'Roll-off' : `Frame ${Math.min(5, m.frame + 1)} of 5`;
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); g.fillStyle = INK; g.fillRect(OX, OY, RUNW, Race.VIEW);
+  for (const t of m.teams) { const cx = OX + (t.seat % (WIDE ? 8 : 4) + .5) * W, y0 = OY + (t.seat > 3 && !WIDE ? H : 0), top = y0 + HEAD, bot = y0 + H - FOOTH, near = 92 * S1, X = v => cx + v * S1, Y = v => v >= Bowl.LEN - 30 ? top + (Bowl.LEN + 62 - v) * S1 : top + near + (Bowl.LEN - 30 - v) / (Bowl.LEN - 30) * (bot - top - near), idle = m.sudden && !m.tied.includes(t);
+    g.save(); g.beginPath(); g.rect(cx - W / 2, top, W, bot - top); g.clip(); g.fillStyle = '#3a2a4e'; g.fillRect(cx - W / 2, top, W, bot - top); g.fillStyle = '#231832'; g.fillRect(X(-63), top, 126 * S1, bot - top); g.fillStyle = '#e8c48a'; g.fillRect(X(-50), top, 100 * S1, bot - top); g.fillStyle = '#ddb676'; for (let i = 0; i < 10; i += 2) g.fillRect(X(-50 + i * 10), top, 10 * S1, bot - top); g.fillStyle = 'rgba(28,23,18,.22)'; g.fillRect(X(-63), top, 126 * S1, 26 * S1);
+    g.fillStyle = '#8f5a2a'; for (let i = -2; i <= 2; i++) { const y = Y(150 - Math.abs(i) * 26); g.beginPath(); g.moveTo(X(i * 18), y - 7); g.lineTo(X(i * 18) + 4, y + 5); g.lineTo(X(i * 18) - 4, y + 5); g.fill(); }
+    const r = Bowl.PR * S1 * 1.3, pin = p => { if (p.gone) return; const x = X(p.x), y = Y(p.y), low = p.down; if (low) { p.fell ??= T; g.globalAlpha = t.said ? .35 : 1; g.save(); g.translate(x, y); g.rotate(p.a + 1); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.roundRect(-r * .75, -r * 1.7, r * 1.5, r * 3.4, r * .7); g.fill(); g.stroke(); g.fillStyle = RED; g.fillRect(-r * .7, -r * .75, r * 1.4, r * .5); g.restore(); g.globalAlpha = 1; } else { g.fillStyle = 'rgba(28,23,18,.35)'; g.beginPath(); g.arc(x + 2, y + 3, r, 0, 7); g.fill(); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); g.strokeStyle = RED; g.lineWidth = r * .3; g.beginPath(); g.arc(x, y, r * .55, 0, 7); g.stroke(); } };
+    for (const p of t.pins.slice().sort((a, b) => b.down - a.down || b.y - a.y)) pin(p);
+    const b = t.ball; if (b && !idle && !(t.said && b.y > Bowl.LEN + 60)) { const q = Bowl.BR * S1 * (b.gutter ? 1 : 1.25), y = Math.min(bot - q - 2, Y(b.y)); if (y > top - q) disc(t.id, X(b.x), t.wait > 0 ? bot - q - 3 : y, q); }
+    if (idle) { g.fillStyle = 'rgba(28,23,18,.6)'; g.fillRect(cx - W / 2, top, W, bot - top); }
+    if (t.said && t.word && !over) { const good = ['Strike!', 'Spare!'].includes(t.word), y = top + (bot - top) * .62, k = Math.min(1, t.t / .15); g.fillStyle = good ? '#0b7346' : t.word === 'Gutter' ? RED : INK; const h2 = (WIDE ? 25 : 19) * k; g.fillRect(cx - W / 2, y - h2, W, h2 * 2); if (k === 1) text(t.word, cx, y + (WIDE ? 14 : 11), WIDE ? 42 : 32, good ? YEL : PAPER); }
+    g.restore();
+    g.fillStyle = over && !t.place ? '#0b7346' : INK; g.fillRect(cx - W / 2, y0, W, HEAD); disc(t.id, cx - W / 2 + (WIDE ? 22 : 17), y0 + HEAD / 2, WIDE ? 15 : 11.5, idle); text(code(t.id), cx - W / 2 + (WIDE ? 44 : 33), y0 + HEAD * .72, WIDE ? 27 : 21, PAPER, 'left', '400'); text(t.pts, cx + W / 2 - 8, y0 + HEAD * .77, WIDE ? 34 : 27, YEL, 'right');
+    g.fillStyle = INK; g.fillRect(cx - W / 2, bot, W, FOOTH + 2);
+    if (m.sudden && !idle) text(t.sd.length ? 'Roll-off: ' + t.sd.join(', ') : 'Roll-off', cx, bot + FOOTH * .7, WIDE ? 25 : 20, YEL, 'center', '400');
+    else for (let f = 0; f < 5; f++) { const last = f === 4, fw = (W - 8) / 5.8, x = cx - W / 2 + 4 + f * fw, w = (last ? fw * 1.8 : fw) - 3, q = t.frames[f], s = q.map((v, i) => v === 10 && (i === 0 || last && (q[i - 1] === 10 || i === 2 && q[0] + q[1] === 10)) ? 'X' : i && v && q[i - 1] !== 10 && q[i - 1] + v === 10 && !(last && i === 2 && q[0] + q[1] === 10) ? '/' : v || '-').join(''); g.fillStyle = f === m.frame && !over && m.phase === 'play' ? 'rgba(255,199,46,.3)' : 'rgba(255,246,220,.16)'; g.fillRect(x, bot + 5, w, FOOTH - 9); text(s, x + w / 2, bot + FOOTH * .72, WIDE ? 22 : 17, PAPER, 'center', '400'); }
+  }
+  g.strokeStyle = INK; g.lineWidth = 4; for (let i = 1; i < (WIDE ? 8 : 4); i++) { g.beginPath(); g.moveTo(OX + i * W, OY); g.lineTo(OX + i * W, OY + Race.VIEW); g.stroke(); }
+  g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW); count(m, OY + H);
+  scoreStrip(m, ord8, over ? endText() : m.sudden ? 'Equal! One ball each' : m.frame === 4 ? 'The last frame' : m.keep === 1 ? 'The best score wins' : `Best ${FOUR()} scores go through`, '', !over && (m.sudden > 0 || m.frame === 4) && m.phase === 'play');
+  foots(foot('Match'));
+}
+
+// ---------- mini golf ----------
+function paintGolf() {
+  const m = match, T = m.time, over = m.phase === 'end', h = Golf.hole(m), X = v => OX + v, Y = v => OY + v, [hx, hy] = h.way.at(-1), poly = p => { g.beginPath(); p.forEach(([x, y]) => g.lineTo(X(x), Y(y))); g.closePath(); };
+  for (const t of m.teams) t.show = t.pts + (m.shown || over ? 0 : t.n); const ord8 = m.teams.slice().sort((a, b) => over ? (a.place || 0) - (b.place || 0) || a.pts - b.pts || a.took - b.took : a.show - b.show || b.done - a.done || a.took - b.took || a.i - b.i);
+  m.stage = `Hole ${m.at + 1} of 3`;
+  shade(); g.save(); g.beginPath(); g.rect(OX, OY, 492, 547); g.clip(); g.fillStyle = '#2f7a4c'; g.fillRect(OX, OY, 492, 547); g.fillStyle = '#35854f'; for (let i = 0; i < 7; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) g.fillRect(OX + i * 72, OY + j * 72, 72, 72);
+  for (let i = 0; i < 26; i++) { const x = (i * 97 + m.at * 31) % 492, y = (i * 173 + 40) % 547; g.fillStyle = ['#ffc72e', '#fff', '#ff9ac0'][i % 3]; g.beginPath(); g.arc(X(x), Y(y), 3, 0, 7); g.fill(); }
+  g.lineJoin = 'round'; poly(h.out); g.fillStyle = 'rgba(28,23,18,.35)'; g.save(); g.translate(6, 8); poly(h.out); g.lineWidth = 16; g.strokeStyle = 'rgba(28,23,18,.35)'; g.stroke(); g.restore(); poly(h.out); g.strokeStyle = INK; g.lineWidth = 17; g.stroke(); g.fillStyle = '#7ccf6a'; g.fill(); g.save(); g.clip(); g.fillStyle = '#87d876'; for (let i = 0; i < 12; i += 2) g.fillRect(OX, OY + i * 46, 492, 46);
+  g.fillStyle = '#5a9bd6'; for (const p of h.pads) { if (p.hill) { const q = g.createLinearGradient(0, Y(p.y), 0, Y(p.y + p.h)); q.addColorStop(0, '#d9f0a8'); q.addColorStop(1, '#4f9a48'); g.fillStyle = q; g.fillRect(X(p.x), Y(p.y), p.w, p.h); g.strokeStyle = 'rgba(28,23,18,.25)'; } else { g.fillStyle = '#0b7346'; g.beginPath(); g.roundRect(X(p.x), Y(p.y), p.w, p.h, 10); g.fill(); g.strokeStyle = p.lit && T - p.lit < .2 ? YEL : PAPER; }
+    g.lineWidth = 5; const a = Math.atan2(p.fy, p.fx), n = 3; for (let i = 0; i < n; i++) { const o = p.hill ? (i + .5) / n : ((i + T * 1.6) % n) / n; g.save(); g.translate(X(p.x + p.w / 2) + Math.cos(a) * (o - .5) * (p.w - 16), Y(p.y + p.h / 2) + Math.sin(a) * (o - .5) * (p.h - 16)); g.rotate(a); for (const k of p.hill ? [-70, 0, 70] : [0]) { g.beginPath(); g.moveTo(-7, k - 13); g.lineTo(5, k); g.lineTo(-7, k + 13); g.stroke(); } g.restore(); } }
+  for (const [x, y, a, b] of h.sand) { g.fillStyle = '#e6cd8c'; g.strokeStyle = '#c9a95e'; g.lineWidth = 3; g.beginPath(); g.ellipse(X(x), Y(y), a, b, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#c9a95e'; for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(X(x + Math.cos(i * 2.4) * a * .55), Y(y + Math.sin(i * 1.7) * b * .55), 1.6, 0, 7); g.fill(); } }
+  for (const w of h.water) { poly(w); g.fillStyle = '#2b8fd0'; g.fill(); g.strokeStyle = '#d9f1ff'; g.lineWidth = 3; g.stroke(); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 2; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(X(w[0][0] + 25 + i % 3 * 48 + Math.sin(T * 1.5 + i) * 4), Y(w[0][1] + 28 + Math.floor(i / 3) * 42), 8, .3, 2.2); g.stroke(); } const dx = X((w[0][0] + w[1][0]) / 2 + Math.sin(T * .7 + w[0][0]) * 30), dy = Y((w[0][1] + w[2][1]) / 2 + Math.cos(T * .5) * 18); g.fillStyle = YEL; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.ellipse(dx, dy, 13, 9, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.arc(dx + 9, dy - 9, 7, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ff8a2b'; g.fillRect(dx + 15, dy - 10, 8, 4); g.fillStyle = INK; g.beginPath(); g.arc(dx + 11, dy - 11, 1.6, 0, 7); g.fill(); }
+  g.restore();
+  // tee and hole
+  g.fillStyle = 'rgba(255,246,220,.45)'; g.beginPath(); g.roundRect(X(h.tee[0] - 58), Y(h.tee[1] - 30), 116, 60, 8); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(X(hx), Y(hy), Golf.CUP, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
+  poly(h.out); g.strokeStyle = '#c98a45'; g.lineWidth = 9; g.stroke(); for (const [[a, b], [c, d]] of h.inner) bar(X(a), Y(b), X(c), Y(d), 5.5, '#c98a45'); g.lineCap = 'butt';
+  for (const [x, y, q, kick] of h.pegs) { const lit = kick && T - (m.lit?.[x + ',' + y] ?? -9) < .18; g.fillStyle = 'rgba(28,23,18,.3)'; g.beginPath(); g.arc(X(x) + 3, Y(y) + 4, q, 0, 7); g.fill(); g.fillStyle = kick ? lit ? '#fff' : YEL : '#c98a45'; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(X(x), Y(y), q, 0, 7); g.fill(); g.stroke(); if (kick) { g.fillStyle = RED; g.beginPath(); g.arc(X(x), Y(y), q * .5, 0, 7); g.fill(); } }
+  // balls
+  for (const t of m.teams) { const u = t.sink != null ? (T - t.sink) / .3 : 0; if (t.done && (u >= 1 || t.out)) continue; let x = X(t.x), y = Y(t.y), q = Golf.R + 2; if (t.sink != null) { x = X(t.fx + (t.x - t.fx) * u); y = Y(t.fy + (t.y - t.fy) * u); q *= 1 - u * .6; } disc(t.id, x, y, q); if (t.sink == null && t.n) { g.fillStyle = INK; g.beginPath(); g.arc(x + 11, y - 11, 7, 0, 7); g.fill(); text(t.n, x + 11, y - 7, 13, YEL); } if (t.wet && T - t.wet.at < .5) { const v = (T - t.wet.at) / .5; g.strokeStyle = `rgba(255,255,255,${1 - v})`; g.lineWidth = 3; g.beginPath(); g.arc(X(t.wet.x), Y(t.wet.y), 6 + v * 22, 0, 7); g.stroke(); } }
+  for (const q of h.mills) { for (let k = 0; k < q.arms; k++) { const a = q.w * T + k * Math.PI / q.arms, c = Math.cos(a) * q.len, s = Math.sin(a) * q.len; bar(X(q.x - c), Y(q.y - s), X(q.x + c), Y(q.y + s), 5.5, RED); } g.lineCap = 'butt'; g.fillStyle = YEL; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(X(q.x), Y(q.y), 11, 0, 7); g.fill(); g.stroke(); }
+  g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(X(hx), Y(hy)); g.lineTo(X(hx), Y(hy) - 46); g.stroke(); g.fillStyle = RED; g.beginPath(); g.moveTo(X(hx), Y(hy) - 47); g.lineTo(X(hx) + 25 + Math.sin(T * 5) * 2, Y(hy) - 39); g.lineTo(X(hx), Y(hy) - 30); g.fill();
+  let k = 0; for (const t of m.teams) if (t.tag && T - t.tagAt < 1.3) chip(`${code(t.id)}: ${t.tag}`, X(Math.max(74, Math.min(418, t.x))), Y(Math.max(24, t.y - 34 - 20 * (t.sink != null ? k++ : 0))), 132, 20, 17, t.n === 1 && !t.out ? '#0b7346' : RED);
+  const title = m.phase === 'intro' || m.t < 1.4 && !m.shown; if (title || m.shown && !over) { const y = OY + 246; g.fillStyle = INK; g.fillRect(OX, y, 492, 56); fit(m.shown ? `Hole ${m.at + 1} is done` : h.name, OX + 246, y + 41, 42, 450, YEL); }
+  g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, 492, 547); count(m, CY + 100);
+  const left = m.teams.filter(t => !t.done).length; scoreStrip(m, ord8, over ? endText() : m.at === 2 ? 'The last hole' : m.keep === 1 ? 'The fewest shots win' : `The fewest shots go through`, over || m.phase !== 'play' || !left ? '' : left + ' playing', !over && m.at === 2);
+  foots(foot('Match'));
+}
+
 // ---------- desktop: one wide picture, 1400 x 600 ----------
 const deskQ = matchMedia('(min-width:1000px) and (min-height:480px)');
 function mode() { // phones and Recording view keep the tall picture
@@ -1441,18 +1613,18 @@ function topBar(right) {
   const px = Math.min(32, 32 * 250 / wideOf(GAME.title, 32)), w = wideOf(GAME.title, px); text(GAME.title, 18, 33, px, INK, 'left');
   fitL(roundName(draw ? E.round(cup).size : match.round) + (draw ? ' draw' : ''), 32 + w, 32, 26, 455 - 32 - w, GAME.acc); chips(470, 9, 460, 28, stepList().length); fitL(right, 1382, 32, 26, 430, INK, 'right');
 }
-const ACROSS = { run: 1, swim: 1, car: 1, light: 1, bow: 1, lift: 1, ski: 1 };
+const ACROSS = { relay: 1, tri: 1, jav: 1, bowl: 1, run: 1, swim: 1, car: 1, light: 1, bow: 1, lift: 1, ski: 1 };
 function field() { // the same drawing as on a phone, only the size of the field changes
-  const f = { race: paintRace, swim: paintSwim, car: paintCar, hoop: match.one ? paintFinalHoop : paintHoop, tag: paintTag, bow: paintBow, paint: paintArena, lift: paintLift, light: paintLight, floor: paintFloor, ski: paintSki, snake: paintSnake, land: paintLand, run: paintRun, sumo: paintSumo }[kind];
+  const f = { relay: paintRun, tri: paintTri, jav: paintJav, bowl: paintBowl, golf: paintGolf, race: paintRace, swim: paintSwim, car: paintCar, hoop: match.one ? paintFinalHoop : paintHoop, tag: paintTag, bow: paintBow, paint: paintArena, lift: paintLift, light: paintLight, floor: paintFloor, ski: paintSki, snake: paintSnake, land: paintLand, run: paintRun, sumo: paintSumo }[kind];
   if (GAME.duel) paintDuels(); else if (f) f(); else paintGoal();
 }
 function paintAcross() {
   const m = match, V = Race.VIEW, k = 470 / 492; g.save(); g.beginPath(); g.rect(0, 46, 1400, 470); g.clip();
-  if (kind === 'run') { RUNW = 470; Race.VIEW = 1400; ROT = Math.PI / 2; g.translate(OY + 1400, 46 - OX); g.rotate(ROT); }
-  else if (kind === 'swim' || kind === 'light' || kind === 'hoop') { const hoop = kind === 'hoop', w = hoop ? 1000 : 1400; Race.VIEW = w / k; ROT = Math.PI / 2; g.translate(hoop ? 200 : 0, 46); g.scale(k, k); g.translate(OY + Race.VIEW, -OX); g.rotate(ROT); }
+  if (kind === 'run' || kind === 'relay') { RUNW = 470; Race.VIEW = 1400; ROT = Math.PI / 2; g.translate(OY + 1400, 46 - OX); g.rotate(ROT); }
+  else if (['swim', 'light', 'hoop', 'tri', 'jav'].includes(kind)) { const hoop = kind === 'hoop', w = hoop ? 1000 : 1400; Race.VIEW = w / k; ROT = Math.PI / 2; g.translate(hoop ? 200 : 0, 46); g.scale(k, k); g.translate(OY + Race.VIEW, -OX); g.rotate(ROT); }
   else { RUNW = 1400; Race.VIEW = 470; g.translate(-OX, 46 - OY); }
   try { field(); } finally { g.restore(); Race.VIEW = V; RUNW = 492; ROT = 0; }
-  if (kind === 'hoop') courts();
+  if (kind === 'hoop') courts(); if (kind === 'jav') javPanel(m, 0, 46, 480, 92, 1400 - 480);
   g.save(); g.translate(700 - CX, 281 - CY); BX0 = CX - 700; BW = 1400; overlay(E.live(m)); g.restore();
   topBar([m.stage && m.stage !== m.title ? m.stage : '', m.title, FOOT, cupText()].filter(Boolean).join('   '));
   const o = INFO || {}; g.fillStyle = o.hot ? RED : INK; g.fillRect(0, 516, 1400, 84); fitL(o.msg || '', 20, 544, 26, 1050, PAPER, 'left', '400'); text(o.right || '', 1380, 544, 27, o.hot ? PAPER : YEL, 'right');
@@ -1492,7 +1664,7 @@ function paintMiddle() { // card on the left, field in the middle, countries on 
 function V(x, y, k, f) { g.save(); g.translate(x, y); g.scale(k, k); f(); g.restore(); }
 function paintOlyWide() {
   const s = oly.stage; if (s === 'open' || s === 'field') paintOly();
-  if (s === 'card') { V(12, 30, 1.15, paintOly); olyGrid(640, 32, 742, Math.min(140, 540 / Math.ceil(oly.order.length / (oly.order.length > 15 ? 4 : 3))), 1.25); }
+  if (s === 'card') { V(12, 30, 1.15, paintOly); olyGrid(640, 32, 742, Math.min(140, 540 / Math.ceil(oly.order.length / (oly.order.length > 20 ? 5 : oly.order.length > 15 ? 4 : 3))), 1.25); }
   if (s === 'podium') { V(24, -14, 1.2, paintOly); V(720, 28, 1.2, () => medalRows(0, 8, 52)); }
   if (s === 'super0') { V(40, -8, 1.02, paintOly); V(690, 170 - 590 * 1.25, 1.25, olySpin); }
   if (s === 'close') { V(24, -8, 1.15, paintOly); V(720, 40, 1.2, () => medalRows(0, 8, 49)); }
@@ -1544,7 +1716,7 @@ function newOly(quiet) {
   oly = { no: olyPast.length + 1, stage: 'open', t: 0, i: 0, rank: all, order: E.shuffle(EVENTS), qk: [...E.shuffle(EVENTS), ...E.shuffle(EVENTS)].slice(0, 21), superK: oneOf(EVENTS), field: null, res: {} };
   // 48 go straight in. The 8 lowest play first, then 160 play for 80 places.
   cup = { v: 3, rule: 4, no: oly.no, champion: null, rounds: [], tag: false, q: { direct: all.slice(48, 203), ids: all.slice(-8), through: null } };
-  match = null; draw = null; confetti = []; setGame('oly'); if (!quiet) { $('about').textContent = OLY.about.replace(/20/g, oly.order.length); render(); table(); }
+  match = null; draw = null; confetti = []; setGame('oly'); if (!quiet) { $('about').textContent = OLY.about.replace(/#/g, oly.order.length); render(); table(); }
 }
 function screen(stage) { oly.stage = stage; oly.t = 0; match = null; draw = null; setGame('oly'); render(); table(); }
 function live2(stage, k) { oly.stage = stage; if (k) setGame(k); advance(); render(); }
@@ -1636,7 +1808,7 @@ function medalRows(y, n, h = 40) { // the top of the medal table
 }
 function head(a, b) { text(a, 270, 92, 46, INK); if (b) text(b, 270, 126, 24, GAME.acc, 'center', '400'); }
 function olySpin() { const o = oly, t = o.t; const n = Math.floor(spin(t)), end = t >= 4.5, k = end ? o.superK : EVENTS[(EVENTS.indexOf(o.superK) + n - 44 + EVENTS.length * 4) % EVENTS.length]; g.fillStyle = INK; g.fillRect(24, 590, 492, 190); g.fillStyle = GAMES[k].bg; g.fillRect(32, 598, 476, 174); text(end ? 'The game is' : 'Choosing the game', 270, 640, 27, INK, 'center', '400'); fit(evt(k), 270, 722, end ? 82 + Math.sin(Math.min(1, (t - 4.5) * 3) * Math.PI) * 12 : 66, 450, INK); fit('The winner is the Olympic champion', 270, 826, 30, 490, INK); }
-function olyGrid(X, Y, W, H, z) { const o = oly; const cols = o.order.length > 15 ? 4 : 3, cw = W / cols, bw = cw - 6, sp = (cols > 3 ? 34 : 46) * z, rr = (cols > 3 ? 15.5 : 19) * z; o.order.forEach((q, i) => { const x = X + (i % cols) * cw, y = Y + Math.floor(i / cols) * H, p = o.res[q], cur = i === o.i, mx = x + bw / 2; g.fillStyle = cur ? RED : INK; g.fillRect(x, y, bw, H - 8); const e = cur ? 5 : 3; g.fillStyle = p || cur ? GAMES[q].bg : '#d8ccb0'; g.fillRect(x + e, y + e, bw - e * 2, H - 8 - e * 2); fit(evt(q), mx, y + H * .31, 23 * z, bw - 16, INK); if (p) p.slice(0, 3).forEach((id, j) => { const dx = mx + (j - 1) * sp; g.fillStyle = MEDAL[j]; g.beginPath(); g.arc(dx, y + H * .6, rr, 0, 7); g.fill(); disc(id, dx, y + H * .6, rr - 2.5); }); else text(cur ? 'Now' : 'Event ' + (i + 1), mx, y + H * .67, 21 * z, cur ? RED : 'rgba(28,23,18,.6)', 'center', '400'); }); }
+function olyGrid(X, Y, W, H, z) { const o = oly; const cols = o.order.length > 20 ? 5 : o.order.length > 15 ? 4 : 3, cw = W / cols, bw = cw - 6, sp = [46, 34, 28][cols - 3] * z, rr = [19, 15.5, 13][cols - 3] * z; o.order.forEach((q, i) => { const x = X + (i % cols) * cw, y = Y + Math.floor(i / cols) * H, p = o.res[q], cur = i === o.i, mx = x + bw / 2; g.fillStyle = cur ? RED : INK; g.fillRect(x, y, bw, H - 8); const e = cur ? 5 : 3; g.fillStyle = p || cur ? GAMES[q].bg : '#d8ccb0'; g.fillRect(x + e, y + e, bw - e * 2, H - 8 - e * 2); fit(evt(q), mx, y + H * .31, 23 * z, bw - 16, INK); if (p) p.slice(0, 3).forEach((id, j) => { const dx = mx + (j - 1) * sp; g.fillStyle = MEDAL[j]; g.beginPath(); g.arc(dx, y + H * .6, rr, 0, 7); g.fill(); disc(id, dx, y + H * .6, rr - 2.5); }); else text(cur ? 'Now' : 'Event ' + (i + 1), mx, y + H * .67, 21 * z, cur ? RED : 'rgba(28,23,18,.6)', 'center', '400'); }); }
 function paintOly() {
   const o = oly, t = o.t, s = o.stage;
   if (WIDE && s === 'open') { text('Countries Olympics', 700, 104, 100, INK); text('Number ' + o.no, 700, 140, 30, GAME.acc, 'center', '400'); torch(700, 226, .72, t);
@@ -1718,7 +1890,7 @@ $('mysel').value = me.follow; $('mysel').onchange = e => { if (jumping) { e.targ
 // ---------- the pages of the website ----------
 const view = html => { $('page').innerHTML = html; }, flag = (id, c = '') => `<i class="flag${id === fan() ? ' mine' : ''}${c}" style="background-position:${(id % 15) / 14 * 100}% ${FLAGY(id)}%"></i>`, FLAGY = id => Math.floor(id / 15) / (Math.ceil(TEAMS.length / 15) - 1) * 100, esc = id => name(id).replace('&', '&amp;');
 const slug = k => k === 'oly' ? '#olympics' : '#game-' + evt(k).toLowerCase().replace(/[^a-z0-9]+/g, '-'), PIC = Object.keys(GAMES), here = () => oly ? 'oly' : kind; let lastGame = '';
-const pic = k => { const i = PIC.indexOf(k); return `<span class="pic" style="background-position:${i % 4 / 3 * 100}% ${Math.floor(i / 4) / 4 * 100}%"></span>`; };
+const pic = k => { const i = PIC.indexOf(k); return `<span class="pic" style="background-position:${i % 4 / 3 * 100}% ${Math.floor(i / 4) / 6 * 100}%"></span>`; };
 const RES = { 100: 'Champion', 75: '2nd', 60: '3rd', 50: '4th', 40: 'Last 8', 25: 'Round 5', 15: 'Round 4', 8: 'Round 3', 4: 'Round 2', 2: 'Revival', 1: 'Round 1', 0: 'Qualifying' };
 function allData() { // everything from the save, the running game included
   save(); const W = Object.fromEntries(EVENTS.map(k => [k, worldOf(k)])); let O = {}; try { O = JSON.parse(localStorage[OLY.key] || '{}'); } catch (e) {} const past = O.past || [], sum = {};
@@ -1730,19 +1902,19 @@ function home() {
   const old = EVENTS.filter(q => A.W[q].hist.length && !(me.log || []).some(l => l.k === q)).map(q => ({ k: q, at: 'Cup ' + A.W[q].hist.length, c: code(A.W[q].hist.at(-1)[0]) })), log = [...(me.log || []), ...old].slice(0, 6);
   const state = q => { let c = null; try { c = JSON.parse(localStorage[GAMES[q].key] || '{}').cup; } catch (e) {} if (!c) return 'Not played yet'; if (c.champion != null) return `Cup ${c.no} finished`; const n = c.rounds.at(-1)?.size; return `Cup ${c.no}, ${n === 8 ? 'the final' : (n === 39 ? 128 : n || 211) + ' left'}`; };
   const o = A.now, m = o ? count3(Object.values(o.res)) : {}, lead = Object.keys(m).map(Number).sort((a, b) => m[b][0] - m[a][0] || m[b][1] - m[a][1] || m[b][2] - m[a][2]).slice(0, 3), done = o ? Object.keys(o.res).length : 0;
-  const hk = k === 'oly' ? (me.log || []).find(l => l.k !== 'oly')?.k || 'goal' : k; view(`<section class="hero"><div class="in2"><div><h1>211 countries,<br>20 games</h1><p>Every match plays by itself and it is all pure luck. Pick a game, follow your country and see who wins.</p><div class="row"><a class="btn go" href="${slug(k)}">${k === 'oly' ? 'Continue Olympics ' + oly.no : `Continue ${evt(k)}, Cup ${cup.no}`}</a>${k === 'oly' ? '' : '<a class="btn" href="#olympics">Countries Olympics</a>'}</div></div><a class="poster" style="--c:${GAMES[hk].bg}" href="${slug(hk)}">${pic(hk)}<b>${evt(hk)}</b></a></div>
+  const hk = k === 'oly' ? (me.log || []).find(l => l.k !== 'oly')?.k || 'goal' : k; view(`<section class="hero"><div class="in2"><div><h1>211 countries,<br>${NUM} games</h1><p>Every match plays by itself and it is all pure luck. Pick a game, follow your country and see who wins.</p><div class="row"><a class="btn go" href="${slug(k)}">${k === 'oly' ? 'Continue Olympics ' + oly.no : `Continue ${evt(k)}, Cup ${cup.no}`}</a>${k === 'oly' ? '' : '<a class="btn" href="#olympics">Countries Olympics</a>'}</div></div><a class="poster" style="--c:${GAMES[hk].bg}" href="${slug(hk)}">${pic(hk)}<b>${evt(hk)}</b></a></div>
   <div class="parade" aria-hidden="true">${rows.map(l => `<div>${[...l, ...l].map(i => `<a href="${cPage(i)}" tabindex="-1" title="${esc(i)}">${flag(i)}</a>`).join('')}</div>`).join('')}</div></section>
   <section class="sec in2 duo"><div class="mybox"><div class="top">${flag(id)}<div><h2>${esc(id)}</h2><a class="txt" href="#countries">Change country</a></div></div><div class="nums"><span><b>${any ? ord(ranked(A.sum).indexOf(id) + 1) : '-'}</b>All games together</span><span><b>${md[0]}</b>Gold</span><span><b>${md[1]}</b>Silver</span><span><b>${md[2]}</b>Bronze</span></div><div class="row"><button class="go" id="hnext">Next match in ${k === 'oly' ? 'the Olympics' : evt(k)}</button><a class="btn" href="${cPage(id)}">Country page</a></div></div>
   <div><h2>Latest champions</h2>${log.length ? `<ul class="last">${log.map(l => { const w = byCode[l.c]; return `<li>${flag(w)}<a href="${cPage(w)}">${esc(w)}</a><span>${l.k === 'oly' ? '<b>Olympic champion</b>' : evt(l.k)}, ${l.at}</span></li>`; }).join('')}</ul>` : '<p>No champions yet. Finish a cup and the winner shows here.</p>'}</div></section>
-  <section class="sec in2"><h2>The 20 games</h2><div class="cards">${EVENTS.map(q => { const w = A.W[q].hist.at(-1)?.[0]; return `<a class="card" style="--c:${GAMES[q].bg}" href="${slug(q)}">${pic(q)}<span class="b"><span class="n">${evt(q)}</span><span class="w">${w != null ? flag(w) + `<span>${esc(w)}</span>` : 'No champion yet'}</span><small>${state(q)}</small></span></a>`; }).join('')}</div></section>
-  <section class="sec in2"><div class="obox"><div><h2>Countries Olympics</h2><p>${o ? (o.champ != null ? `Olympics ${o.no} is over. ${esc(o.champ)} are the champions.` : done ? `Olympics ${o.no}: ${done} of ${o.order.length} events finished.` : `Olympics ${o.no} is ready to start.`) : 'All 20 games in one tournament, with medals and a Super Final.'}</p><p style="margin-top:16px"><a class="btn go" href="#olympics">${o && (done || o.stage !== 'open') ? 'Go to the Olympics' : 'Start the Olympics'}</a></p></div>${lead.length ? `<div class="pod">${lead.map(i => `<a href="${cPage(i)}">${flag(i)}${esc(i)}<br>${m[i][0]} gold</a>`).join('')}</div>` : ''}</div></section>`);
+  <section class="sec in2"><h2>The ${NUM} games</h2><div class="cards">${EVENTS.map(q => { const w = A.W[q].hist.at(-1)?.[0]; return `<a class="card" style="--c:${GAMES[q].bg}" href="${slug(q)}">${pic(q)}<span class="b"><span class="n">${evt(q)}</span><span class="w">${w != null ? flag(w) + `<span>${esc(w)}</span>` : 'No champion yet'}</span><small>${state(q)}</small></span></a>`; }).join('')}</div></section>
+  <section class="sec in2"><div class="obox"><div><h2>Countries Olympics</h2><p>${o ? (o.champ != null ? `Olympics ${o.no} is over. ${esc(o.champ)} are the champions.` : done ? `Olympics ${o.no}: ${done} of ${o.order.length} events finished.` : `Olympics ${o.no} is ready to start.`) : `All ${NUM} games in one tournament, with medals and a Super Final.`}</p><p style="margin-top:16px"><a class="btn go" href="#olympics">${o && (done || o.stage !== 'open') ? 'Go to the Olympics' : 'Start the Olympics'}</a></p></div>${lead.length ? `<div class="pod">${lead.map(i => `<a href="${cPage(i)}">${flag(i)}${esc(i)}<br>${m[i][0]} gold</a>`).join('')}</div>` : ''}</div></section>`);
   $('hnext').onclick = () => { audio(); after2 = () => { if (!$('mynext').disabled) $('mynext').click(); }; location.hash = slug(k); };
 }
 let after2 = null, cSort = 'rank', cFind = '';
 function countryList() {
   const A = allData(), z = [0, 0, 0], any = Object.keys(A.sum).length > 0, rk = ranked(A.sum), at = new Map(rk.map((id, i) => [id, i + 1])), md = id => (A.cups[id] || z).map((v, i) => v + (A.om[id] || z)[i]);
   const list = () => { const M = new Map(rk.map(id => [id, md(id)])), l = cSort === 'az' ? rk.slice().sort((a, b) => name(a).localeCompare(name(b))) : cSort === 'medal' ? rk.slice().sort((a, b) => { const x = M.get(a), y = M.get(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2] || at.get(a) - at.get(b); }) : rk, q = cFind.trim().toLowerCase(), f = l.filter(id => (name(id) + ' ' + code(id)).toLowerCase().includes(q)); $('clist').innerHTML = f.map(id => { const n = M.get(id), t = n[0] + n[1] + n[2]; return `<a href="${cPage(id)}">${flag(id)}<span>${esc(id)}<small>${any ? ord(at.get(id)) : 'Not ranked yet'}${t ? `, ${t} ${t === 1 ? 'medal' : 'medals'}` : ''}</small></span></a>`; }).join('') || '<p>No country with that name.</p>'; $('csort').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === cSort)); };
-  view(`<section class="sec in2"><h1>Countries</h1><p style="margin:10px 0 16px">The ranking adds the points of all 20 games. Open a country and press Follow to make it yours.</p><div class="row" style="margin-bottom:18px"><input id="cfind" type="search" placeholder="Find a country" aria-label="Find a country"><span class="row" id="csort"><button data-v="rank">Ranking</button><button data-v="medal">Medals</button><button data-v="az">A to Z</button></span></div><div class="all" id="clist"></div></section>`);
+  view(`<section class="sec in2"><h1>Countries</h1><p style="margin:10px 0 16px">The ranking adds the points of all ${NUM} games. Open a country and press Follow to make it yours.</p><div class="row" style="margin-bottom:18px"><input id="cfind" type="search" placeholder="Find a country" aria-label="Find a country"><span class="row" id="csort"><button data-v="rank">Ranking</button><button data-v="medal">Medals</button><button data-v="az">A to Z</button></span></div><div class="all" id="clist"></div></section>`);
   $('cfind').value = cFind; $('cfind').oninput = e => { cFind = e.target.value; list(); }; $('csort').onclick = e => { if (e.target.dataset.v) { cSort = e.target.dataset.v; list(); } }; list();
 }
 function country(id) {
@@ -1754,7 +1926,7 @@ function country(id) {
   ${on.length ? `<p>${on.length > 1 ? `Best game: <b>${evt(B.k)}</b> (${ord(B.pos)}). Worst game: <b>${evt(L.k)}</b> (${ord(L.pos)}).` : `Best game so far: <b>${evt(B.k)}</b> (${ord(B.pos)}).`} The medals are ${a.reduce((x, y) => x + y)} from cups and ${b.reduce((x, y) => x + y)} from Olympic events.</p>` : '<p>No finished cups yet.</p>'}
   ${me.shots?.pen?.[c] || me.shots?.hoop?.[c] ? `<div style="margin-top:20px"><h2>Shooting, all time</h2>${me.shots.pen?.[c] ? `<p><b>Penalties</b>: ${pct(hits(me.shots.pen[c]))}, ${hits(me.shots.pen[c]).join(' goals from ')} kicks</p>` : ''}${me.shots.hoop?.[c] ? `<p><b>Basketball</b>: ${[0, 1, 2].map(i => `${i + 2}pt ${pct(hits(me.shots.hoop[c], i))}`).join(', ')}, overall ${pct(hits(me.shots.hoop[c]))} (${hits(me.shots.hoop[c]).join(' of ')})</p>` : ''}</div>` : ''}
   ${recs.length ? `<div style="margin-top:20px"><h2>Records</h2>${recs.map(([k, q, v]) => `<p><b>${evt(k)}</b>, ${q.label.toLowerCase()}: ${q.fmt(v.v)} (${v.at})</p>`).join('')}</div>` : ''}
-  <div style="margin-top:26px"><h2>All 20 games</h2><div class="tw"><table><thead><tr><th>Game</th><th style="text-align:right">Rank</th><th>Points</th><th>Cup medals</th><th>Best result</th></tr></thead><tbody>${rows.map(q => `<tr><td><a class="cn" href="${slug(q.k)}"><b>${evt(q.k)}</b></a></td><td style="text-align:right">${q.n ? ord(q.pos) : '-'}</td><td>${q.n ? q.p : '-'}</td><td>${q.n ? q.md.join(' - ') : '-'}</td><td>${q.top != null ? RES[q.top] : '-'}</td></tr>`).join('')}</tbody></table></div><p style="margin-top:8px;font-size:14px">Medals are gold, silver and bronze. Older cups only kept the top 3, so other best results start from cups that finished after this page was added.</p></div></section>`);
+  <div style="margin-top:26px"><h2>All ${NUM} games</h2><div class="tw"><table><thead><tr><th>Game</th><th style="text-align:right">Rank</th><th>Points</th><th>Cup medals</th><th>Best result</th></tr></thead><tbody>${rows.map(q => `<tr><td><a class="cn" href="${slug(q.k)}"><b>${evt(q.k)}</b></a></td><td style="text-align:right">${q.n ? ord(q.pos) : '-'}</td><td>${q.n ? q.p : '-'}</td><td>${q.n ? q.md.join(' - ') : '-'}</td><td>${q.top != null ? RES[q.top] : '-'}</td></tr>`).join('')}</tbody></table></div><p style="margin-top:8px;font-size:14px">Medals are gold, silver and bronze. Older cups only kept the top 3, so other best results start from cups that finished after this page was added.</p></div></section>`);
 }
 function recordPage() {
   const A = allData(), top = (m, f) => { let b = null; for (const id in m) { const v = f(m[id]); if (v > 0 && (!b || v > b[1])) b = [+id, v]; } return b; }, ot = {}; A.past.forEach(o => ot[o.champ] = (ot[o.champ] || 0) + 1);
@@ -1818,7 +1990,7 @@ function render() {
 function after1() { if (oly) side(); const box = $('rounds'), now = box.querySelector('.now'); box.scrollTop = now ? now.offsetTop - 40 : 0; save(); myInfo(); }
 function raceInfo(r) { // the track of this round and the best result on it
   if (oly?.stage === 'qual' || !full()) return ''; const R = RANK[kind], b = R.best && (r.groups || [r]).flatMap(q => q.res || []).filter(q => q[1] != null).sort((a, b) => (a[1] - b[1]) * R.dir)[0];
-  const how = r.track && { race: () => `Track: <b>${Race.trackName(r.track)}</b>`, car: () => `Track: <b>${Race.trackName(r.track)}</b>, ${Car.rain(r.track) ? 'rain' : 'dry'}`, run: () => 'Same obstacles for every group', snake: () => 'Same board for every group' }[kind]?.();
+  const how = r.track && { race: () => `Track: <b>${Race.trackName(r.track)}</b>`, car: () => `Track: <b>${Race.trackName(r.track)}</b>, ${Car.rain(r.track) ? 'rain' : 'dry'}`, run: () => 'Same obstacles for every group', snake: () => 'Same board for every group', golf: () => 'Holes: <b>' + Golf.newMatch([0], 1, { seed: r.track }).holes.map(i => Golf.HOLES[i].name).join(', ') + '</b>' }[kind]?.();
   return how || b ? `<p style="font-size:14px">${[how, b && `${R.best}: ${R.f(b[1])}, ${esc(b[0])}`].filter(Boolean).join('. ')}</p>` : '';
 }
 function bracket() { // every round of this cup, newest first
@@ -1894,7 +2066,7 @@ hot?.snapshot?.(() => (oly ? { v: 3, kind: 'oly' } : { v: 3, cup, world, kind })
 function show() { // put the current game on screen
   for (const [id, a, b] of [['tt', 'Medal table', 'World table'], ['tr', 'Events', 'Tournament']]) $(id).textContent = oly ? a : b;
   $('reset').textContent = resetName(); $('watches').hidden = $('otabs').hidden = !oly; $('legend').hidden = !!oly;
-  if (oly) { confetti = []; trail = []; shake = flash = 0; $('ttl').textContent = OLY.title; $('about').textContent = OLY.about.replace(/20/g, oly.order.length); cv.setAttribute('aria-label', OLY.alt); olyResume(); render(); table(); options(); return; }
+  if (oly) { confetti = []; trail = []; shake = flash = 0; $('ttl').textContent = OLY.title; $('about').textContent = OLY.about.replace(/#/g, oly.order.length); cv.setAttribute('aria-label', OLY.alt); olyResume(); render(); table(); options(); return; }
   document.documentElement.dataset.game = kind; $('ttl').textContent = GAME.title; cv.setAttribute('aria-label', GAME.alt);
   $('about').textContent = GAME.about + ' Every country earns points when the tournament ends' + (GAME.big ? '' : ', and the points decide the pots for the next draw') + '. Each game has its own ranking, kept in this browser.';
   confetti = []; trail = []; shake = flash = 0;
