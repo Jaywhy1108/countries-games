@@ -1,9 +1,9 @@
 // Paintball rules. No drawing here. Two players per country, one point per hit, 60 seconds.
 const Paintball = (() => {
   const { rnd, C } = Park, R = 11, LIMIT = 60, live = Engine.live;
-  function newMatch(ids, keep) {
+  function newMatch(ids, keep, { rank } = {}) { // rank: a small number is better, for equal scores
     const cols = 20, rows = 22, park = Park.build(cols, rows, { walls: 17, bushes: 0 }), n = ids.length;
-    const m = { keep, park, phase: 'intro', clock: 0, time: 0, extra: 0, shots: [], splats: [], F: new Int16Array(cols * rows), teams: ids.map((id, i) => ({ id, i, place: 0, pts: 0, hits: 0, luck: Math.random() })) };
+    const m = { keep, park, phase: 'intro', clock: 0, time: 0, extra: 0, shots: [], splats: [], F: new Int16Array(cols * rows), teams: ids.map((id, i) => ({ id, i, place: 0, pts: 0, hits: 0, luck: rank ? 1 - rank(id) / 212 : Math.random() })) };
     m.men = m.teams.flatMap((t, i) => [0, 1].map(k => { const a = -Math.PI / 2 + (i + (k - .5) * .34) * Math.PI * 2 / n, s = Math.min(.465 * park.w / Math.abs(Math.cos(a) || 1e-6), .465 * park.h / Math.abs(Math.sin(a) || 1e-6)); return { t, x: park.w / 2 + Math.cos(a) * s, y: park.h / 2 + Math.sin(a) * s, vx: 0, vy: 0, a: a + Math.PI, gun: rnd(.5, 1), wait: rnd(0, .3), out: 0, safe: 0, side: k ? 1 : -1, foe: null }; }));
     m.men = Engine.shuffle(m.men); for (const p of m.men) Park.start(park, p, R); return m;
   }

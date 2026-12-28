@@ -132,7 +132,8 @@ const Engine = (() => {
   }
   const round = c => c.rounds[c.rounds.length - 1];
   const group = c => round(c).groups.find(g => !g.through);
-  function record(c, m) {
+  // how and tie: see places(). They decide who gets an extra spot
+  function record(c, m, how, tie) {
     const r = round(c), g = group(c);
     if (m.res || m.times) g.res = m.res || result(m);
     g.through = live(m).map(t => t.id);
@@ -149,7 +150,10 @@ const Engine = (() => {
     g.fifth = { id: f.id, t: f.outAt };
     if (!r.groups.every(g => g.through)) return;
     const on = r.groups.flatMap(g => g.through);
-    r.lucky = r.groups.map(g => g.fifth).sort((a, b) => b.t - a.t).slice(0, next(r.size) - on.length).map(f => f.id);
+    // One extra spot at most for every group: its fifth place. The best result first, then the second number, then tie(a, b)
+    const l = r.groups.map(g => { const q = g.res?.find(q => q[0] === g.fifth.id); return { ...g.fifth, ok: !!q, v: q?.[1] ?? 0, w: q?.[2] || 0 }; });
+    l.sort(how && l.every(f => f.ok) ? (a, b) => (a.v - b.v) * how.dir || b.w - a.w || tie(a.id, b.id) : (a, b) => b.t - a.t);
+    r.lucky = l.slice(0, next(r.size) - on.length).map(f => f.id);
     addRound(c, [...on, ...r.lucky]);
   }
   // Races with times: everybody in finishing order, [team, seconds]

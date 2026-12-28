@@ -4,8 +4,8 @@ const Bowl = (() => {
   const LEN = 300, FRAMES = 5, SP = 21, PR = 5.6, BR = 10, FAST = 235, SHOW = .75, REST = .8;
   const SPOTS = []; for (let r = 0; r < 4; r++) for (let i = 0; i <= r; i++) SPOTS.push([(i - r / 2) * SP, LEN - 8 + r * SP * .866]);
   const rack = () => SPOTS.map(([x, y]) => ({ x, y, vx: 0, vy: 0, down: false, a: 0 }));
-  function newMatch(ids, keep) {
-    const m = { keep, phase: 'intro', clock: 0, time: 0, frame: 0, sudden: 0, last: null, teams: ids.map((id, i) => ({ id, seat: i, place: 0, pts: 0, strikes: 0, rolls: [], frames: Array.from({ length: FRAMES }, () => []), sd: [], hand: rnd(.86, 1.14), luck: Math.random(), pins: rack(), ball: null, wait: 0, word: '', busy: false })) };
+  function newMatch(ids, keep, { rank } = {}) { // rank: a small number is better, for equal scores
+    const m = { keep, phase: 'intro', clock: 0, time: 0, frame: 0, sudden: 0, last: null, teams: ids.map((id, i) => ({ id, seat: i, place: 0, pts: 0, strikes: 0, rolls: [], frames: Array.from({ length: FRAMES }, () => []), sd: [], hand: rnd(.86, 1.14), luck: rank ? 1 - rank(id) / 212 : Math.random(), pins: rack(), ball: null, wait: 0, word: '', busy: false })) };
     start(m, m.teams); return m;
   }
   function start(m, l) { for (const t of l) { t.busy = true; t.pins = rack(); t.word = ''; roll(t, rnd(.1, .7)); } }
@@ -34,7 +34,7 @@ const Bowl = (() => {
     t.pts = score(t); m.last = t; t.next = more ? (fresh ? 'rack' : 'same') : null; if (!more) t.busy = false; return strike ? 'strike' : spare ? 'spare' : 'score';
   }
   const cmp = (a, b) => { if (b.pts !== a.pts) return b.pts - a.pts; for (let i = 0; i < Math.max(a.sd.length, b.sd.length); i++) { const d = (b.sd[i] || 0) - (a.sd[i] || 0); if (d) return d; } return 0; };
-  const order = m => m.teams.slice().sort((a, b) => cmp(a, b) || b.luck - a.luck);
+  const order = m => m.teams.slice().sort((a, b) => cmp(a, b) || b.strikes - a.strikes || b.luck - a.luck);
   function step(m, dt) {
     m.clock += dt; if (m.phase !== 'play') return null;
     m.time += dt; let ev = null; const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;

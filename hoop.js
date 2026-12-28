@@ -5,8 +5,8 @@ const Hoop = (() => {
   const arc = (r, a) => ({ x: Math.cos(rad(a)) * r, y: Math.sin(rad(a)) * r });
   const SHOTS = [...[158, 115, 65, 22].map(a => ({ ...arc(.46, a), pts: 2, p: .64 })), ...[176, 128, 52, 4].map(a => ({ ...arc(.8, a), pts: 3, p: .45 })), { x: -.3, y: .95, pts: 4, p: .28 }, { x: .3, y: .95, pts: 4, p: .28 }];
   const T = { aim: .42, fly: .55, show: .38 }, LEN = T.aim + T.fly + T.show;
-  function newMatch(ids, keep) {
-    const m = { keep, phase: 'intro', clock: 0, time: 0, ball: 0, turn: 0, t: 0, sudden: 0, teams: ids.map((id, i) => ({ id, court: i % 2, place: 0, pts: 0, marks: [], sd: [], hot: rnd(-.05, .05), luck: Math.random() })) };
+  function newMatch(ids, keep, { rank } = {}) { // rank: a small number is better, for equal scores
+    const m = { keep, phase: 'intro', clock: 0, time: 0, ball: 0, turn: 0, t: 0, sudden: 0, teams: ids.map((id, i) => ({ id, court: i % 2, place: 0, pts: 0, marks: [], sd: [], hot: rnd(-.05, .05), luck: rank ? 1 - rank(id) / 212 : Math.random() })) };
     m.one = keep === 1; // the final is on one court, one shooter at a time
     if (m.one) m.teams.forEach(t => { t.court = 0; });
     m.lines = [0, 1].map(c => m.teams.filter(t => t.court === c)); aim(m); return m;

@@ -109,14 +109,14 @@ const Duel = (() => {
     const [a, b] = k < 4 ? [T[k * 2], T[k * 2 + 1]] : k === 4 ? [W(0), W(1)] : k === 5 ? [W(2), W(3)] : k === 6 ? [L(4), L(5)] : [W(4), W(5)];
     m.duels = [make(m, a, b, true, k === 7)]; m.stage = STAGE[k]; m.ready = 1.5; m.rest = 0;
   }
-  function newMatch(sport, ids, keep) {
-    const m = { sport, keep, phase: 'intro', clock: 0, time: 0, rest: 0, last: null, teams: ids.map(id => ({ id, place: 0 })) };
+  function newMatch(sport, ids, keep, { rank } = {}) { // rank: a small number is better, when two losers came equally close
+    const m = { sport, keep, phase: 'intro', clock: 0, time: 0, rest: 0, last: null, teams: ids.map(id => ({ id, place: 0, luck: rank ? 1 - rank(id) / 212 : Math.random() })) };
     if (keep === 1) { m.knock = true; m.k = 0; m.past = []; m.seat = m.teams.slice(); open(m); m.ready = 0; }
     else m.duels = [0, 2, 4, 6].map(i => make(m, m.teams[i], m.teams[i + 1], false));
     return m;
   }
   function close(d) { // how close the loser came
-    const l = d.team[1 - d.win]; l.near = -Math.abs(d.s[0] - d.s[1]) * 100 + d.s[1 - d.win] + Math.random() * .5; l.lost = true; return l;
+    const l = d.team[1 - d.win]; l.near = -Math.abs(d.s[0] - d.s[1]) * 100 + d.s[1 - d.win] + l.luck * .5; l.lost = true; return l;
   }
   const rank = (l, from) => l.sort((a, b) => b.near - a.near).forEach((t, i) => { t.place = from + i; t.outAt = t.near; });
   function step(m, dt) {
@@ -136,7 +136,7 @@ const Duel = (() => {
   function end(m) { m.phase = 'end'; m.clock = 0; return null; }
   function finish(m) { if (m.phase === 'intro') m.phase = 'play'; while (m.phase !== 'end') step(m, 1 / 60); }
   function skipOne(m) { if (m.phase === 'intro') m.phase = 'play'; const k = m.k; while (m.phase !== 'end' && m.k === k) step(m, 1 / 60); }
-  const game = sport => ({ newMatch: (ids, keep) => newMatch(sport, ids, keep), step, finish, skipOne });
+  const game = sport => ({ newMatch: (ids, keep, o) => newMatch(sport, ids, keep, o), step, finish, skipOne });
   return { pen: game('pen'), bad: game('bad'), pong: game('pong'), vol: game('vol') };
 })();
 if (typeof module !== 'undefined') module.exports = Duel;
