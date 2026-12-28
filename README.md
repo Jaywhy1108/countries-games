@@ -8,7 +8,7 @@
 
 ## What is inside
 
-- **35 games:** football, marble race, sumo, 400m, territory war, penalties, badminton, ping pong, swimming, car race, basketball, tag, archery, paintball, weightlifting, red light green light, falling floor, ski jump, beach volleyball, snakes and ladders, 4x100m relay, triathlon, javelin, bowling,, mini golf, speed climbing, speed skating, track cycling, curling, home run derby, horse jumping, high jump, diving, tug of war and boxing
+- **35 games:** football, marble race, sumo, 400m, territory war, penalties, badminton, ping pong, swimming, car race, basketball, tag, archery, paintball, weightlifting, red light green light, falling floor, ski jump, beach volleyball, snakes and ladders, 4x100m relay, triathlon, javelin, bowling, mini golf, speed climbing, speed skating, track cycling, curling, home run derby, horse jumping, high jump, diving, tug of war and boxing
 - **Cups:** qualifying, a draw with pots, group rounds and a final eight in most games
 - **Rankings:** every country gets a place from 1 to 211 in every cup, and each game has its own points table that decides the pots of the next draw
 - **Countries Olympics:** all 35 games in one tournament, with a medal table and a Super Final
