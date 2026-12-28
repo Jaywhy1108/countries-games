@@ -1,4 +1,4 @@
-// One against one games: penalties, badminton and ping pong. No drawing here.
+// One against one games: penalties, badminton, ping pong, beach volleyball, tug of war and boxing. No drawing here.
 // A group of 8 plays 4 duels side by side. The last 8 play a knockout, one duel at a time.
 const Duel = (() => {
   const rnd = (a, b) => a + Math.random() * (b - a), chance = p => Math.random() < p;
@@ -100,7 +100,43 @@ const Duel = (() => {
       const tip = r > .85, x = SIDE[o] * (tip ? rnd(.18, .4) : rnd(.3, .97)); toss(d, tip ? 'tip' : 'spike', o, x, tip ? .06 : .1, tip ? .6 : .34, near(d, o, x)); return tip ? 'tap' : 'smash';
     },
   };
-  const SPORT = { pen, bad: rally, pong: rally, vol };
+  // ----- tug of war: best of 3 pulls. x: where the rope is, -1 is won by team 0, 1 by team 1
+  function pull(d) { d.x = 0; d.vx = 0; d.pt = 0; d.hold = .8; d.msg = ''; d.slip = [0, 0]; d.heave = [0, 0]; d.push = [rnd(-.05, .05), rnd(-.05, .05)]; d.beat = [rnd(.5, 1.1), rnd(.5, 1.1)]; }
+  const tug = {
+    init(d) { d.tie = 0; d.str = [rnd(-.045, .045), rnd(-.045, .045)]; pull(d); d.hold = rnd(.5, 1); },
+    step(d, dt) {
+      if (d.over > 0) { d.over -= dt; if (d.over > 0) return null; if (Math.max(...d.s) >= 2) return won(d, d.s[0] > d.s[1] ? 0 : 1); pull(d); return null; }
+      if (d.hold > 0) { d.hold -= dt; return d.hold <= 0 ? 'go' : null; }
+      d.pt += dt; d.tie += dt; let ev = null; const F = [0, 0];
+      for (const i of [0, 1]) { d.slip[i] = Math.max(0, d.slip[i] - dt); d.heave[i] = Math.max(0, d.heave[i] - dt);
+        if ((d.beat[i] -= dt) <= 0) { d.beat[i] = rnd(.7, 1.35); if (chance(.085)) { d.slip[i] = rnd(.6, 1); ev = 'slip'; d.slipper = i; } else { d.heave[i] = .45; d.push[i] = rnd(-.16, .2); ev ||= 'tap'; } }
+        F[i] = 1 + d.str[i] + (d.heave[i] > 0 ? .22 + d.push[i] : 0) - (d.slip[i] > 0 ? .62 : 0); }
+      const tired = 1 + d.pt * .16; d.vx += ((F[1] - F[0]) * 3.6 * tired - d.vx * 1.9) * dt; d.x += d.vx * dt;
+      if (Math.abs(d.x) >= 1) { const w = d.x < 0 ? 0 : 1; d.x = Math.sign(d.x); d.s[w]++; d.lastWin = w; d.msg = d.s[w] === 2 ? 'Winner!' : 'Pull won!'; d.msgFor = w; d.over = d.big ? 1.2 : 1; return 'point'; }
+      return ev;
+    },
+  };
+  // ----- boxing: 3 short rounds. Points for every punch that lands, 3 more for a knockdown, and sometimes a knockout
+  const PUNCH = { jab: [1, .52, .3], hook: [2, .4, .42], upper: [3, .3, .5] };
+  function bell(d) { d.round = (d.round || 0) + 1; d.rt = 0; d.men = [{ x: -.55, y: .1 }, { x: .55, y: -.1 }].map(p => ({ ...p, hit: 0, arm: 0, side: 1, kind: '', dodge: 0, down: 0 })); d.turn = rnd(.35, .7); d.hold = d.round === 1 ? rnd(.3, .7) : .7; d.msg = ''; d.a = rnd(0, 6.28); }
+  const box = {
+    init(d) { d.len = d.final ? 8 : d.big ? 6.2 : 7; d.life = [1, 1]; d.downs = [0, 0]; d.round = 0; bell(d); },
+    step(d, dt) {
+      if (d.over > 0) { d.over -= dt; if (d.over > 0) return null; if (d.ko != null) return won(d, d.ko); if (d.round >= 3 && d.s[0] !== d.s[1]) return won(d, d.s[0] > d.s[1] ? 0 : 1); bell(d); return 'bell'; }
+      if (d.hold > 0) { d.hold -= dt; return d.hold <= 0 ? 'bell' : null; }
+      for (const p of d.men) { p.arm = Math.max(0, p.arm - dt); p.hit = Math.max(0, p.hit - dt); p.dodge = Math.max(0, p.dodge - dt); }
+      if (d.count > 0) { const i = d.fallen, p = d.men[i]; d.count += dt * 5; p.down = 1; if (d.count >= d.getUp) { d.count = 0; if (d.out) { d.ko = 1 - i; d.msg = 'Knockout!'; d.msgFor = 1 - i; d.over = 1.3; return 'ko'; } p.down = 0; d.turn = .6; d.men[1 - i].x *= .6; return 'up'; } return null; }
+      d.rt += dt; d.a += dt * .55; const c = Math.cos(d.a), s = Math.sin(d.a), gap = .24 + .05 * Math.sin(d.rt * 5); d.men.forEach((p, i) => { const k = i ? 1 : -1, lean = p.hit > 0 ? 1.5 : p.arm > .12 ? .74 : p.dodge > 0 ? 1.35 : 1; const tx = .22 * Math.cos(d.a * .6) + k * c * gap * lean, ty = .2 * Math.sin(d.a * .8) + k * s * gap * lean; p.x += (tx - p.x) * Math.min(1, dt * 7); p.y += (ty - p.y) * Math.min(1, dt * 7); });
+      if (d.rt >= d.len && !(d.round >= 3 && d.s[0] === d.s[1])) { d.msg = d.round < 3 ? 'End of round ' + d.round : 'Time!'; d.msgFor = null; d.over = d.round < 3 ? .9 : 1.1; return 'bell'; }
+      if ((d.turn -= dt) > 0) return null;
+      const i = chance(.5) ? 0 : 1, o = 1 - i, kind = pick({ jab: 5, hook: 3, upper: 1.4 }), [pts, acc, wait] = PUNCH[kind], me = d.men[i], you = d.men[o]; me.arm = .24; me.kind = kind; me.side *= -1; d.turn = wait * rnd(.75, 1.3); d.say = null;
+      if (!chance(acc * (.75 + .25 * d.life[i]))) { you.dodge = .22; return 'miss'; }
+      d.s[i] += pts; d.life[o] = Math.max(.1, d.life[o] - pts * .035); you.hit = .2; d.pow = { x: you.x, y: you.y, at: d.rt, big: pts > 1, i };
+      if (pts > 1 && chance(.05 + (1 - d.life[o]) * .13)) { d.s[i] += 3; d.downs[o]++; d.fallen = o; d.count = .01; d.out = chance(.16 + (1 - d.life[o]) * .3 + d.downs[o] * .08); d.getUp = d.out ? 10 : rnd(5, 9); d.life[o] = Math.min(1, d.life[o] + .12); return 'down'; }
+      return 'punch';
+    },
+  };
+  const SPORT = { pen, bad: rally, pong: rally, vol, tug, box };
   const STAGE = ['Quarter-final 1', 'Quarter-final 2', 'Quarter-final 3', 'Quarter-final 4', 'Semi-final 1', 'Semi-final 2', '3rd place match', 'Grand final'];
 
   function make(m, a, b, big, final) { const d = { sport: m.sport, team: [a, b], s: [0, 0], done: false, big, final }; SPORT[m.sport].init(d); return d; }
@@ -116,7 +152,7 @@ const Duel = (() => {
     return m;
   }
   function close(d) { // how close the loser came
-    const l = d.team[1 - d.win]; l.near = -Math.abs(d.s[0] - d.s[1]) * 100 + d.s[1 - d.win] + l.luck * .5; l.lost = true; return l;
+    const l = d.team[1 - d.win]; l.near = -Math.abs(d.s[0] - d.s[1]) * 100 + d.s[1 - d.win] + (d.sport === 'tug' ? Math.min(.499, d.tie / 200) : l.luck * .5); if (d.sport === 'tug') l.tie = d.tie; if (d.ko != null) l.near -= 5000; l.lost = true; return l;
   }
   const rank = (l, from) => l.sort((a, b) => b.near - a.near).forEach((t, i) => { t.place = from + i; t.outAt = t.near; });
   function step(m, dt) {
@@ -137,6 +173,6 @@ const Duel = (() => {
   function finish(m) { if (m.phase === 'intro') m.phase = 'play'; while (m.phase !== 'end') step(m, 1 / 60); }
   function skipOne(m) { if (m.phase === 'intro') m.phase = 'play'; const k = m.k; while (m.phase !== 'end' && m.k === k) step(m, 1 / 60); }
   const game = sport => ({ newMatch: (ids, keep, o) => newMatch(sport, ids, keep, o), step, finish, skipOne });
-  return { pen: game('pen'), bad: game('bad'), pong: game('pong'), vol: game('vol') };
+  return { pen: game('pen'), bad: game('bad'), pong: game('pong'), vol: game('vol'), tug: game('tug'), box: game('box') };
 })();
 if (typeof module !== 'undefined') module.exports = Duel;
