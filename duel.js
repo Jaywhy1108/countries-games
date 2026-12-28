@@ -5,16 +5,24 @@ const Duel = (() => {
   const pick = o => { let r = Math.random() * Object.values(o).reduce((a, b) => a + b, 0); for (const k in o) if ((r -= o[k]) <= 0) return k; return Object.keys(o)[0]; };
   function won(d, i) { d.done = true; d.win = i; return 'win'; }
 
+  // From the quarter-finals on: who needs just one more point. mp 0 or 1: match point for that team, 2: deuce, so somebody needs a lead of two
+  const TOP = { bad: [5, 7], pong: [5, 11], vol: [5, 11] }, top = d => TOP[d.sport][d.final ? 1 : 0];
+  const wins = (s, d) => Math.max(...s) >= top(d) && Math.abs(s[0] - s[1]) >= 2;
+  function stake(d) { // before every serve
+    if (!d.big) return null; const [a, b] = d.s, was = d.mp; d.mp = wins([a + 1, b], d) ? 0 : wins([a, b + 1], d) ? 1 : a === b && a >= top(d) - 1 ? 2 : null;
+    d.ann = d.mp != null && d.mp !== was; if (!d.ann) return null; d.hold += 1.1; return d.mp === 2 ? 'deuce' : 'mp'; // a short stop with a big sign, only when it is new
+  }
+
   // ----- badminton and ping pong share the rally. x: -1 to 1 across, y: 0 at the net to 1 at the back line
   const RULES = {
     bad: { move: 2.05, reach: .27, deep: 1.7, home: .55,
       shots: { clear: { y: [.76, .96], dur: .92, bad: .06 }, drop: { y: [.12, .28], dur: .72, bad: .1 }, drive: { y: [.45, .8], dur: .58, bad: .08 }, smash: { y: [.5, .92], dur: .37, bad: .13 } },
       next: d => d.kind === 'clear' ? { smash: 4, clear: 3, drop: 2, drive: 1 } : d.kind === 'drop' ? { clear: 4, drop: 3, drive: 1 } : { clear: 4, drive: 3, drop: 2, smash: .5 },
-      over: (s, d) => Math.max(...s) >= (d.big && !d.final ? 5 : 7) },
+      over: (s, d) => d.big ? wins(s, d) : Math.max(...s) >= 7 },
     pong: { move: 2.2, reach: .29, deep: 0, home: 1.15,
       shots: { drive: { y: [.35, .88], dur: .68, bad: .08 }, spin: { y: [.5, .85], dur: .8, bad: .06 }, smash: { y: [.5, .9], dur: .34, bad: .17 } },
       next: d => ({ drive: 6, spin: 3, smash: d.kind === 'spin' ? 3 : 1 }),
-      over: (s, d) => { const top = d.final ? 11 : 5; return Math.max(...s) >= top && (!d.big || Math.abs(s[0] - s[1]) >= 2); } },
+      over: (s, d) => d.big ? wins(s, d) : Math.max(...s) >= 5 },
   };
   function serve(d, i) {
     d.p = [0, 1].map(() => ({ x: 0, y: d.r.home })); d.legs = [1, 1]; d.rally = 0; d.hold = .42; d.msg = ''; d.kind = ''; d.from = i; d.t = 0; d.x1 = 0; d.y1 = d.r.home; shot(d, i, d.sport === 'bad' ? 'clear' : 'drive');
@@ -32,7 +40,7 @@ const Duel = (() => {
     init(d) { d.r = RULES[d.sport]; serve(d, chance(.5) ? 0 : 1); d.hold = rnd(.2, .7); },
     step(d, dt) {
       dt *= d.sport === 'bad' ? 1.3 : 1.15; // overall tempo
-      if (d.over > 0) { d.over -= dt; if (d.over > 0) return null; if (d.r.over(d.s, d)) return won(d, d.s[0] > d.s[1] ? 0 : 1); serve(d, d.lastWin); return null; }
+      if (d.over > 0) { d.over -= dt; if (d.over > 0) return null; if (d.r.over(d.s, d)) return won(d, d.s[0] > d.s[1] ? 0 : 1); serve(d, d.lastWin); return stake(d); }
       if (d.hold > 0) { d.hold -= dt; return d.hold <= 0 ? 'tap' : null; }
       const R = d.r, o = 1 - d.from, me = d.p[d.from], you = d.p[o]; d.t += dt / d.dur;
       const go = (p, x, y, v) => { const dx = x - p.x, dy = (y - p.y) * (R.deep || 1), q = Math.hypot(dx, dy); if (q < .001) return; const s = Math.min(1, v * dt / q); p.x += dx * s; p.y += (y - p.y) * s; };
@@ -80,7 +88,7 @@ const Duel = (() => {
     init(d) { d.last2 = chance(.5) ? 0 : 1; vserve(d, d.last2); d.hold = rnd(.2, .8); },
     step(d, dt) {
       dt *= 1.2; for (const q of d.men) for (const p of q) { p.x += (p.tx - p.x) * Math.min(1, dt * 6.5); p.j = Math.max(0, p.j - dt); } d.men.forEach((q, i) => { for (const p of q) p.x = SIDE[i] * Math.max(.16, SIDE[i] * p.x); const [a, c] = q, gap = c.x - a.x; if (Math.abs(gap) < .2) { const o = (.2 - Math.abs(gap)) / 2 * (Math.sign(gap) || 1); a.x -= o * .3; c.x += o * .3; } });
-      if (d.over > 0) { d.over -= dt; if (d.over > 0) return null; const top = d.final ? 11 : d.big ? 5 : 7; if (Math.max(...d.s) >= top && (!d.final || Math.abs(d.s[0] - d.s[1]) > 1)) return won(d, d.s[0] > d.s[1] ? 0 : 1); vserve(d, d.lastWin); return null; }
+      if (d.over > 0) { d.over -= dt; if (d.over > 0) return null; if (d.big ? wins(d.s, d) : Math.max(...d.s) >= 7) return won(d, d.s[0] > d.s[1] ? 0 : 1); vserve(d, d.lastWin); return stake(d); }
       if (d.hold > 0) { d.hold -= dt; return d.hold <= 0 ? 'tap' : null; }
       const b = d.b; b.t += dt / b.dur; const u = Math.min(1, b.t); d.bx = b.x0 + (b.x1 - b.x0) * u; d.bz = b.z0 + (b.z1 - b.z0) * u + Math.sin(u * Math.PI) * b.top;
       if (b.kind === 'set' && b.t > .55 && !d.up) { d.up = true; d.men[b.side][b.by].j = .5; if (chance(.8)) d.men[1 - b.side][d.blocker[1 - b.side]].j = .62; }
