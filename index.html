@@ -175,27 +175,27 @@ footer{background:var(--ink);color:var(--paper)}footer .in2{padding-block:22px;d
 </style>
 <div id="page" hidden></div>
 <footer><div class="in2"><span>Your cups and records are kept only in this browser. <a href="#save">Make a backup</a></span><span>Not connected to FIFA or the Olympic Games. Made for fun.</span></div></footer>
-<script src="teams.js?v=4"></script>
-<script src="ranking.js?v=4"></script>
-<script src="engine.js?v=4"></script>
-<script src="race.js?v=4"></script>
-<script src="sumo.js?v=4"></script>
-<script src="run.js?v=4"></script>
-<script src="land.js?v=4"></script>
-<script src="duel.js?v=4"></script>
-<script src="swim.js?v=4"></script>
-<script src="car.js?v=4"></script>
-<script src="hoop.js?v=4"></script>
-<script src="park.js?v=4"></script>
-<script src="tag.js?v=4"></script>
-<script src="bow.js?v=4"></script>
-<script src="paint.js?v=4"></script>
-<script src="lift.js?v=4"></script>
-<script src="light.js?v=4"></script>
-<script src="floor.js?v=4"></script>
-<script src="ski.js?v=4"></script>
-<script src="snake.js?v=4"></script>
-<script src="records.js?v=4"></script>
+<script src="teams.js?v=5"></script>
+<script src="ranking.js?v=5"></script>
+<script src="engine.js?v=5"></script>
+<script src="race.js?v=5"></script>
+<script src="sumo.js?v=5"></script>
+<script src="run.js?v=5"></script>
+<script src="land.js?v=5"></script>
+<script src="duel.js?v=5"></script>
+<script src="swim.js?v=5"></script>
+<script src="car.js?v=5"></script>
+<script src="hoop.js?v=5"></script>
+<script src="park.js?v=5"></script>
+<script src="tag.js?v=5"></script>
+<script src="bow.js?v=5"></script>
+<script src="paint.js?v=5"></script>
+<script src="lift.js?v=5"></script>
+<script src="light.js?v=5"></script>
+<script src="floor.js?v=5"></script>
+<script src="ski.js?v=5"></script>
+<script src="snake.js?v=5"></script>
+<script src="records.js?v=5"></script>
 <script>
 {
 const $ = id => document.getElementById(id), E = Engine, cv = $('stage'), ctx = cv.getContext('2d');
@@ -213,11 +213,11 @@ const GAMES = {
   goal: { key: 'lks3', title: 'Last keeper standing', play: E, bg: '#ffc72e', ray: '#ffd457', acc: '#d5321f', fifth: 'best',
     about: '211 countries, eight at a time, one ball. Let in one goal and you are out. The last country to touch the ball gets the goal.', alt: 'Round pitch with countries guarding goals. Click to start or pause.' },
   race: { key: 'lks3-race', title: 'Marble race', play: Race, bg: '#7ed3cd', ray: '#92ddd7', acc: '#8f1d10', fifth: 'fastest',
-    about: '211 countries, eight marbles at a time. They start in a turning circle, and every group in a round races on the same track. The first four go through, and all the others are ranked by place and then by time.', alt: 'Marble track with eight country marbles, starting in a turning circle. Click to start or pause.' },
+    about: '211 countries, eight marbles at a time. They start in a turning circle, and every group in a round races on the same track. The first four go through, and the others are ranked by their time.', alt: 'Marble track with eight country marbles, starting in a turning circle. Click to start or pause.' },
   sumo: { key: 'lks3-sumo', title: 'Sumo', play: Sumo, bg: '#f39a80', ray: '#f6ab94', acc: '#74121c', fifth: 'longest-lasting',
     about: '211 countries, eight wrestlers at a time, and a ring that keeps breaking away. Fall off and you are out.', alt: 'Sumo ring with eight country wrestlers. Click to start or pause.' },
   run: { key: 'lks3-run', title: '400m obstacles', play: Run, bg: '#a9bdf5', ray: '#b9caf8', acc: '#3a1a78', fifth: 'fastest',
-    about: '211 countries, eight runners at a time, one lap with obstacles, the same ones for every group in a round. The first four go through, and all the others are ranked by place and then by time.', alt: 'Running track with eight country runners. Click to start or pause.' },
+    about: '211 countries, eight runners at a time, one lap with obstacles, the same ones for every group in a round. The first four go through, and the others are ranked by their time.', alt: 'Running track with eight country runners. Click to start or pause.' },
   land: { key: 'lks3-land', title: 'Territory war', play: Land, bg: '#d9c79a', ray: '#e1d2ab', acc: '#7a2a12', fifth: 'largest',
     about: '211 countries, eight on one map. Each ball turns the land it hits into its own colour. Everyone gets the same power-ups at the same time. After 40 seconds the four biggest go through.', alt: 'Round map with eight coloured countries. Click to start or pause.' },
   pen: { key: 'lks3-pen', title: 'Penalties', play: Duel.pen, bg: '#8fd18c', ray: '#a1daa0', acc: '#5f1420', duel: true,
@@ -227,9 +227,9 @@ const GAMES = {
   pong: { key: 'lks3-pong', title: 'Ping pong', play: Duel.pong, bg: '#ffa257', ray: '#ffb274', acc: '#6e1408', duel: true,
     about: '211 countries, one against one, first to 5 points, or 11 in the grand final. A group of eight plays four duels side by side, and the four winners go through.', alt: 'Ping pong tables seen from above. Click to start or pause.' },
   swim: { key: 'lks3-swim', title: 'Swimming', play: Swim, bg: '#f7d3bb', ray: '#fadfcc', acc: '#0f4a7a', fifth: 'fastest',
-    about: '211 countries, eight swimmers at a time, 200m: butterfly, backstroke, breaststroke and freestyle. The first four go through, and all the others are ranked by place and then by time.', alt: 'Swimming pool with eight country swimmers. Click to start or pause.' },
+    about: '211 countries, eight swimmers at a time, 200m: butterfly, backstroke, breaststroke and freestyle. The first four go through, and the others are ranked by their time.', alt: 'Swimming pool with eight country swimmers. Click to start or pause.' },
   car: { key: 'lks3-car', title: 'Car race', play: Car, bg: '#c9c8c0', ray: '#d5d4cd', acc: '#a01a12', fifth: 'fastest',
-    about: '211 countries, eight cars at a time, three laps and one pit stop. Every group in a round gets the same track and the same weather. The first four go through, and all the others are ranked by place and then by time.', alt: 'Race track with eight country cars. Click to start or pause.' },
+    about: '211 countries, eight cars at a time, three laps and one pit stop. Every group in a round gets the same track and the same weather. The first four go through, and the others are ranked by their time.', alt: 'Race track with eight country cars. Click to start or pause.' },
   hoop: { key: 'lks3-hoop', title: 'Basketball', play: Hoop, bg: '#c9aaea', ray: '#d4bbee', acc: '#5a1030', fifth: 'highest-scoring',
     about: '211 countries, eight at a time, ten balls each: four mid-range for 2 points, four threes and two logo shots for 4 points. The four best scores go through.', alt: 'Basketball court with eight countries taking turns to shoot. Click to start or pause.' },
   tag: { key: 'lks3-tag', title: 'Tag', play: Tag, tag: true, bg: '#a8d672', ray: '#b6df86', acc: '#7a1616', fifth: 'longest-lasting',
@@ -239,17 +239,17 @@ const GAMES = {
   paint: { key: 'lks3-paint', title: 'Paintball', play: Paintball, bg: '#9fd8e8', ray: '#b2e1ee', acc: '#6a1550', fifth: 'highest-scoring',
     about: '211 countries, eight at a time, two players each. One point for every hit, and the four best scores after 60 seconds go through.', alt: 'Paintball arena with sixteen players. Click to start or pause.' },
   lift: { key: 'lks3-lift', title: 'Weightlifting', play: Lift, bg: '#e8a0a0', ray: '#eeb2b2', acc: '#4a0f2a', fifth: 'longest-lasting',
-    about: '211 countries, eight at a time. Everyone lifts the same weight, then it gets heavier. Drop it and you are out.', alt: 'Eight lifters on their platforms. Click to start or pause.' },
+    about: '211 countries, eight at a time. Everyone lifts the same weight, then it gets heavier. The last four lifting go through, but everyone goes on until the bar drops, so we see the heaviest lift of every country.', alt: 'Eight lifters on their platforms. Click to start or pause.' },
   light: { key: 'lks3-light', title: 'Red light, green light', short: 'Red light', play: Light, big: true, bg: '#8fc7ff', ray: '#a5d2ff', acc: '#a01212', fifth: '',
     about: 'All 211 countries run at the same time. If you still move on red, you are out. The first 128 over the line go through, then 64, then 32. In the final eight everyone runs on, so every place is decided.', alt: 'Field with countries running to a finish line under a traffic light. Click to start or pause.' },
   floor: { key: 'lks3-floor', title: 'Falling floor', play: Floor, bg: '#bba6f2', ray: '#c8b7f5', acc: '#3a1466', fifth: 'longest-lasting',
-    about: '211 countries, eight at a time, on two floors of tiles. The first step cracks a tile, the second one makes it fall. The last four go through, and all the others are ranked by place and then by how long they stayed.', alt: 'Tiled floor with eight countries, seen from above. Click to start or pause.' },
+    about: '211 countries, eight at a time, on two floors of tiles. The first step cracks a tile, the second one makes it fall. The last four go through, and the others are ranked by how long they stayed.', alt: 'Tiled floor with eight countries, seen from above. Click to start or pause.' },
   ski: { key: 'lks3-ski', title: 'Ski jump', play: Ski, bg: '#d5e6f2', ray: '#e2eff8', acc: '#0f3f7a', fifth: 'highest-scoring',
     about: '211 countries, eight at a time, one jump each and a wind that keeps changing. Score is metres plus up to 20 landing points. In the final everyone jumps twice and the leader jumps last.', alt: 'Ski jump hill seen from the side. Click to start or pause.' },
   vol: { key: 'lks3-vol', title: 'Beach volleyball', short: 'Volleyball', play: Duel.vol, bg: '#ffdf8f', ray: '#ffe6a6', acc: '#8a3208', duel: true,
     about: '211 countries, one against one with two players each, first to 7 points (5 in the quarter-finals, semi-finals and 3rd place match, 11 and two ahead in the grand final). A group of eight plays four matches side by side, and the four winners go through.', alt: 'Beach volleyball courts seen from the side. Click to start or pause.' },
   snake: { key: 'lks3-snake', title: 'Snakes and ladders', short: 'Snakes', play: Snake, bg: '#9fe0b0', ray: '#b1e7bf', acc: '#0b4f33', fifth: 'furthest',
-    about: '211 countries, eight on one board, and a new board every match. A 6 rolls again, and if you land on another country it goes back 5 squares. You need the exact number to get home, except in the late game after turn 15.', alt: 'Snakes and ladders board with eight countries. Click to start or pause.' },
+    about: '211 countries, eight on one board, and every group in a round plays on the same board. A 6 rolls again, and if you land on another country it goes back 5 squares. You need the exact number to get home, except in the late game after turn 15.', alt: 'Snakes and ladders board with eight countries. Click to start or pause.' },
 };
 const EVENTS = Object.keys(GAMES); // the 20 Olympic events. An Olympics that already started keeps its own list
 const OLY = { key: 'lks3-oly', title: 'Countries Olympics', bg: '#efe6d2', ray: '#f6f0e1', acc: '#b3201f', fifth: '',
@@ -269,6 +269,7 @@ const loadMe = () => { me = { follow: 'MAS', rec: {}, st: {} }; try { Object.ass
 loadMe(); const fan = () => byCode[me.follow];
 function champLog(k, at, id) { (me.log ||= []).unshift({ k, at, c: code(id) }); me.log.length = Math.min(me.log.length, 12); saveMe(); } // newest first, for the home page
 function book(k, m) { // new records after every match, watched or skipped
+  if (cup.rule >= 4) m.res = rows(k, m);
   if (k === 'goal' && cup.rule) { // who scored: goals in this cup and goals of all time. Own goals do not count
     const all = me.goals ||= {}, now = cup.goals ||= {}; for (const t of m.teams) if (t.place && t.by != null && t.by !== t.id) { now[t.by] = (now[t.by] || 0) + 1; all[code(t.by)] = (all[code(t.by)] || 0) + 1; } m.tally = now;
   }
@@ -326,7 +327,7 @@ const where = () => { const r = E.round(cup); return r.size === 8 ? (oly ? (oly.
 const label = i => i < 26 ? String.fromCharCode(65 + i) : 'A' + String.fromCharCode(39 + i);
 function newCup() {
   const all = standings();
-  cup = { v: 3, rule: 3, no: world.n + 1, champion: null, rounds: [], tag: !!GAME.tag, q: { direct: all.slice(0, -8), ids: all.slice(-8), through: null } };
+  cup = { v: 3, rule: 4, no: world.n + 1, champion: null, rounds: [], tag: !!GAME.tag, q: { direct: all.slice(0, -8), ids: all.slice(-8), through: null } };
   if (GAME.big) cup = Object.assign(E.newCup(all, false, true), { no: cup.no });
   confetti = []; nextMatch(); render();
 }
@@ -338,7 +339,7 @@ function advance() {
   go ? nextMatch() : startDraw();
 }
 function endQuali() { // the five winners take the last places in the draw
-  const q = cup.q, { rule, goals } = cup; q.through = E.live(match).map(t => t.id); if (match.times) q.res = E.result(match);
+  const q = cup.q, { rule, goals } = cup; q.through = E.live(match).map(t => t.id); if (match.res || match.times) q.res = match.res || E.result(match);
   cup = Object.assign(E.newCup([...q.direct, ...q.ids.filter(id => q.through.includes(id))], cup.tag), { no: cup.no, q, rule, goals });
 }
 function finishCup() {
@@ -351,14 +352,25 @@ function finishCup() {
   const st = me.st[kind] ||= {}; for (const id in pts) { const q = st[code(id)] ||= [0, 0]; q[0]++; q[1] = Math.max(q[1], pts[id]); } if (cup.q) for (const id of cup.q.ids) if (!cup.q.through.includes(id)) (st[code(id)] ||= [0, 0])[0]++; saveMe(); // cups played and best result
   table();
 }
-// In these games all eight finish and every country gets a place from 1 to 211. The number: the oldest cup rules that can do it
-const ALLFIN = { race: 2, run: 3, swim: 3, car: 3, floor: 3 }, full = (k = kind) => cup.rule >= ALLFIN[k], ranks = c => E.places(c, kind === 'floor' ? -1 : 1);
+// Every country gets a place from 1 to 211. RANK: the result that decides it for the countries that go out in the same round.
+// dir 1: small is better, -1: big is better. group: the place in the group first, because the result depends on the opponents. v: the result, w: the next number when it is the same
+const secs = v => v.toFixed(2) + ' s', TIME = { dir: 1, v: t => t.at, f: secs, head: 'Time', say: 'the time', best: 'Fastest' }, STAY = { dir: -1, group: true, v: t => t.outAt, f: secs, head: 'Stayed', say: 'how long they stayed' };
+const POINTS = { dir: -1, v: t => t.pts, f: v => Math.round(v * 10) / 10 + ' pts', head: 'Score', say: 'the score', best: 'Highest score' }, LOSS = { dir: -1, v: t => t.near == null ? null : Math.floor(t.near), f: v => { const d = Math.ceil(-v / 100), s = v + d * 100; return `${s} - ${s + d}`; }, head: 'Lost', say: 'how close they lost' };
+const RANK = { race: TIME, run: TIME, swim: TIME, car: TIME, floor: { dir: -1, v: t => t.at, f: secs, head: 'Stayed', say: 'how long they stayed', best: 'Longest' }, goal: STAY, sumo: STAY, tag: { ...STAY, group: false },
+  land: { dir: -1, group: true, v: t => t.outAt, f: v => v < 1000 ? 'Out, ' + v.toFixed(0) + ' s' : (Math.floor(v - 1000) / Land.TILES.length * 100).toFixed(1) + '%', head: 'Land', say: 'the size of their land' },
+  paint: { dir: -1, group: true, v: t => t.pts, w: t => -t.hits, f: v => v + ' pts', head: 'Score', say: 'the score' }, pen: LOSS, bad: LOSS, pong: LOSS, vol: LOSS,
+  hoop: POINTS, ski: POINTS, bow: { ...POINTS, w: t => -t.sum }, lift: { dir: -1, v: t => t.best, w: t => t.held, f: v => v + ' kg', head: 'Best lift', say: 'the heaviest lift counts first, then who held the last bar longer', best: 'Heaviest' },
+  light: { dir: -1, group: true, v: t => t.fin ? 100 : Math.min(99.9, t.d / Light.LEN * 100), f: v => Math.floor(v) + '%', head: 'Distance', say: 'how far they came' }, snake: { dir: -1, v: t => t.at, f: v => 'Square ' + v, head: 'Square', say: 'the square' } };
+const r3 = v => v == null || !Number.isFinite(v) ? null : Math.round(v * 1000) / 1000;
+const rows = (k, m) => m.teams.slice().sort((a, b) => (a.place || 0) - (b.place || 0) || (a.fin || 0) - (b.fin || 0)).map(t => RANK[k].w ? [t.id, r3(RANK[k].v(t)), r3(RANK[k].w(t))] : [t.id, r3(RANK[k].v(t))]);
+// The oldest cup rules that can rank everybody. New games start with rule 4
+const RULE = { race: 2, run: 3, swim: 3, car: 3, floor: 3 }, full = (k = kind) => cup.rule >= (RULE[k] || 4), ranks = c => E.places(c, RANK[kind], (a, b) => fifa[a] - fifa[b]);
 // A round knows its track: every group gets the same one
 const trackOf = () => { const r = inQuali() ? cup.q : E.round(cup); return r.track ||= Race.newSeed(); };
 const extra = (k, o = {}) => full(k) ? { ...o, full: true, seed: trackOf() } : o;
 function nextMatch() {
   const quali = inQuali(), size = quali ? QUALI : E.round(cup).size;
-  match = GAME.play.newMatch(E.shuffle(quali ? cup.q.ids : E.group(cup).ids), quali ? 5 : E.round(cup).keep || (size === 8 ? 1 : 4), extra(kind, { revival: !quali && E.round(cup).revival }));
+  match = GAME.play.newMatch(E.shuffle(quali ? cup.q.ids : E.group(cup).ids), quali ? 5 : E.round(cup).keep || (size === 8 ? 1 : 4), extra(kind, { revival: !quali && !!E.round(cup).revival }));
   match.round = size; match.title = quali ? 'Top 5 go through' : where();
   match.no = cup.rounds.flatMap(r => r.groups).filter(q => q.through).length + 1 + (cup.q && !quali ? 1 : 0);
   match.of = (cup.big ? path().length : cup.tag ? 45 : path().reduce((a, n) => a + n / 8, 0)) + (cup.q ? 1 : 0);
@@ -427,7 +439,7 @@ function tick(dt) {
     return;
   }
   if (kind === 'lift') {
-    if (ev === 'drop') { shake = .5; tone(70, .4, .4, 'sine'); $('live').textContent = `${name(match.last.id)} drop ${match.kg} kg`; }
+    if (ev === 'drop') { shake = .5; tone(70, .4, .4, 'sine'); $('live').textContent = `${name(match.last.id)} drop ${match.kg} kg${match.full ? `, best lift ${match.last.best} kg` : ''}`; }
     else if (ev === 'good') tone(700, .2, .15);
     return;
   }
@@ -609,9 +621,9 @@ const FOUR = () => ({ 5: 'five', 8: 'eight' })[match.keep] || (match.keep > 8 ? 
 const endText = () => match.keep === 1 ? 'Champion' : 'Through to ' + nextName(match.round);
 function strip(l, msg, hot) { // all eight teams, the ones still in first
   const lf = kind === 'light' && match.keep === 1; // the final of red light, green light: over the line first, then the runners, then who is out
-  if (match.times || lf) { // falling floor: they play for every place, so the ones who fell can still be through
+  if (match.times || lf || match.full) { // falling floor: they play for every place, so the ones who fell can still be through
     const m = match, up = m.teams.filter(t => !t.fin && !t.place).sort((a, b) => lf ? b.d - a.d : 0), done = m.teams.filter(t => t.fin).sort((a, b) => a.fin - b.fin), gone = t => lf ? t.hit != null : t.place > 0;
-    const row = lf ? [...done, ...up, ...m.teams.filter(gone).sort((a, b) => a.place - b.place)] : [...up, ...done], val = t => lf ? (t.fin ? t.finAt.toFixed(2) : gone(t) ? 'Out' : '') : t.fin > 1 ? t.at.toFixed(2) : t.fin ? 'Winner' : '', right = up.length ? up.length + (lf ? ' running' : ' left') : '';
+    const row = lf ? [...done, ...up, ...m.teams.filter(gone).sort((a, b) => a.place - b.place)] : [...up, ...done], val = t => m.full ? (t.fin ? t.best + (WIDE ? '' : ' kg') : '') : lf ? (t.fin ? t.finAt.toFixed(2) : gone(t) ? 'Out' : '') : t.fin > 1 ? t.at.toFixed(2) : t.fin ? 'Winner' : '', right = up.length ? up.length + (lf ? ' running' : m.full ? ' lifting' : ' left') : '';
     if (WIDE) { INFO = { msg, hot, right, cut: m.keep, rows: row.map(t => ({ t, out: gone(t), val: val(t) })) }; return; }
     g.fillStyle = hot ? RED : INK; g.fillRect(0, 722, 540, 128); text(msg, 28, 752, 25, PAPER, 'left', '400'); text(right, 512, 752, 25, hot ? PAPER : YEL, 'right', '400');
     row.forEach((t, i) => { const x = 270 + (i - 3.5) * 62; disc(t.id, x, 787, 24, gone(t)); text(code(t.id), x, 830, 19, gone(t) ? 'rgba(255,246,220,.6)' : PAPER, 'center', '400'); text(val(t), x, 846, 16, hot ? PAPER : YEL, 'center', '400'); });
@@ -1258,9 +1270,9 @@ function paintArena() {
 
 // ---------- weightlifting ----------
 function paintLift() {
-  const m = match, T = m.time, over = m.phase === 'end', l = E.live(m), W = 123, KL = WIDE ? 1400 / 984 : 1, H = WIDE ? 470 / KL : 273.5, f0 = Math.min(1, m.t / Lift.LEN); m.stage = m.phase === 'intro' ? '' : m.kg + ' kg';
+  const m = match, T = m.time, over = m.phase === 'end', l = m.full ? Lift.standing(m) : E.live(m), W = 123, KL = WIDE ? 1400 / 984 : 1, H = WIDE ? 470 / KL : 273.5, f0 = Math.min(1, m.t / Lift.LEN); m.stage = m.phase === 'intro' ? '' : m.kg + ' kg';
   shade(); g.save(); g.beginPath(); g.rect(OX, OY, RUNW, Race.VIEW); g.clip(); if (shake > 0) g.translate(0, (Math.random() - .5) * 10 * shake); if (WIDE) { g.translate(OX, OY); g.scale(KL, KL); g.translate(-OX, -OY); }
-  for (const t of m.teams) { const x = OX + (t.seat % (WIDE ? 8 : 4) + .5) * W, y0 = OY + (t.seat > 3 && !WIDE ? H : 0), floor = y0 + H - 55.5, body = y0 + H - 123.5, dead = t.place > 0;
+  for (const t of m.teams) { const x = OX + (t.seat % (WIDE ? 8 : 4) + .5) * W, y0 = OY + (t.seat > 3 && !WIDE ? H : 0), floor = y0 + H - 55.5, body = y0 + H - 123.5, dead = t.place > 0 || t.fin > 0;
     g.fillStyle = (t.seat + (t.seat > 3 && !WIDE ? 1 : 0)) % 2 ? '#3a3f58' : '#434966'; g.fillRect(x - W / 2, y0, W, H); g.fillStyle = 'rgba(255,246,200,.1)'; g.beginPath(); g.moveTo(x - 12, y0); g.lineTo(x + 12, y0); g.lineTo(x + 58, floor); g.lineTo(x - 58, floor); g.fill();
     g.fillStyle = INK; g.fillRect(x - W / 2, floor, W, H); g.fillStyle = '#c98a45'; g.fillRect(x - W / 2, floor + 3, W, 12); fit(name(t.id), x, y0 + H - 14, 22, W - 12, dead ? 'rgba(255,246,220,.55)' : PAPER);
     // how high the bar is: floor, chest, overhead
@@ -1274,13 +1286,13 @@ function paintLift() {
     if (!dead) { const bx = x + shakeX; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(bx - 57, by); g.lineTo(bx + 57, by); g.stroke(); g.strokeStyle = '#d8dbe2'; g.lineWidth = 3; g.stroke(); const big = 11 + Math.min(10, (m.kg - 95) * .13); for (const s of [-1, 1]) for (const [d, r0, c] of [[44, big, RED], [51, big * .8, '#2e86de']]) { g.fillStyle = c; g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.roundRect(bx + s * d - 3.3, by - r0, 6.6, r0 * 2, 2); g.fill(); g.stroke(); } }
     g.globalAlpha = 1; g.lineCap = 'butt';
     if (sweat) { g.fillStyle = '#8fd6ff'; for (const s of [-1, 1]) { const u = (T * 1.6 + (s + 1) / 4) % 1; g.beginPath(); g.arc(x + s * (24 + u * 12), bodyY - 18 + u * 14, 2.6, 0, 7); g.fill(); } }
-    if (dead) { g.fillStyle = INK; g.fillRect(x - 48, y0 + 14, 96, 48); text(ord(t.place), x, y0 + 38, 27, YEL); text(t.best ? 'Best ' + t.best + ' kg' : 'No lift', x, y0 + 56, 17, PAPER, 'center', '400'); }
+    if (dead) { g.fillStyle = t.place ? INK : '#0b7346'; g.fillRect(x - 48, y0 + 14, 96, 48); text(ord(t.place || t.fin), x, y0 + 38, 27, YEL); text(t.best ? 'Best ' + t.best + ' kg' : 'No lift', x, y0 + 56, 17, PAPER, 'center', '400'); }
     else if (t.done) { const good = t.ok, col = good ? '#0b7346' : t.saved ? '#b07a00' : RED; g.fillStyle = col; g.fillRect(x - W / 2 + 6, y0 + 14, W - 12, 34); text(good ? 'Good lift' : t.saved ? 'Held longest' : 'Dropped', x, y0 + 39, 25, PAPER); }
     else { g.fillStyle = 'rgba(28,23,18,.5)'; g.fillRect(x - 40, y0 + 18, 80, 12); const v = m.phase === 'intro' ? 0 : lift; g.fillStyle = v > .64 ? YEL : PAPER; g.fillRect(x - 38, y0 + 20, 76 * v, 8); } }
   g.strokeStyle = INK; g.lineWidth = 3; for (let i = 1; i < (WIDE ? 8 : 4); i++) { g.beginPath(); g.moveTo(OX + i * W, OY); g.lineTo(OX + i * W, OY + 547); g.stroke(); } if (!WIDE) { g.beginPath(); g.moveTo(OX, OY + H); g.lineTo(OX + RUNW, OY + H); g.stroke(); }
   g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(OX, OY, RUNW, Race.VIEW);
   count(m, OY + H);
-  const hot = !over && l.length === m.keep + 1; strip(l, over ? endText() : m.phase === 'play' ? `${m.kg} kg, ` + (m.keep === 1 ? 'last one lifting wins' : `last ${FOUR()} go through`) : m.keep === 1 ? 'Last one lifting wins' : `Last ${FOUR()} lifting go through`, hot);
+  const hot = !over && l.length === m.keep + 1, won = m.full && m.keep === 1 && l.length === 1; strip(l, over ? endText() : won ? `${name(l[0].id)} win it! Now for the record` : m.full && m.keep > 1 && l.length <= m.keep ? `${m.kg} kg, top ${FOUR()} are through and lift on` : m.phase === 'play' ? `${m.kg} kg, ` + (m.keep === 1 ? 'last one lifting wins' : `last ${FOUR()} go through`) : m.keep === 1 ? 'Last one lifting wins' : `Last ${FOUR()} lifting go through`, hot);
   foots(foot('Match'));
 }
 
@@ -1531,7 +1543,7 @@ function newOly(quiet) {
   const all = ranked(sum);
   oly = { no: olyPast.length + 1, stage: 'open', t: 0, i: 0, rank: all, order: E.shuffle(EVENTS), qk: [...E.shuffle(EVENTS), ...E.shuffle(EVENTS)].slice(0, 21), superK: oneOf(EVENTS), field: null, res: {} };
   // 48 go straight in. The 8 lowest play first, then 160 play for 80 places.
-  cup = { v: 3, rule: 3, no: oly.no, champion: null, rounds: [], tag: false, q: { direct: all.slice(48, 203), ids: all.slice(-8), through: null } };
+  cup = { v: 3, rule: 4, no: oly.no, champion: null, rounds: [], tag: false, q: { direct: all.slice(48, 203), ids: all.slice(-8), through: null } };
   match = null; draw = null; confetti = []; setGame('oly'); if (!quiet) { $('about').textContent = OLY.about.replace(/20/g, oly.order.length); render(); table(); }
 }
 function screen(stage) { oly.stage = stage; oly.t = 0; match = null; draw = null; setGame('oly'); render(); table(); }
@@ -1804,22 +1816,23 @@ function render() {
   $('rounds').innerHTML = bracket(); side(); after1();
 }
 function after1() { if (oly) side(); const box = $('rounds'), now = box.querySelector('.now'); box.scrollTop = now ? now.offsetTop - 40 : 0; save(); myInfo(); }
-function raceInfo(r) { // the track of this round and the quickest time on it
-  if (!ALLFIN[kind] || oly?.stage === 'qual' || !r.track) return ''; const far = kind === 'floor' ? -1 : 1, b = (r.groups || [r]).map(q => q.res?.[0]).filter(Boolean).sort((a, b) => (a[1] - b[1]) * far)[0];
-  const how = kind === 'race' ? `Track: <b>${Race.trackName(r.track)}</b>` : kind === 'car' ? `Track: <b>${Race.trackName(r.track)}</b>, ${Car.rain(r.track) ? 'rain' : 'dry'}` : kind === 'run' ? 'Same obstacles for every group' : '';
-  return how || b ? `<p style="font-size:14px">${[how, b && `${far < 0 ? 'Longest' : 'Fastest'}: ${b[1].toFixed(2)} s, ${esc(b[0])}`].filter(Boolean).join('. ')}</p>` : '';
+function raceInfo(r) { // the track of this round and the best result on it
+  if (oly?.stage === 'qual' || !full()) return ''; const R = RANK[kind], b = R.best && (r.groups || [r]).flatMap(q => q.res || []).filter(q => q[1] != null).sort((a, b) => (a[1] - b[1]) * R.dir)[0];
+  const how = r.track && { race: () => `Track: <b>${Race.trackName(r.track)}</b>`, car: () => `Track: <b>${Race.trackName(r.track)}</b>, ${Car.rain(r.track) ? 'rain' : 'dry'}`, run: () => 'Same obstacles for every group', snake: () => 'Same board for every group' }[kind]?.();
+  return how || b ? `<p style="font-size:14px">${[how, b && `${R.best}: ${R.f(b[1])}, ${esc(b[0])}`].filter(Boolean).join('. ')}</p>` : '';
 }
 function bracket() { // every round of this cup, newest first
   const cur = cup.rounds.length && E.group(cup), now8 = inQuali();
   const mineCls = id => id === fan() ? ' me' : '', card = (ids, through, title, on, lucky) => `<div class="g${on ? ' now' : ''}"><b>${title}</b><div>${ids.map(id => `<span title="${name(id)}" class="${through && !through.includes(id) && !lucky?.includes(id) ? 'out' : ''}${mineCls(id)}"><a class="cn" href="${cPage(id)}" aria-label="${name(id)}"><i class="f" style="${cell(id)}"></i>${code(id)}</a></span>`).join('')}</div></div>`;
   return [...(oly?.stage === 'qual' ? cup.rounds.slice(0, 1) : cup.rounds)].reverse().map(r => `<div><b>${roundName(r.size)}, ${r.size} countries</b>${raceInfo(r)}${cup.tag && r.size > 128 ? '<p style="font-size:14px">The top 8 in each group go through. Places 9, 10 and 11 go to the revival.</p>' : r.revival ? '<p style="font-size:14px">All 39 in one park. Every caught country becomes a hunter. The last 24 go through.</p>' : cup.big && r.size > 8 ? `<p style="font-size:14px">Everyone in one race. ${r.keep} go through.</p>` : E.next(r.size) > r.size / 2 && r.size > 8 ? `<p style="font-size:14px">${r.lucky ? `Also through, ${GAME.duel ? 'closest losers' : GAME.fifth + ' fifth places'}: ` + r.lucky.map(name).join(', ') : `${GAME.duel ? `All winners and the ${E.next(r.size) - r.size / 2} closest losers go through.` : `The top 4 in each group and the ${E.next(r.size) - r.size / 2} ${GAME.fifth} fifth places go through.`}`}</p>` : ''}<div class="gr">${!r.drawn && r.size > 8 ? '<p>Waiting for the draw.</p>' : r.groups.map((q, i) => card(q.ids, q.through, r.size === 8 ? 'Final eight' : r.revival ? 'Revival park' : cup.big ? 'All together' : 'Group ' + label(i), q === cur, r.lucky)).join('')}</div></div>`).join('') + (cup.q ? `<div><b>Qualifying, 8 countries</b>${raceInfo(cup.q)}<p style="font-size:14px">The 8 lowest teams play once. 5 go into the draw with the other ${oly ? 155 : 203}.</p><div class="gr">${card(cup.q.ids, cup.q.through, 'Qualifying match', now8)}</div></div>` : '');
 }
-// Football: top scorers. Penalties and basketball: percentages. Games where everybody finishes: every place from 1 to 211
-let xTab = 'now', xShot = -1;
-const TABS = [['now', 'This cup'], ['all', 'All time']], SHOTTABS = [[-1, 'Overall'], [0, '2 points'], [1, '3 points'], [2, '4 points']];
+// Every place from 1 to 211. Football also has top scorers, penalties and basketball have percentages
+const TABS = { goal: [['now', 'Scorers'], ['all', 'All-time scorers'], ['rank', 'Places']], pen: [['-1', 'Goal %'], ['rank', 'Places']], hoop: [['-1', 'All shots'], ['0', '2pt'], ['1', '3pt'], ['2', '4pt'], ['rank', 'Places']] }, xAt = { goal: 'now', pen: '-1', hoop: '-1' };
 function side() {
-  const foot1 = !oly && kind === 'goal', race = !oly && ALLFIN[kind], shots = !oly && KINDS[kind]; $('xs').hidden = !foot1 && !race && !shots; if ($('xs').hidden) return;
-  const tabs = foot1 ? TABS : shots > 1 ? SHOTTABS : []; $('xtabs').hidden = !tabs.length; if ($('xtabs').children.length !== tabs.length) $('xtabs').innerHTML = tabs.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join(''); for (const b of $('xtabs').children) b.setAttribute('aria-pressed', b.dataset.v === String(foot1 ? xTab : xShot)); const row = (id, a, b) => `<tr${id === fan() ? ' class="me"' : ''}>${a}<td>${cn(id)}</td>${b}</tr>`, head = l => `<table><thead><tr>${l.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>`;
+  $('xs').hidden = !!oly; if (oly) return;
+  const tabs = TABS[kind] || [], xTab = xAt[kind], foot1 = kind === 'goal' && xTab !== 'rank', shots = xTab !== 'rank' && KINDS[kind], key = tabs.length ? kind : '';
+  $('xtabs').hidden = !tabs.length; if ($('xtabs').dataset.k !== key) { $('xtabs').dataset.k = key; $('xtabs').innerHTML = tabs.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join(''); } for (const b of $('xtabs').children) b.setAttribute('aria-pressed', b.dataset.v === xTab);
+  const row = (id, a, b) => `<tr${id === fan() ? ' class="me"' : ''}>${a}<td>${cn(id)}</td>${b}</tr>`, head = l => `<table><thead><tr>${l.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>`;
   if (foot1) {
     $('xt').textContent = 'Top scorers';
     const l = xTab === 'all' ? scorers(Object.fromEntries(Object.entries(me.goals || {}).map(([c, n]) => [byCode[c], n]))) : scorers(cup.goals), T = world.top, best = T ? ` Top scorer of Cup ${T.no}: ${T.ids.map(esc).join(', ')}, ${T.n} goals.` : '';
@@ -1827,17 +1840,18 @@ function side() {
     let at = 0; $('xb').innerHTML = l.length ? head(['#', 'Country', 'Goals']) + l.map(([id, n], i) => { if (!i || l[i - 1][1] !== n) at = i + 1; return row(id, `<td>${at}</td>`, `<td><b>${n}</b></td>`); }).join('') + '</tbody></table>' : ''; return;
   }
   if (shots) {
-    const i = shots > 1 ? xShot : -1, l = shooters(kind, i), all = hits(Object.values(me.shots?.[kind] || {}).reduce((a, q) => q.map((v, n) => v + (a[n] || 0)), []), i), few = l.some(o => !o.ok);
+    const i = shots > 1 ? +xTab : -1, l = shooters(kind, i), all = hits(Object.values(me.shots?.[kind] || {}).reduce((a, q) => q.map((v, n) => v + (a[n] || 0)), []), i), few = l.some(o => !o.ok);
     $('xt').textContent = shots > 1 ? 'Shooting percentage' : 'Goal percentage';
     $('xnote').textContent = !l.length ? `Counts every ${shots > 1 ? 'shot' : 'kick'} from now on, in cups and Olympics, watched or skipped.` : `All time, cups and Olympics. All countries together: ${pct(all)}.` + (few ? ` A country gets a rank after ${LEAST[kind]} ${shots > 1 ? 'shots' : 'kicks'}${i >= 0 ? ` and 8 shots for ${i + 2} points` : ''}.` : '');
     $('xb').innerHTML = !l.length ? '' : (shots > 1 ? `<table class="sh"><thead><tr><th>#</th><th>Country</th>${['2pt', '3pt', '4pt', 'All'].map((t, n) => `<th${(n + 1) % 4 - 1 === i ? ' class="on"' : ''}>${t}</th>`).join('')}</tr></thead><tbody>` : head(['#', 'Country', 'Goals', 'Goal %']))
       + l.map((o, n) => row(o.id, `<td>${o.ok ? n + 1 : '-'}</td>`, shots > 1 ? [0, 1, 2, -1].map(j => { const h = hits(o.q, j), s = pct(h);  return `<td${j === i ? ' class="on"' : ''}>${j === i ? `<b>${s}</b>` : h[1] ? Math.round(h[0] / h[1] * 100) + '%' : '-'}${j === i ? `<small>${h.join('/')}</small>` : ''}</td>`; }).join('') : `<td style="white-space:nowrap">${o.h[0]} of ${o.h[1]}</td><td><b>${pct(o.h)}</b></td>`)).join('') + '</tbody></table>';
     return;
   }
-  const now = full() ? ranks(cup) : [], floor = kind === 'floor', old = world.last, use = now.length ? now : old ? old.list.map((q, i) => [i + 1, ...q]) : [];
+  const R = RANK[kind], now = full() ? ranks(cup) : [], old = world.last, use = now.length ? now : old ? old.list.map((q, i) => [i + 1, ...q]) : [];
+  const how = kind === 'light' ? 'Everyone runs in the same race, so the place in the race decides.' : `In the same round, ${R.say.includes('counts') ? R.say : R.group ? `the place in the group counts first, then ${R.say}` : `${R.say} counts first, then the place in the group`}.`;
   $('xt').textContent = 'Places 1 to 211';
-  $('xnote').textContent = !full() && !old ? 'The full ranking starts from your next cup.' : now.length ? `Cup ${cup.no}${cup.champion != null ? ', final ranking' : ` so far, places ${now[0][0]} to 211`}. ${floor ? 'The place in the match counts first, then how long they stayed.' : 'The place in the race counts first, then the time.'}` : old ? `Final ranking of Cup ${old.no}. The places of Cup ${cup.no} show here ${full() ? 'after qualifying' : 'from your next cup'}.` : 'The first places show here after qualifying.';
-  $('xb').innerHTML = use.length ? head(['#', 'Country', floor ? 'Match' : 'Race', 'Time']) + use.map(([n, id, size, p, t]) => row(id, `<td>${n}</td>`, `<td>${size === 8 ? 'Final' : size === 211 ? 'Qualifying' : roundName(size)}, ${ord(p)}</td><td><b>${floor && p === 1 ? 'Winner' : t.toFixed(2)}</b></td>`)).join('') + '</tbody></table>' : '';
+  $('xnote').textContent = !full() && !old ? 'The full ranking starts from your next cup.' : now.length ? `Cup ${cup.no}${cup.champion != null ? ', final ranking' : ` so far, places ${now[0][0]} to 211`}. ${how}` : old ? `Final ranking of Cup ${old.no}. The places of Cup ${cup.no} show here ${full() ? `after ${cup.big ? 'the first race' : 'qualifying'}` : 'from your next cup'}.` : `The first places show here after ${cup.big ? 'the first race' : 'qualifying'}.`;
+  $('xb').innerHTML = use.length ? head(['#', 'Country', cup.big ? 'Round' : 'Group', R.head]) + use.map(([n, id, size, p, v]) => row(id, `<td>${n}</td>`, `<td>${size === 8 ? 'Final' : size === 211 && !cup.big ? 'Qualifying' : roundName(size)}, ${ord(p)}</td><td><b>${kind === 'floor' && p === 1 ? 'Winner' : v == null || size === 8 && (GAME.duel || kind === 'light' || kind === 'snake' && p === 1) ? '-' : R.f(v)}</b></td>`)).join('') + '</tbody></table>' : '';
 }
 function table() {
   if (oly) return olyTable();
@@ -1856,7 +1870,7 @@ $('watches').insertAdjacentHTML('beforeend', [[128, 'Everything'], [32, 'Last 32
 $('watches').onclick = e => { const v = e.target.dataset.v; if (v) { watch = +v; options(); } };
 $('otabs').onclick = e => { const v = e.target.dataset.v; if (v) { olyTab = v; table(); } };
 $('find').oninput = () => table();
-$('xtabs').onclick = e => { const v = e.target.dataset.v; if (!v) return; if (kind === 'goal') xTab = v; else xShot = +v; side(); };
+$('xtabs').onclick = e => { const v = e.target.dataset.v; if (v) { xAt[kind] = v; side(); } };
 let sure = 0; const resetName = () => oly ? 'Reset all Olympics' : 'Reset this game';
 $('reset').onclick = () => {
   if (jumping) return;
@@ -1885,7 +1899,7 @@ function show() { // put the current game on screen
   $('about').textContent = GAME.about + ' Every country earns points when the tournament ends' + (GAME.big ? '' : ', and the points decide the pots for the next draw') + '. Each game has its own ranking, kept in this browser.';
   confetti = []; trail = []; shake = flash = 0;
   const old = cup && !cup.q && cup.rounds.length === 1 && !cup.rounds[0].drawn;
-  if (cup?.q && !cup.q.through && !cup.rounds.length) cup.rule = 3; // a cup without a single match can start with the newest rules
+  if (cup?.q && !cup.q.through && !cup.rounds.length) cup.rule = 4; // a cup without a single match can start with the newest rules
   if (cup && cup.champion == null && !old) advance(); else newCup();
   render(); table(); options();
 }

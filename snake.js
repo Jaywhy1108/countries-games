@@ -1,4 +1,4 @@
-// Snakes and ladders. No drawing here. Eight countries on one board, squares 1 to 100, a new board for every match.
+// Snakes and ladders. No drawing here. Eight countries on one board, squares 1 to 100, a new board for every round.
 const Snake = (() => {
   const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), live = m => m.teams.filter(t => !t.place), LAST = 100, BACK = 5;
   const xy = n => { const r = Math.floor((n - 1) / 10), c = (n - 1) % 10; return [r % 2 ? 9 - c : c, 9 - r]; }; // column and row on the board
@@ -11,8 +11,8 @@ const Snake = (() => {
       for (let k = 0; k < 900 && snakes.length < 5; k++) { const a = int(18, 93), b = a - int(10, 34), p = xy(a), q = xy(b); if (b > 2 && free(a, b) && Math.abs(p[0] - q[0]) < 6 && q[1] - p[1] > 0 && far(a, b, [...ladders, ...snakes]) && clear(a, b, snakes)) add(snakes, a, b); }
       if (ladders.length === 9 && snakes.length === 5) return { ladders, snakes, jump: new Map([...ladders, ...snakes]) }; }
   }
-  function newMatch(ids, keep) {
-    const m = { keep, phase: 'intro', clock: 0, time: 0, turn: -1, round: 0, laps: 0, last: null, fins: 0, board: board(), msg: '' };
+  function newMatch(ids, keep, { seed } = {}) { // seed: the board of this round
+    const m = { keep, phase: 'intro', clock: 0, time: 0, turn: -1, round: 0, laps: 0, last: null, fins: 0, board: Engine.withSeed(seed, board), msg: '' };
     delete m.round; m.teams = ids.map((id, i) => ({ id, i, place: 0, at: 0, from: 0, path: [], fin: 0 })); m.hold = .3; m.wait = 0; return m;
   }
   function roll(m) { // decide the whole turn, the drawing follows it

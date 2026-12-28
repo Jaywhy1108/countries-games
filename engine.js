@@ -121,7 +121,7 @@ const Engine = (() => {
   // Red light, green light puts everyone in one race: 211, 128, 64, 32, then the final eight.
   const BIG = { 211: 128, 128: 64, 64: 32, 32: 8 }, bigPath = n => { const p = [n]; while (BIG[n]) p.push(n = BIG[n]); return p; };
   function one(c, ids) { addRound(c, ids, ids.length); if (BIG[ids.length]) Object.assign(round(c), { keep: BIG[ids.length], drawn: true }); }
-  function newCup(seed, tag, big) { const c = { v: 3, rule: 3, seed, rounds: [], champion: null, tag: !!tag, big: !!big && !!BIG[seed.length] }; if (c.big) { one(c, seed); return c; } addRound(c, seed, tag ? 16 : 8); if (tag) round(c).keep = 8; return c; }
+  function newCup(seed, tag, big) { const c = { v: 3, rule: 4, seed, rounds: [], champion: null, tag: !!tag, big: !!big && !!BIG[seed.length] }; if (c.big) { one(c, seed); return c; } addRound(c, seed, tag ? 16 : 8); if (tag) round(c).keep = 8; return c; }
   function addRound(c, ids, per = 8, late = []) { // late: teams that go behind everyone else in the pots
     // Eight pots by ranking. Each group gets one team from every pot, in pot order.
     const at = new Map(c.seed.map((id, i) => [id, i + (late.includes(id) ? 1000 : 0)])), n = ids.length / per;
@@ -134,7 +134,7 @@ const Engine = (() => {
   const group = c => round(c).groups.find(g => !g.through);
   function record(c, m) {
     const r = round(c), g = group(c);
-    if (m.times) g.res = result(m);
+    if (m.res || m.times) g.res = m.res || result(m);
     g.through = live(m).map(t => t.id);
     if (r.size === 8) { c.champion = g.through[0]; c.places = m.teams.slice().sort((a, b) => a.place - b.place).map(t => t.id); return; }
     if (c.big) { one(c, g.through); return; }
@@ -154,17 +154,17 @@ const Engine = (() => {
   }
   // Races with times: everybody in finishing order, [team, seconds]
   const result = m => m.teams.slice().sort((a, b) => a.fin - b.fin).map(t => [t.id, Math.round(t.at * 1000) / 1000]);
-  // Every place that is decided so far, best first: [place, team, round size, place in the group, seconds].
-  // Later rounds first, then the place in the group, then the time.
-  // dir -1: a longer time is better (falling floor)
-  function places(c, dir = 1) {
-    const out = [], add = (list, last) => list.forEach((q, i) => out.push([last - list.length + 1 + i, ...q]));
-    const lost = (groups, size, on) => groups.flatMap(g => (g.res || []).map(([id, t], i) => [id, size, i + 1, t])).filter(q => !on.has(q[0])).sort((a, b) => a[2] - b[2] || (a[3] - b[3]) * dir);
-    for (const r of c.rounds.slice().reverse()) {
-      if (!r.groups.every(g => g.through && g.res)) continue;
-      const on = new Set(r.size === 8 ? [] : [...r.groups.flatMap(g => g.through), ...(r.lucky || [])]); add(lost(r.groups, r.size, on), r.size);
-    }
-    if (c.q?.through && c.q.res) add(lost([c.q], 211, new Set(c.q.through)), 211);
+  // Every place that is decided so far, best first: [place, team, round size, place in the group, result].
+  // Later rounds first. Inside a round the best result comes first, then a second number, then the place in the group, then tie(a, b).
+  // how.dir: 1 a small result is better, -1 a big one. how.group: the place in the group comes first. The final always goes by its own places.
+  function places(c, how, tie) {
+    let end = 211; const out = [], cmp = (a, b) => ((a.v ?? 0) - (b.v ?? 0)) * how.dir || (b.w || 0) - (a.w || 0);
+    const add = (groups, size, on) => {
+      const l = groups.flatMap(g => g.res.map(([id, v, w], i) => ({ id, p: i + 1, v, w }))).filter(q => !on.has(q.id)).sort((a, b) => (size === 8 || how.group ? a.p - b.p || cmp(a, b) : cmp(a, b) || a.p - b.p) || tie(a.id, b.id));
+      out.unshift(...l.map((q, i) => [end - l.length + 1 + i, q.id, size, q.p, q.v])); end -= l.length;
+    };
+    if (c.q?.through) { if (!c.q.res) return out; add([c.q], 211, new Set(c.q.through)); }
+    for (const r of c.rounds) { if (!r.groups.every(g => g.through && g.res)) break; add(r.groups, r.size, new Set(r.size === 8 ? [] : [...r.groups.flatMap(g => g.through), ...(r.lucky || [])])); }
     return out;
   }
   // Points for every team once the tournament is over
