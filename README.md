@@ -12,6 +12,8 @@
 - **Cups:** qualifying, a draw with pots, group rounds and a final eight in most games
 - **Rankings:** every country gets a place from 1 to 211 in every cup, and each game has its own points table that decides the pots of the next draw
 - **Countries Olympics:** all 35 games in one tournament, with a medal table and a Super Final
+- **Season mode:** 10 random games, one points table and one season champion
+- **Predictions:** guess who goes through or who wins, and collect points and streaks
 - **Country pages and records:** follow a country, jump to its next match, and see who holds each record
 - **Save backup:** copy your save as text and load it on another device
 
@@ -21,7 +23,7 @@ Plain HTML, CSS and JavaScript with a canvas. There is no build step and no serv
 
 | File | What it does |
 |---|---|
-| `index.html` | Pages, drawing, tournament flow and Olympics |
+| `index.html` | Pages, drawing, tournament flow, seasons, predictions and Olympics |
 | `engine.js` | Football rules, cup format and points |
 | `race.js`, `sumo.js`, `ski.js` and the others | Rules of each game, with no drawing inside |
 | `duel.js` | One against one games: penalties, badminton, ping pong, volleyball |
