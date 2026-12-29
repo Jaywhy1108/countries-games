@@ -114,7 +114,8 @@ const Engine = (() => {
   // Tournament: groups of 8, best 4 go on, the last 8 play down to one winner.
   // 208 goes 104, 56, 32, 16, 8. Where 4 per group is not enough (104 to 56, 56 to 32),
   // the fifth-placed teams that lasted longest fill the gap.
-  const next = n => ({ 104: 56, 56: 32 })[n] || n / 2;
+  // Olympic qualifying: 200, 112 (the best 12 of the others too), then 56 places.
+  const next = n => ({ 104: 56, 56: 32, 200: 112, 112: 56 })[n] || n / 2;
   const path = n => { const p = [n]; while (n > 8) p.push(n = next(n)); return p; };
   // seed: every team in the tournament, best ranked first
   // Tag starts with groups of 16: 8 go on, places 9 to 11 get a second chance in the revival, then 128 play in groups of 8.
