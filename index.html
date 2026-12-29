@@ -161,6 +161,7 @@ td b{font-size:17px}.up{color:var(--pitch)}.dn{color:var(--red)}
 <ol id="hist"></ol>
 <p id="nohist">No champion yet.</p>
 <p style="margin-top:16px"><button id="reset">Reset this game</button></p>
+<p style="margin-top:8px;font-size:14px">Your predictions stay. You can reset them on the <a href="#predictions" style="color:inherit">Predictions page</a>.</p>
 </section>
 </div>
 </main>
@@ -176,7 +177,7 @@ a.btn{display:inline-flex;align-items:center;min-height:48px;padding:4px 20px;bo
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
 .mybox{background:#0b7346;color:#fff;border-radius:14px;padding:22px}.mybox .top{display:flex;gap:18px;align-items:center}.mybox .flag{width:92px;height:92px;margin:6px}.mybox h2{margin:0!important}.mybox a.txt{color:#fff}.nums{display:flex;flex-wrap:wrap;gap:8px 26px;margin:16px 0 18px}.nums b{display:block;font:700 38px/1 "Passion One",Impact,sans-serif}
 .last{list-style:none;margin:0;padding:0}.last li{display:flex;gap:14px;align-items:center;padding:9px 0;border-bottom:2px solid #ead9a8}.last .flag{width:36px;height:36px;margin:3px}.last a{color:inherit;font-weight:700;text-decoration:none}.last a:hover{text-decoration:underline}.last span{margin-left:auto;text-align:right}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}.card{display:block;border:3px solid var(--ink);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;background:var(--c)}.pic{display:block;aspect-ratio:16/9;background-image:url(pics.webp?v=17);background-size:400% 900%;border-bottom:3px solid var(--ink)}.card:hover{outline:4px solid var(--red)}.card .b{display:block;padding:12px 14px 14px}.card .n{display:block;font:700 28px/1 "Passion One",Impact,sans-serif}.card .w{display:flex;gap:10px;align-items:center;margin-top:9px;font-weight:700;min-height:34px}.card .flag{width:26px;height:26px;margin:4px}.card small{font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}.card{display:block;border:3px solid var(--ink);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;background:var(--c)}.pic{display:block;aspect-ratio:16/9;background-image:url(pics.webp?v=18);background-size:400% 900%;border-bottom:3px solid var(--ink)}.card:hover{outline:4px solid var(--red)}.card .b{display:block;padding:12px 14px 14px}.card .n{display:block;font:700 28px/1 "Passion One",Impact,sans-serif}.card .w{display:flex;gap:10px;align-items:center;margin-top:9px;font-weight:700;min-height:34px}.card .flag{width:26px;height:26px;margin:4px}.card small{font-size:14px}
 @media(min-width:1000px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .n{font-size:22px}.card .b{padding:10px}.card .w{font-size:14px;gap:6px}}
 .obox{background:var(--ink);color:var(--paper);border-radius:14px;padding:26px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.obox h2{color:#ffc72e;margin-bottom:6px!important}.obox .pod{display:flex;gap:22px}.obox .pod a{color:inherit;text-decoration:none;text-align:center;font-weight:700;font-size:14px;max-width:96px}.obox .flag{width:60px;height:60px;margin:6px auto 10px}
 .all{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.all a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e6d5a3;border-radius:10px;padding:8px 10px;color:inherit;text-decoration:none;font-weight:700;line-height:1.25}.all a:hover{border-color:var(--ink)}.all .flag{width:38px;height:38px;margin:4px;box-shadow:none}.all .flag.mine{box-shadow:0 0 0 3px #ffd21f,0 0 0 4.5px var(--ink)}.all small{display:block;font-weight:500;font-size:14px}@media(max-width:560px){.all{grid-template-columns:repeat(2,minmax(0,1fr))}.all a{gap:8px;padding:7px;font-size:14px}.all small{font-size:13px}}
@@ -190,41 +191,41 @@ footer{background:var(--ink);color:var(--paper)}footer .in2{padding-block:22px;d
 </style>
 <div id="page" hidden></div>
 <footer><div class="in2"><span>Your cups and records are kept only in this browser. <a href="#save">Make a backup</a></span><span>Not connected to FIFA or the Olympic Games. Made for fun.</span></div></footer>
-<script src="teams.js?v=17"></script>
-<script src="ranking.js?v=17"></script>
-<script src="engine.js?v=17"></script>
-<script src="race.js?v=17"></script>
-<script src="sumo.js?v=17"></script>
-<script src="run.js?v=17"></script>
-<script src="land.js?v=17"></script>
-<script src="duel.js?v=17"></script>
-<script src="swim.js?v=17"></script>
-<script src="car.js?v=17"></script>
-<script src="hoop.js?v=17"></script>
-<script src="park.js?v=17"></script>
-<script src="tag.js?v=17"></script>
-<script src="bow.js?v=17"></script>
-<script src="paint.js?v=17"></script>
-<script src="lift.js?v=17"></script>
-<script src="light.js?v=17"></script>
-<script src="floor.js?v=17"></script>
-<script src="ski.js?v=17"></script>
-<script src="snake.js?v=17"></script>
-<script src="relay.js?v=17"></script>
-<script src="tri.js?v=17"></script>
-<script src="jav.js?v=17"></script>
-<script src="bowl.js?v=17"></script>
-<script src="golf.js?v=17"></script>
-<script src="climb.js?v=17"></script>
-<script src="pack.js?v=17"></script>
-<script src="curl.js?v=17"></script>
-<script src="derby.js?v=17"></script>
-<script src="horse.js?v=17"></script>
-<script src="high.js?v=17"></script>
-<script src="dive.js?v=17"></script>
-<script src="records.js?v=17"></script>
-<script src="conts.js?v=17"></script>
-<script src="keep.js?v=17"></script>
+<script src="teams.js?v=18"></script>
+<script src="ranking.js?v=18"></script>
+<script src="engine.js?v=18"></script>
+<script src="race.js?v=18"></script>
+<script src="sumo.js?v=18"></script>
+<script src="run.js?v=18"></script>
+<script src="land.js?v=18"></script>
+<script src="duel.js?v=18"></script>
+<script src="swim.js?v=18"></script>
+<script src="car.js?v=18"></script>
+<script src="hoop.js?v=18"></script>
+<script src="park.js?v=18"></script>
+<script src="tag.js?v=18"></script>
+<script src="bow.js?v=18"></script>
+<script src="paint.js?v=18"></script>
+<script src="lift.js?v=18"></script>
+<script src="light.js?v=18"></script>
+<script src="floor.js?v=18"></script>
+<script src="ski.js?v=18"></script>
+<script src="snake.js?v=18"></script>
+<script src="relay.js?v=18"></script>
+<script src="tri.js?v=18"></script>
+<script src="jav.js?v=18"></script>
+<script src="bowl.js?v=18"></script>
+<script src="golf.js?v=18"></script>
+<script src="climb.js?v=18"></script>
+<script src="pack.js?v=18"></script>
+<script src="curl.js?v=18"></script>
+<script src="derby.js?v=18"></script>
+<script src="horse.js?v=18"></script>
+<script src="high.js?v=18"></script>
+<script src="dive.js?v=18"></script>
+<script src="records.js?v=18"></script>
+<script src="conts.js?v=18"></script>
+<script src="keep.js?v=18"></script>
 <script>
 {
 const $ = id => document.getElementById(id), E = Engine, cv = $('stage'), ctx = cv.getContext('2d');
@@ -2499,7 +2500,7 @@ function predictPage() {
   view(`<section class="sec in2"><h1>Predictions</h1><p style="margin:10px 0 16px;max-width:62ch">When predictions are on, the game waits before every match you watch. Pick one country and win points when you are right. It is all pure luck, so nobody can study for it.</p><div class="row"><button id="pon2" aria-pressed="${!!me.pon}">Predictions: ${me.pon ? 'On' : 'Off'}</button></div>
   <div class="tiles"><span><b>${p.pts}</b>Points</span><span><b>${a ? Math.round(b / a * 100) + '%' : '-'}</b>Correct in matches</span><span><b>${p.streak}</b>Streak now</span><span><b>${p.best}</b>Best streak</span><span><b style="font-size:28px">${lucky ? evt(lucky[0]) : '-'}</b>${lucky ? `Luckiest game, ${Math.round(lucky[1][1] / lucky[1][0] * 100)}%` : 'Luckiest game, after 5 picks'}</span></div>
   <div class="tw"><table><thead><tr><th>Your pick</th><th style="text-align:right">Chance</th><th>Points</th><th>Picks</th><th>Correct</th></tr></thead><tbody>${Object.keys(PP).map(k => `<tr><td><b>${PN[k]}</b></td><td style="text-align:right">${PC[k]}</td><td>${PP[k]}</td><td>${sum(k)[0]}</td><td><b>${sum(k)[1]}</b></td></tr>`).join('')}</tbody></table></div><p style="font-size:14px;margin-top:8px">Only picks inside a match count for the streak and the percentage. The champion picks before a cup or an event are bonus points, so a wrong one does not break your streak.</p>
-  ${p.log.length ? `<div class="duo" style="margin-top:28px"><div><h2>Last picks</h2><ul class="last">${p.log.map(l => `<li>${CONTS[l.c] ? cBig(l.c) : `${flag(byCode[l.c])}<a href="${cPage(byCode[l.c])}">${esc(byCode[l.c])}</a>`}<span><b class="${l.ok ? 'up' : 'dn'}">${l.ok ? 'Correct, +' + l.v : 'Wrong'}</b><br>${evt(l.k)}, ${l.at}</span></li>`).join('')}</ul></div><div><h2>By game</h2><div class="tw"><table><thead><tr><th>Game</th><th style="text-align:right">Correct</th><th>Points</th></tr></thead><tbody>${games.map(([k, q]) => `<tr><td><b>${evt(k)}</b></td><td style="text-align:right">${q[1]} of ${q[0]}</td><td><b>${q[2]}</b></td></tr>`).join('')}</tbody></table></div></div></div><p style="margin-top:26px"><button id="preset">Reset predictions</button></p>` : ''}</section>`);
+  ${games.length ? `<div class="duo" style="margin-top:28px"><div><h2>Last picks</h2>${p.log.length ? '' : '<p>No picks to show yet.</p>'}<ul class="last">${p.log.map(l => `<li>${CONTS[l.c] ? cBig(l.c) : `${flag(byCode[l.c])}<a href="${cPage(byCode[l.c])}">${esc(byCode[l.c])}</a>`}<span><b class="${l.ok ? 'up' : 'dn'}">${l.ok ? 'Correct, +' + l.v : 'Wrong'}</b><br>${evt(l.k)}, ${l.at}</span></li>`).join('')}</ul></div><div><h2>By game</h2><div class="tw"><table><thead><tr><th>Game</th><th style="text-align:right">Correct</th><th>Points</th></tr></thead><tbody>${games.map(([k, q]) => `<tr><td><b>${evt(k)}</b></td><td style="text-align:right">${q[1]} of ${q[0]}</td><td><b>${q[2]}</b></td></tr>`).join('')}</tbody></table></div></div></div><p style="margin-top:26px"><button id="preset">Reset predictions</button></p>` : ''}</section>`);
   $('pon2').onclick = () => { me.pon = !me.pon; results = []; saveMe(); route(); $('pon2').focus(); }; let sure = 0;
   if ($('preset')) $('preset').onclick = () => { if (!sure) { sure = setTimeout(() => { sure = 0; if ($('preset')) $('preset').textContent = 'Reset predictions'; }, 4000); $('preset').textContent = 'Press again to delete all predictions'; return; } clearTimeout(sure); delete me.pr; saveMe(); route(); };
 }
@@ -2762,7 +2763,8 @@ let sure = 0; const resetName = () => oly ? 'Reset all Olympics' : sea ? 'Reset 
 $('reset').onclick = () => {
   if (jumping) return;
   if (!sure) { $('reset').textContent = oly ? 'Press again to delete all Olympics and their records' : sea ? 'Press again to delete all seasons and their records' : bat ? 'Press again to delete all battles and their records' : 'Press again to delete this ranking and its records'; sure = setTimeout(() => { sure = 0; $('reset').textContent = resetName(); }, 4000); return; }
-  clearTimeout(sure); sure = 0; $('reset').textContent = resetName(); running = false; dropKept(true); if (bat) { batPast = []; for (const k in me.rec) if (me.rec[k].at?.startsWith('Battle')) delete me.rec[k]; me.log = (me.log || []).filter(l => !l.at.startsWith('Battle')); saveMe(); newBat(); $('live').textContent = 'All battles and their records are deleted'; return; } if (sea) { seaPast = []; for (const k in me.rec) if (me.rec[k].at?.startsWith('Season')) delete me.rec[k]; me.log = (me.log || []).filter(l => !l.at.startsWith('Season')); saveMe(); newSea(); $('live').textContent = 'All seasons and their records are deleted'; return; } if (oly) { olyPast = []; for (const k in me.rec) if (me.rec[k].at?.startsWith('Olympics')) delete me.rec[k]; me.log = (me.log || []).filter(l => !l.at.startsWith('Olympics')); saveMe(); newOly(); $('live').textContent = 'All Olympics and their records are deleted'; return; } delete me.st[kind]; for (const k in me.rec) if (k.slice(0, -1) === kind) delete me.rec[k]; if (kind === 'goal') delete me.goals; if (me.shots) delete me.shots[kind]; me.log = (me.log || []).filter(l => l.k !== kind || !l.at.startsWith('Cup')); saveMe(); world = fresh(); newCup(); table(); $('live').textContent = 'This ranking and its records are deleted';
+  clearTimeout(sure); sure = 0; $('reset').textContent = resetName(); running = false; dropKept(true); if (me.pr) { const w = atName().split(' ')[0]; me.pr.log = me.pr.log.filter(l => !l.at.startsWith(w) || w === 'Cup' && l.k !== kind); } /* the points stay, only the old names go */
+  if (bat) { batPast = []; for (const k in me.rec) if (me.rec[k].at?.startsWith('Battle')) delete me.rec[k]; me.log = (me.log || []).filter(l => !l.at.startsWith('Battle')); saveMe(); newBat(); $('live').textContent = 'All battles and their records are deleted'; return; } if (sea) { seaPast = []; for (const k in me.rec) if (me.rec[k].at?.startsWith('Season')) delete me.rec[k]; me.log = (me.log || []).filter(l => !l.at.startsWith('Season')); saveMe(); newSea(); $('live').textContent = 'All seasons and their records are deleted'; return; } if (oly) { olyPast = []; for (const k in me.rec) if (me.rec[k].at?.startsWith('Olympics')) delete me.rec[k]; me.log = (me.log || []).filter(l => !l.at.startsWith('Olympics')); saveMe(); newOly(); $('live').textContent = 'All Olympics and their records are deleted'; return; } delete me.st[kind]; for (const k in me.rec) if (k.slice(0, -1) === kind) delete me.rec[k]; if (kind === 'goal') delete me.goals; if (me.shots) delete me.shots[kind]; me.log = (me.log || []).filter(l => l.k !== kind || !l.at.startsWith('Cup')); saveMe(); world = fresh(); newCup(); table(); $('live').textContent = 'This ranking and its records are deleted';
 };
 $('play').onclick = () => { if (!jumping) { toggle(); myInfo(); } };
 function skipMatch() { if (match.phase === 'end') { settle(); if (cup.champion == null) advance(); return; }
