@@ -25,10 +25,10 @@ const Duel = (() => {
       over: (s, d) => d.big ? wins(s, d) : Math.max(...s) >= 5 },
   };
   function serve(d, i) {
-    d.p = [0, 1].map(() => ({ x: 0, y: d.r.home })); d.legs = [1, 1]; d.rally = 0; d.hold = .42; d.msg = ''; d.kind = ''; d.from = i; d.t = 0; d.x1 = 0; d.y1 = d.r.home; shot(d, i, d.sport === 'bad' ? 'clear' : 'drive');
+    d.p = [0, 1].map(() => ({ x: 0, y: RULES[d.sport].home })); d.legs = [1, 1]; d.rally = 0; d.hold = .42; d.msg = ''; d.kind = ''; d.from = i; d.t = 0; d.x1 = 0; d.y1 = RULES[d.sport].home; shot(d, i, d.sport === 'bad' ? 'clear' : 'drive');
   }
   function shot(d, i, kind) {
-    const R = d.r, S = R.shots[kind || pick(R.next(d))]; d.kind = Object.keys(R.shots).find(k => R.shots[k] === S);
+    const R = RULES[d.sport], S = R.shots[kind || pick(R.next(d))]; d.kind = Object.keys(R.shots).find(k => R.shots[k] === S);
     d.from = i; d.x0 = d.p[i].x; d.y0 = d.p[i].y; d.t = 0; d.tap = false;
     d.x1 = rnd(-.88, .88); d.y1 = rnd(...S.y); d.dur = Math.max(S.dur * .6, S.dur * (1 - d.rally * .015));
     d.fault = chance(S.bad + .015 + d.rally * .008) ? (chance(.4) ? 'Net!' : 'Out!') : '';
@@ -37,12 +37,12 @@ const Duel = (() => {
     if (d.sport === 'pong') { const k = (R.home + d.y0) / (d.y1 + d.y0); d.gx = Math.max(-1.25, Math.min(1.25, d.x0 + (d.x1 - d.x0) * k)); d.gy = R.home; } else { d.gx = d.x1; d.gy = d.y1; }
   }
   const rally = {
-    init(d) { d.r = RULES[d.sport]; serve(d, chance(.5) ? 0 : 1); d.hold = rnd(.2, .7); },
+    init(d) { d.home = RULES[d.sport].home; serve(d, chance(.5) ? 0 : 1); d.hold = rnd(.2, .7); },
     step(d, dt) {
       dt *= d.sport === 'bad' ? 1.3 : 1.15; // overall tempo
-      if (d.over > 0) { d.over -= dt; if (d.over > 0) return null; if (d.r.over(d.s, d)) return won(d, d.s[0] > d.s[1] ? 0 : 1); serve(d, d.lastWin); return stake(d); }
+      if (d.over > 0) { d.over -= dt; if (d.over > 0) return null; if (RULES[d.sport].over(d.s, d)) return won(d, d.s[0] > d.s[1] ? 0 : 1); serve(d, d.lastWin); return stake(d); }
       if (d.hold > 0) { d.hold -= dt; return d.hold <= 0 ? 'tap' : null; }
-      const R = d.r, o = 1 - d.from, me = d.p[d.from], you = d.p[o]; d.t += dt / d.dur;
+      const R = RULES[d.sport], o = 1 - d.from, me = d.p[d.from], you = d.p[o]; d.t += dt / d.dur;
       const go = (p, x, y, v) => { const dx = x - p.x, dy = (y - p.y) * (R.deep || 1), q = Math.hypot(dx, dy); if (q < .001) return; const s = Math.min(1, v * dt / q); p.x += dx * s; p.y += (y - p.y) * s; };
       go(me, 0, R.home, R.move * .6);
       if (d.t * d.dur > .13 && d.fault !== 'Out!') go(you, d.gx, d.gy, R.move * (.62 + .38 * d.legs[o]));

@@ -1,0 +1,11 @@
+// The six football continents. Australia plays for Asia, and Israel, Kazakhstan and Türkiye play for Europe, like in football.
+const CONTS = {
+  EU: { name: 'Europe', c: '#2f6fd6', l: 'ALB AND ARM AUT AZE BLR BEL BIH BUL CRO CYP CZE DEN ENG EST FRO FIN FRA GEO GER GIB GRE HUN ISL ISR ITA KAZ KVX LVA LIE LTU LUX MLT MDA MNE NED MKD NIR NOR POL POR IRL ROU RUS SMR SCO SRB SVK SVN ESP SWE SUI TUR UKR WAL' },
+  AF: { name: 'Africa', c: '#1c9a50', l: 'ALG ANG BEN BOT BFA BDI CMR CPV CTA CHA COM CGO COD DJI EGY EQG ERI SWZ ETH GAB GAM GHA GUI GNB CIV KEN LES LBR LBY MAD MWI MLI MTN MRI MAR MOZ NAM NIG NGA RWA STP SEN SEY SLE SOM RSA SSD SDN TAN TOG TUN UGA ZAM ZIM' },
+  AS: { name: 'Asia', c: '#dd3b2a', l: 'AFG AUS BHR BAN BHU BRU CAM CHN TPE GUM HKG IND IDN IRN IRQ JPN JOR KUW KGZ LAO LBN MAC MAS MDV MNG MYA NEP PRK OMA PAK PLE PHI QAT KSA SGP KOR SRI SYR TJK THA TLS TKM UAE UZB VIE YEM' },
+  NA: { name: 'North America', c: '#7a45c8', l: 'AIA ATG ARU BAH BRB BLZ BER CAN CAY CRC CUB CUW DMA DOM SLV GRN GUA GUY HAI HON JAM MEX MSR NCA PAN PUR SKN LCA VIN SUR TRI TCA USA VGB VIR' },
+  SA: { name: 'South America', c: '#f08a17', l: 'ARG BOL BRA CHI COL ECU PAR PER URU VEN' },
+  OC: { name: 'Oceania', c: '#0fa3b5', l: 'ASA COK FIJ NCL NZL PNG SAM SOL TAH TGA VAN' }
+};
+for (const k in CONTS) CONTS[k].l = CONTS[k].l.split(' ');
+if (typeof module !== 'undefined') module.exports = CONTS;
